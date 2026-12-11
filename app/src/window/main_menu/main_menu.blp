@@ -9,10 +9,11 @@ menu main_menu {
         label: _("About Orion…");
         action: "win.about-orion";
       }
-      item {
-        label: _("Get Orion+");
-        action: "win.get-orion-plus";
-      }
+      // Hidden in community builds: Orion+ is a Kagi subscription.
+      // item {
+      //   label: _("Get Orion+");
+      //   action: "win.get-orion-plus";
+      // }
     }
     
     section {
@@ -20,10 +21,11 @@ menu main_menu {
         label: _("Popular Extensions…");
         action: "win.popular-extensions";
       }
-      item {
-        label: _("Check for Updates…");
-        action: "win.check-for-updates";
-      }
+      // Hidden: update checking is not implemented; distros/Flatpak handle updates.
+      // item {
+      //   label: _("Check for Updates…");
+      //   action: "win.check-for-updates";
+      // }
     }
     
     section {

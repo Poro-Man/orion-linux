@@ -575,6 +575,14 @@ target_compile_definitions(${APPLICATION_COMMAND} PUBLIC
 	GRESOURCE_PREFIX="${GRESOURCE_PREFIX}"
 )
 
+option(ORION_ENABLE_KAGI_ONBOARDING
+	"Create a Kagi client ID and request a Kagi session from kagi.com on window creation" OFF)
+if(ORION_ENABLE_KAGI_ONBOARDING)
+	target_compile_definitions(${APPLICATION_COMMAND} PUBLIC ORION_ENABLE_KAGI_ONBOARDING=1)
+else()
+	target_compile_definitions(${APPLICATION_COMMAND} PUBLIC ORION_ENABLE_KAGI_ONBOARDING=0)
+endif()
+
 if(FLATPAK_BUILD)
 	target_compile_definitions(${APPLICATION_COMMAND} PUBLIC
 		FLATPAK_BUILD=${FLATPAK_BUILD}

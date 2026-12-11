@@ -4173,6 +4173,13 @@ main_window_setup_kagi_service(MainWindow* self)
         orion_app_get_or_create_kagi_service(
             *self->wrapper.profile_world);
 
+#if !ORION_ENABLE_KAGI_ONBOARDING
+    // Community build: do not create a Kagi client ID or contact
+    // kagi.com/signup on window creation. Kagi stays available as an
+    // ordinary search engine. Re-enable with -DORION_ENABLE_KAGI_ONBOARDING=ON.
+    return;
+#endif
+
     self->wrapper.kagi_service->get_or_create_kagi_client_id([](std::string kagi_client_id, orion::Error err){
         VERIFY_LOG(err);
         orion::log_verbose("kagi_client_id: %s", kagi_client_id.c_str());

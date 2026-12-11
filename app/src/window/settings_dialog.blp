@@ -527,6 +527,7 @@ template $SettingsDialog: Adw.Dialog {
               }
 
               Box settingLabelGE11{
+                visible: false; // Hidden: auto-update is not implemented.
                 layout {
                   row:15;
                   column:0;
@@ -538,6 +539,7 @@ template $SettingsDialog: Adw.Dialog {
                 }
               }
               Box box15{
+                visible: false; // Hidden: auto-update is not implemented.
                 layout {
                   row:15;
                   column:1;
@@ -3320,6 +3322,7 @@ template $SettingsDialog: Adw.Dialog {
       StackPage {
         name: "plus_tab";
         title: _("Plus");
+        visible: false; // Hidden in community builds: Orion+ is a Kagi subscription.
         child: ScrolledWindow {
           propagate-natural-width: true;
           propagate-natural-height: true;
