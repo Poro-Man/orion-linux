@@ -50,6 +50,31 @@ taskset -c 0-15 cmake --build --preset linux-release
 
 All required files will be installed in 'install' directory.
 
+### Arch Linux / CachyOS
+
+Tested on CachyOS (December 2026) with GTK 4.24, libadwaita 1.10 and WebKitGTK 2.54.
+
+Install dependencies:
+```
+sudo pacman -S --needed base-devel git cmake ninja pkgconf python python-gobject \
+    gtk4 libadwaita libsecret fontconfig pango libsoup3 webkitgtk-6.0 curl openssl
+```
+
+Go does not need to be installed: CMake downloads the pinned Go toolchain
+(1.25.3) into the build directory. The Blueprint compiler is vendored in
+`app/tools/blueprint-compiler`.
+
+Fetch the pinned submodules (zlib, libuv, libzip, pugixml, reflect-cpp and
+sqlite):
+```
+git submodule update --init
+```
+WebKit, libbacktrace, unifdef, libsecret and vcpkg are listed in
+`.gitmodules` but not pinned yet. The UI-only build does not need them: it
+links the system `webkitgtk-6.0`.
+
+Then configure and build as above with the `linux-release` (or `linux-debug`) preset.
+
 ### Ubuntu: AppArmor
 When attempting to debug native build, you may get failures with dbus proxy.
 ```
