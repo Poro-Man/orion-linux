@@ -55,6 +55,23 @@ widget_has_header_bar(GtkWidget* widget)
     return FALSE;
 }
 
+// Dialogs presented from this one move to this one's parent, so a dialog
+// that opens the next step of a flow and then closes itself does not take
+// the new dialog down with it.
+static void
+orion_dialog_hand_over_children(OrionDialog* self)
+{
+    GtkWindow* parent = gtk_window_get_transient_for(GTK_WINDOW(self));
+    GList* toplevels = gtk_window_list_toplevels();
+    for (GList* l = toplevels; l; l = l->next) {
+        GtkWindow* window = GTK_WINDOW(l->data);
+        if (window != GTK_WINDOW(self) && gtk_window_get_transient_for(window) == GTK_WINDOW(self)) {
+            gtk_window_set_transient_for(window, parent);
+        }
+    }
+    g_list_free(toplevels);
+}
+
 static void
 orion_dialog_emit_closed(OrionDialog* self)
 {
@@ -75,6 +92,7 @@ orion_dialog_close_request(GtkWindow* window)
         return TRUE;  // keep the window
     }
 
+    orion_dialog_hand_over_children(self);
     orion_dialog_emit_closed(self);
     return FALSE;  // let GtkWindow destroy it
 }
@@ -120,6 +138,7 @@ static void
 orion_dialog_dispose(GObject* object)
 {
     // Covers gtk_window_destroy() without a close request.
+    orion_dialog_hand_over_children(ORION_DIALOG(object));
     orion_dialog_emit_closed(ORION_DIALOG(object));
     G_OBJECT_CLASS(orion_dialog_parent_class)->dispose(object);
 }
@@ -164,7 +183,6 @@ orion_dialog_init(OrionDialog* self)
     priv->content_height = -1;
 
     gtk_window_set_modal(GTK_WINDOW(self), TRUE);
-    gtk_window_set_destroy_with_parent(GTK_WINDOW(self), TRUE);
     gtk_widget_add_css_class(GTK_WIDGET(self), "dialog");
 }
 

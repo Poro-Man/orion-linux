@@ -7,7 +7,7 @@
 
 struct _ProfileDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
     GtkEntry* profile_name_entry;
     ProfilesIconSelectionBox* profiles_icon_selection_box;
@@ -20,12 +20,12 @@ struct _ProfileDialog
 };
 
 
-G_DEFINE_TYPE(ProfileDialog, profile_dialog, ADW_TYPE_DIALOG);
+G_DEFINE_TYPE(ProfileDialog, profile_dialog, ORION_TYPE_DIALOG);
 
 static void on_create_clicked(GtkButton* button, gpointer user_data);
 static void on_edit_clicked(GtkButton* button, gpointer user_data);
 
-static AdwDialog*
+static OrionDialog*
 profile_dialog_new_create_internal(
     ProfileDialogCreateDoneCb done_cb,
     const char* title,
@@ -45,7 +45,7 @@ profile_dialog_new_create_internal(
         );
     }
 
-    adw_dialog_set_title(ADW_DIALOG(dialog), title);
+    gtk_window_set_title(GTK_WINDOW(dialog), title);
     gtk_button_set_label(dialog->finish_button, finish_button_label);
 
     gtk_widget_set_visible(GTK_WIDGET(dialog->setting_profile_template), show_profile_template_selection);
@@ -54,10 +54,10 @@ profile_dialog_new_create_internal(
 
     g_signal_connect(dialog->finish_button, "clicked", G_CALLBACK(on_create_clicked), dialog);
 
-	return ADW_DIALOG(dialog);
+	return ORION_DIALOG(dialog);
 }
 
-AdwDialog*
+OrionDialog*
 profile_dialog_new_create(ProfileDialogCreateDoneCb done_cb)
 {
     return profile_dialog_new_create_internal(
@@ -68,7 +68,7 @@ profile_dialog_new_create(ProfileDialogCreateDoneCb done_cb)
     );
 }
 
-AdwDialog*
+OrionDialog*
 profile_dialog_new_import(ProfileDialogCreateDoneCb done_cb)
 {
     return profile_dialog_new_create_internal(
@@ -79,12 +79,12 @@ profile_dialog_new_import(ProfileDialogCreateDoneCb done_cb)
     );
 }
 
-AdwDialog*
+OrionDialog*
 profile_dialog_new_edit(orion::ProfileId id)
 {
     ProfileDialog* dialog = PROFILE_DIALOG(g_object_new(PROFILE_DIALOG_TYPE, NULL));
 
-    adw_dialog_set_title(ADW_DIALOG(dialog), _("Edit Profile"));
+    gtk_window_set_title(GTK_WINDOW(dialog), _("Edit Profile"));
     gtk_button_set_label(dialog->finish_button, _("Edit"));
     g_signal_connect(dialog->finish_button, "clicked", G_CALLBACK(on_edit_clicked), dialog);
     dialog->id = id;
@@ -100,7 +100,7 @@ profile_dialog_new_edit(orion::ProfileId id)
             if(reply.profiles.size() != 1)
             {
                 orion::log_warning("couldn't get profile for editing, does it exist?");
-                adw_dialog_close(ADW_DIALOG(dialog)); 
+                orion_dialog_close(ORION_DIALOG(dialog)); 
             }
             else
             {
@@ -114,13 +114,13 @@ profile_dialog_new_edit(orion::ProfileId id)
         }
     });
 
-	return ADW_DIALOG(dialog);
+	return ORION_DIALOG(dialog);
 }
 
 static void
 on_cancel_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
@@ -155,7 +155,7 @@ on_create_clicked(GtkButton* button, gpointer user_data)
             auto dialog_strong = dialog_weak.lock();
             if (!dialog_strong) return;
             ProfileDialog* dialog = PROFILE_DIALOG(dialog_strong.get());
-            adw_dialog_close(ADW_DIALOG(dialog));
+            orion_dialog_close(ORION_DIALOG(dialog));
         });
     }
 }
@@ -178,7 +178,7 @@ on_edit_clicked(GtkButton* button, gpointer user_data)
         query.keyboard_shortcut = orion_accelerator_entry_get_accelerator_string(dialog->accelerator_entry);
         //TODO: this
         global_core_api->update_profile(query, [](orion::Error err){VERIFY_LOG(err);});
-        adw_dialog_close(ADW_DIALOG(user_data));
+        orion_dialog_close(ORION_DIALOG(user_data));
     }
 }
 

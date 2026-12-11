@@ -7,22 +7,22 @@
 
 struct _EditBookmarkDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
     std::optional<orion::BookmarkId> id;
     GtkEntry* title_entry;
     GtkEntry* address_entry;
     GtkEntry* invocation_keyword_entry;
 };
 
-G_DEFINE_TYPE(EditBookmarkDialog, edit_bookmark_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(EditBookmarkDialog, edit_bookmark_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 edit_bookmark_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(EDIT_BOOKMARK_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(EDIT_BOOKMARK_DIALOG_TYPE, NULL));
 }
 
-AdwDialog*
+OrionDialog*
 edit_bookmark_dialog_new_for_id(orion::BookmarkId id)
 {
     EditBookmarkDialog* dialog = static_cast<EditBookmarkDialog*>(g_object_new(EDIT_BOOKMARK_DIALOG_TYPE, NULL));
@@ -46,13 +46,13 @@ edit_bookmark_dialog_new_for_id(orion::BookmarkId id)
             g_object_unref(dialog);
         }
     });
-    return ADW_DIALOG(dialog);
+    return ORION_DIALOG(dialog);
 }
 
 static void
 on_cancel_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
@@ -64,7 +64,7 @@ on_remove_clicked(GtkButton* button, gpointer user_data)
         auto id = dialog->id.value();
         global_core_api->delete_bookmarks({id}, [](orion::Error err){VERIFY_LOG(err);});
     }
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
@@ -87,7 +87,7 @@ on_save_clicked(GtkButton* button, gpointer user_data)
 
         global_core_api->update_bookmark(query, [](orion::Error err){VERIFY_LOG(err);});
     }
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void

@@ -12,18 +12,18 @@
 
 struct _ImportHtmlBookmarksDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
     GtkLabel* status_label;
     GtkLabel* result_label;
     GtkButton* close_button;
 };
 
-G_DEFINE_TYPE(ImportHtmlBookmarksDialog, import_html_bookmarks_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(ImportHtmlBookmarksDialog, import_html_bookmarks_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 import_html_bookmarks_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(IMPORT_HTML_BOOKMARKS_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(IMPORT_HTML_BOOKMARKS_DIALOG_TYPE, NULL));
 }
 
 void
@@ -47,13 +47,13 @@ import_html_bookmarks_dialog_set_result(ImportHtmlBookmarksDialog* self, int num
     gtk_widget_set_sensitive(GTK_WIDGET(self->close_button), TRUE);
 
     // Enable closing the dialog
-    adw_dialog_set_can_close(ADW_DIALOG(self), TRUE);
+    orion_dialog_set_can_close(ORION_DIALOG(self), TRUE);
 }
 
 static void
 on_close_clicked(GtkButton* button, gpointer user_data)
 {
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void

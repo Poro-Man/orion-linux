@@ -235,8 +235,8 @@ sidebar_get_visible_page(Sidebar* self)
 static void
 on_tabs_menu_button_clicked(GtkButton* button, gpointer user_data)
 {
-    AdwDialog* dialog = window_list_popover_new();
-    adw_dialog_present(dialog, GTK_WIDGET(button));
+    OrionDialog* dialog = window_list_popover_new();
+    orion_dialog_present(dialog, GTK_WIDGET(button));
 }
 
 void

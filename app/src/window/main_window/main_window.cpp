@@ -2853,8 +2853,8 @@ main_window_get_current_website(MainWindow* self)
 static void
 on_window_list_button_clicked(GtkButton* button, MainWindow* win)
 {
-    AdwDialog* dialog = window_list_popover_new();
-    adw_dialog_present(dialog, GTK_WIDGET(win));
+    OrionDialog* dialog = window_list_popover_new();
+    orion_dialog_present(dialog, GTK_WIDGET(win));
 }
 
 void
@@ -2922,7 +2922,7 @@ main_window_show_certificates_dialog(MainWindow* self)
 
     adw_dialog_present(certificate_info_dialog_new(certificate, tls_errors, uri), GTK_WIDGET(self));
 #else
-    adw_dialog_present(certificate_info_dialog_new(), GTK_WIDGET(self));
+    orion_dialog_present(certificate_info_dialog_new(), GTK_WIDGET(self));
 #endif
 }
 

@@ -5,17 +5,17 @@
 
 struct _DeleteVerificationCodeDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
     std::function<void(gpointer)> delete_cb;
     gpointer delete_cb_user_data;
 };
 
-G_DEFINE_TYPE(DeleteVerificationCodeDialog, delete_verification_code_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(DeleteVerificationCodeDialog, delete_verification_code_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 delete_verification_code_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(DELETE_VERIFICATION_CODE_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(DELETE_VERIFICATION_CODE_DIALOG_TYPE, NULL));
 }
 
 static void
@@ -25,13 +25,13 @@ on_delete_clicked(GtkButton* button, gpointer user_data)
     if (self->delete_cb) {
         self->delete_cb(self->delete_cb_user_data);
     }
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
 on_cancel_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 void

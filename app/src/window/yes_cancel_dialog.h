@@ -1,11 +1,11 @@
 #pragma once
 
 #include <gtk/gtk.h>
-#include <adwaita.h>
+#include "widget/orion_dialog.h"
 #include "../app.h"
 
 #define YES_CANCEL_DIALOG_TYPE (yes_cancel_dialog_get_type ())
 
-G_DECLARE_FINAL_TYPE(YesCancelDialog, yes_cancel_dialog, YES_CANCEL, DIALOG, AdwDialog)
+G_DECLARE_FINAL_TYPE(YesCancelDialog, yes_cancel_dialog, YES_CANCEL, DIALOG, OrionDialog)
 
-AdwDialog* yes_cancel_dialog_new();
+OrionDialog* yes_cancel_dialog_new();

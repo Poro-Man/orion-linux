@@ -338,15 +338,15 @@ on_search_learn_more_link_activated(GtkLabel* label, gchar* uri, gpointer user_d
 static void
 on_manage_filter_lists_button_clicked(GtkButton* button, gpointer user_data)
 {
-    AdwDialog* dialog = filter_lists_dialog_new();
-    adw_dialog_present(dialog, GTK_WIDGET(user_data));
+    OrionDialog* dialog = filter_lists_dialog_new();
+    orion_dialog_present(dialog, GTK_WIDGET(user_data));
 }
 
 static void
 on_manage_search_engines_clicked(GtkButton* button, gpointer user_data)
 {
-    AdwDialog* dialog = manage_search_engines_dialog_new();
-    adw_dialog_present(dialog, GTK_WIDGET(user_data));
+    OrionDialog* dialog = manage_search_engines_dialog_new();
+    orion_dialog_present(dialog, GTK_WIDGET(user_data));
 }
 
 static void
@@ -447,7 +447,7 @@ no_kagi_account_on_restore_subscription_clicked(GtkButton* button, gpointer user
 {
     adw_dialog_close(ADW_DIALOG(user_data));
 
-    adw_dialog_present(log_in_to_kagi_dialog_new(), GTK_WIDGET(user_data));
+    orion_dialog_present(log_in_to_kagi_dialog_new(), GTK_WIDGET(user_data));
 }
 
 static void
@@ -455,7 +455,7 @@ no_kagi_account_on_subscribe_to_orion_clicked(GtkButton* button, gpointer user_d
 {
     adw_dialog_close(ADW_DIALOG(user_data));
 
-    adw_dialog_present(get_orion_plus_dialog_new(), GTK_WIDGET(user_data));
+    orion_dialog_present(get_orion_plus_dialog_new(), GTK_WIDGET(user_data));
 }
 
 static void
@@ -515,13 +515,13 @@ on_restore_purchase_clicked(GtkButton* button, gpointer user_data)
 static void
 on_import_browser_data_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_present(import_browser_data_dialog_new(), GTK_WIDGET(user_data));
+    orion_dialog_present(import_browser_data_dialog_new(), GTK_WIDGET(user_data));
 }
 
 static void
 on_customize_default_font_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_present(default_font_dialog_new(), GTK_WIDGET(user_data));
+    orion_dialog_present(default_font_dialog_new(), GTK_WIDGET(user_data));
 }
 
 static gboolean
@@ -934,8 +934,8 @@ settings_dialog_present_add_website_dialog(SettingsDialog* self, GtkWidget* pare
     }
     if (options.empty()) return;
 
-    AdwDialog* dialog = add_website_dialog_new(profile_id, info->key_name, type, std::move(options));
-    adw_dialog_present(dialog, GTK_WIDGET(self));
+    OrionDialog* dialog = add_website_dialog_new(profile_id, info->key_name, type, std::move(options));
+    orion_dialog_present(dialog, GTK_WIDGET(self));
 }
 
 static void

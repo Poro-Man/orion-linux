@@ -16,17 +16,17 @@
 
 struct _ManageSearchEnginesDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
     GtkColumnView* search_engines_column_view;
     GtkPopoverMenu* passwords_popover_menu;
 };
 
-G_DEFINE_TYPE(ManageSearchEnginesDialog, manage_search_engines_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(ManageSearchEnginesDialog, manage_search_engines_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 manage_search_engines_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(MANAGE_SEARCH_ENGINES_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(MANAGE_SEARCH_ENGINES_DIALOG_TYPE, NULL));
 }
 
 void
@@ -64,14 +64,14 @@ manage_search_engines_dialog_init(ManageSearchEnginesDialog* win)
 static void
 on_done_button_clicked(GtkButton* button, gpointer user_data)
 {
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
 on_plus_button_clicked(GtkButton* button, gpointer user_data)
 {
-    AdwDialog* dialog = add_search_engine_dialog_new(orion::SearchEngineDto{});
-    adw_dialog_present(dialog, GTK_WIDGET(button));
+    OrionDialog* dialog = add_search_engine_dialog_new(orion::SearchEngineDto{});
+    orion_dialog_present(dialog, GTK_WIDGET(button));
 }
 
 static void

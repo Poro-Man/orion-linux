@@ -5,15 +5,15 @@
 
 struct _AddWebsitePlayDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 };
 
-G_DEFINE_TYPE(AddWebsitePlayDialog, add_website_play_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(AddWebsitePlayDialog, add_website_play_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 add_website_play_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(ADD_WEBSITE_PLAY_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(ADD_WEBSITE_PLAY_DIALOG_TYPE, NULL));
 }
 
 static void

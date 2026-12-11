@@ -1,11 +1,11 @@
 #pragma once
 
 #include <gtk/gtk.h>
-#include <adwaita.h>
+#include "widget/orion_dialog.h"
 #include "app.h"
 
 #define DEFAULT_FONT_DIALOG_TYPE (default_font_dialog_get_type())
 
-G_DECLARE_FINAL_TYPE(DefaultFontDialog, import_from_extension_dialog, DEFAULT_FONT, DIALOG, AdwDialog)
+G_DECLARE_FINAL_TYPE(DefaultFontDialog, import_from_extension_dialog, DEFAULT_FONT, DIALOG, OrionDialog)
 
-AdwDialog* default_font_dialog_new();
+OrionDialog* default_font_dialog_new();

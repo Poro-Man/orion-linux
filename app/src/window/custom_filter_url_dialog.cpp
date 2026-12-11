@@ -18,7 +18,7 @@ constexpr char url_exists_callback_data_key[] = "url-exists-callback";
 
 struct _CustomFilterUrlDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
     GtkEntry* url_entry;
     GtkButton* cancel_button;
@@ -32,12 +32,12 @@ struct _CustomFilterUrlDialog
     bool is_downloading;
 };
 
-G_DEFINE_TYPE(CustomFilterUrlDialog, custom_filter_url_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(CustomFilterUrlDialog, custom_filter_url_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 custom_filter_url_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(CUSTOM_FILTER_URL_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(CUSTOM_FILTER_URL_DIALOG_TYPE, NULL));
 }
 
 void
@@ -99,7 +99,7 @@ custom_filter_url_dialog_set_url_exists_callback(
 static void
 on_cancel_button_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
@@ -159,7 +159,7 @@ submit(CustomFilterUrlDialog* self, const std::string& url, const std::string& t
     }
 
     (*submit_callback)(url, title, description);
-    adw_dialog_close(ADW_DIALOG(self));
+    orion_dialog_close(ORION_DIALOG(self));
 }
 
 static void

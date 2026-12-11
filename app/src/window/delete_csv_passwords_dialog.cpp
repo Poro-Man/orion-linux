@@ -11,7 +11,7 @@
 
 struct _DeleteCsvPasswordsDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
     uint n_imported;
     std::string csv_file_path;
@@ -19,7 +19,7 @@ struct _DeleteCsvPasswordsDialog
     GtkButton* delete_file_button;
 };
 
-G_DEFINE_TYPE(DeleteCsvPasswordsDialog, delete_csv_passwords_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(DeleteCsvPasswordsDialog, delete_csv_passwords_dialog, ORION_TYPE_DIALOG)
 
 static void
 set_title_label(DeleteCsvPasswordsDialog* self)
@@ -58,13 +58,13 @@ set_delete_file_label(DeleteCsvPasswordsDialog* self)
     gtk_button_set_label(self->delete_file_button, label.c_str());
 }
 
-AdwDialog*
+OrionDialog*
 delete_csv_passwords_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(DELETE_CSV_PASSWORDS_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(DELETE_CSV_PASSWORDS_DIALOG_TYPE, NULL));
 }
 
-AdwDialog*
+OrionDialog*
 delete_csv_passwords_dialog_new_for_import_result(
     uint n_imported, const char* csv_file_path)
 {
@@ -76,13 +76,13 @@ delete_csv_passwords_dialog_new_for_import_result(
     set_title_label(self);
     set_delete_file_label(self);
 
-    return ADW_DIALOG(self);
+    return ORION_DIALOG(self);
 }
 
 static void
 on_not_now_clicked(GtkButton* button, gpointer user_data)
 {
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
@@ -106,7 +106,7 @@ on_delete_file_clicked(GtkButton* button, gpointer user_data)
 {
     DeleteCsvPasswordsDialog* self = APP_DELETE_CSV_PASSWORDS_DIALOG(user_data);
     delete_file(self);
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void

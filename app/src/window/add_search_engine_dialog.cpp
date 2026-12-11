@@ -9,7 +9,7 @@
 
 struct _AddSearchEngineDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
     orion::SearchEngineId id;
     GtkEntry* name_entry;
@@ -18,9 +18,9 @@ struct _AddSearchEngineDialog
     GtkEntry* keyword_entry;
 };
 
-G_DEFINE_TYPE(AddSearchEngineDialog, add_search_engine_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(AddSearchEngineDialog, add_search_engine_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 add_search_engine_dialog_new(const orion::SearchEngineDto& dto)
 {
     AddSearchEngineDialog* dialog = ADD_SEARCH_ENGINE_DIALOG(g_object_new(ADD_SEARCH_ENGINE_DIALOG_TYPE, NULL));
@@ -31,7 +31,7 @@ add_search_engine_dialog_new(const orion::SearchEngineDto& dto)
     gtk_editable_set_text(GTK_EDITABLE(dialog->suggestions_url_template_entry), dto.suggestions_url_template.c_str());
     gtk_editable_set_text(GTK_EDITABLE(dialog->keyword_entry), dto.keyword.c_str());
 
-	return ADW_DIALOG(dialog);
+	return ORION_DIALOG(dialog);
 }
 
 void
@@ -48,14 +48,14 @@ show_error_dialog(GtkWidget* parent, const std::string& heading, const std::stri
 	adw_alert_dialog_set_default_response(dialog, "ok");
 	adw_alert_dialog_set_close_response(dialog, "ok");
 
-    adw_dialog_present(ADW_DIALOG(dialog), parent);
+    orion_dialog_present(ORION_DIALOG(dialog), parent);
 }
 
 static void
 on_save_engine_button_clicked(GtkButton* button, gpointer user_data)
 {
     AddSearchEngineDialog* dialog = ADD_SEARCH_ENGINE_DIALOG(user_data);
-    GtkWindow* parent = orion::gtk::get_parent_window(GTK_WIDGET(dialog));
+    GtkWindow* parent = orion_dialog_get_host_window(GTK_WIDGET(dialog));
     if (!parent) {
         orion::log_warning("on_save_engine_button_clicked: failed to get parent window of dialog");
         return;
@@ -119,7 +119,7 @@ on_save_engine_button_clicked(GtkButton* button, gpointer user_data)
             if (!dialog_strong) return;
             GtkWidget* dialog = GTK_WIDGET(dialog_strong);
 
-            adw_dialog_close(ADW_DIALOG(dialog));
+            orion_dialog_close(ORION_DIALOG(dialog));
         });
         return;
     }
@@ -156,7 +156,7 @@ on_save_engine_button_clicked(GtkButton* button, gpointer user_data)
                 if (!dialog_strong) return;
                 GtkWidget* dialog = GTK_WIDGET(dialog_strong);
 
-                adw_dialog_close(ADW_DIALOG(dialog));
+                orion_dialog_close(ORION_DIALOG(dialog));
             });
         });
 }
@@ -164,8 +164,8 @@ on_save_engine_button_clicked(GtkButton* button, gpointer user_data)
 static void
 on_close_button_clicked(GtkButton* button, gpointer user_data)
 {
-	AdwDialog* dialog = ADW_DIALOG(user_data);
-	adw_dialog_close(dialog);
+	OrionDialog* dialog = ORION_DIALOG(user_data);
+	orion_dialog_close(dialog);
 }
 
 static void

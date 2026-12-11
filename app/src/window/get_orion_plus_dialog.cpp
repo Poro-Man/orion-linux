@@ -9,15 +9,15 @@
 
 struct _GetOrionPlusDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 };
 
-G_DEFINE_TYPE(GetOrionPlusDialog, get_orion_plus_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(GetOrionPlusDialog, get_orion_plus_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 get_orion_plus_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(GET_ORION_PLUS_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(GET_ORION_PLUS_DIALOG_TYPE, NULL));
 }
 
 static void
@@ -39,7 +39,7 @@ on_close_button_clicked(GtkButton* button, gpointer user_data)
 {
 	orion::log_info("get_orion_plus: on_close_button_clicked()");
 
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void

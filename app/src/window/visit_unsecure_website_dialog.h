@@ -1,11 +1,11 @@
 #pragma once
 
 #include <gtk/gtk.h>
-#include <adwaita.h>
+#include "widget/orion_dialog.h"
 #include "../app.h"
 
 #define VISIT_UNSECURE_WEBSITE_DIALOG_TYPE (visit_unsecure_website_dialog_get_type ())
 
-G_DECLARE_FINAL_TYPE(VisitUnsecureWebsiteDialog, visit_unsecure_website_dialog, VISIT_UNSECURE_WEBSITE, DIALOG, AdwDialog)
+G_DECLARE_FINAL_TYPE(VisitUnsecureWebsiteDialog, visit_unsecure_website_dialog, VISIT_UNSECURE_WEBSITE, DIALOG, OrionDialog)
 
-AdwDialog* visit_unsecure_website_dialog_new();
+OrionDialog* visit_unsecure_website_dialog_new();

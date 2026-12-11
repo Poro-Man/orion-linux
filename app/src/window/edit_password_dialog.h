@@ -1,14 +1,14 @@
 #pragma once
 
 #include <gtk/gtk.h>
-#include <adwaita.h>
+#include "widget/orion_dialog.h"
 #include "../app.h"
 
 #define EDIT_PASSWORD_DIALOG_TYPE (edit_password_dialog_get_type())
 
-G_DECLARE_FINAL_TYPE(EditPasswordDialog, edit_password_dialog, APP, EDIT_PASSWORD_DIALOG, AdwDialog)
+G_DECLARE_FINAL_TYPE(EditPasswordDialog, edit_password_dialog, APP, EDIT_PASSWORD_DIALOG, OrionDialog)
 
-AdwDialog* edit_password_dialog_new();
+OrionDialog* edit_password_dialog_new();
 void edit_password_dialog_set_id(EditPasswordDialog* dialog, orion::PasswordItemId id);
 void edit_password_dialog_set_url(EditPasswordDialog* dialog, const char* url);
 void edit_password_dialog_set_username(EditPasswordDialog* dialog, const char* username);

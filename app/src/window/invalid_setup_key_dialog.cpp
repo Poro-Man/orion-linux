@@ -5,21 +5,21 @@
 
 struct _InvalidSetupKeyDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 };
 
-G_DEFINE_TYPE(InvalidSetupKeyDialog, invalid_setup_key_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(InvalidSetupKeyDialog, invalid_setup_key_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 invalid_setup_key_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(INVALID_SETUP_KEY_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(INVALID_SETUP_KEY_DIALOG_TYPE, NULL));
 }
 
 static void
 on_ok_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void

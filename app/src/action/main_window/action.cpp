@@ -807,7 +807,7 @@ void
 get_orion_plus(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-	adw_dialog_present(get_orion_plus_dialog_new(), GTK_WIDGET(win));
+	orion_dialog_present(get_orion_plus_dialog_new(), GTK_WIDGET(win));
 }
 
 void
@@ -821,7 +821,7 @@ void
 check_for_updates(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-	adw_dialog_present(check_for_updates_dialog_new(), GTK_WIDGET(win));
+	orion_dialog_present(check_for_updates_dialog_new(), GTK_WIDGET(win));
 }
 
 void
@@ -903,14 +903,14 @@ void
 new_profile(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-	adw_dialog_present(profile_dialog_new_create(), GTK_WIDGET(win));
+	orion_dialog_present(profile_dialog_new_create(), GTK_WIDGET(win));
 }
 
 void
 edit_profile(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-    adw_dialog_present(profile_dialog_new_edit(main_window_get_current_profile_id(win)), GTK_WIDGET(win));
+    orion_dialog_present(profile_dialog_new_edit(main_window_get_current_profile_id(win)), GTK_WIDGET(win));
 }
 
 void
@@ -949,7 +949,7 @@ profiles_columnview_edit(GSimpleAction* self, GVariant* parameter, gpointer user
 {
     MainWindow* win = MAIN_WINDOW(user_data);
     ProfilesColumnviewItem* item = PROFILES_COLUMNVIEW_ITEM(main_window_get_context_menu_data(win)->user_data);
-    adw_dialog_present(profile_dialog_new_edit(profiles_columnview_item_get_id(item)), GTK_WIDGET(win));
+    orion_dialog_present(profile_dialog_new_edit(profiles_columnview_item_get_id(item)), GTK_WIDGET(win));
 }
 
 void
@@ -1302,8 +1302,8 @@ import_bookmarks_html_file_ready_cb(GObject* source_object, GAsyncResult* result
     orion::log_debug("import_bookmarks_html_file_ready_cb: %s", path.c_str());
 
     // Modal dialog
-    AdwDialog* dialog = import_html_bookmarks_dialog_new();
-    adw_dialog_present(dialog, GTK_WIDGET(win));
+    OrionDialog* dialog = import_html_bookmarks_dialog_new();
+    orion_dialog_present(dialog, GTK_WIDGET(win));
 
     g_file_load_contents_async(
         file,
@@ -1386,8 +1386,8 @@ on_import_passwords_csv_file_read(GObject* object, GAsyncResult* result, gpointe
 
             if (reply.not_imported.empty()) {
                 uint n_imported = static_cast<uint>(reply.imported.size());
-                AdwDialog* dialog = delete_csv_passwords_dialog_new_for_import_result(n_imported, csv_file_path.c_str());
-                adw_dialog_present(dialog, parent);
+                OrionDialog* dialog = delete_csv_passwords_dialog_new_for_import_result(n_imported, csv_file_path.c_str());
+                orion_dialog_present(dialog, parent);
             } else {
                 // some items were not imported, show the dialog with details
                 ImportCsvPasswordsDialogOptions options{
@@ -1395,8 +1395,8 @@ on_import_passwords_csv_file_read(GObject* object, GAsyncResult* result, gpointe
                     .not_imported_items = reply.not_imported,
                     .show_open_passwords_button = show_open_passwords_button,
                 };
-                AdwDialog* dialog = import_csv_passwords_dialog_new_for_import_result(options);
-                adw_dialog_present(dialog, parent);
+                OrionDialog* dialog = import_csv_passwords_dialog_new_for_import_result(options);
+                orion_dialog_present(dialog, parent);
             }
         });
 }
@@ -1489,7 +1489,7 @@ static void
 present_create_import_profile_dialog(MainWindow* main_window, const std::string& source_directory)
 {
     orion::gtk::WeakRefWrapper main_window_weak(main_window);
-    AdwDialog* dialog = profile_dialog_new_import([main_window_weak, source_directory](orion::CreateProfileReply reply){
+    OrionDialog* dialog = profile_dialog_new_import([main_window_weak, source_directory](orion::CreateProfileReply reply){
         if (reply.err) {
             VERIFY_LOG(reply.err);
             return;
@@ -1503,7 +1503,7 @@ present_create_import_profile_dialog(MainWindow* main_window, const std::string&
         MainWindow* main_window = MAIN_WINDOW(main_window_ref.get());
         present_import_profile_data_dialog(main_window, source_directory, reply.id);
     });
-    adw_dialog_present(dialog, GTK_WIDGET(main_window));
+    orion_dialog_present(dialog, GTK_WIDGET(main_window));
 }
 
 static void
@@ -2205,7 +2205,7 @@ show_tab_overview(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 void
 show_downloads(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
-    adw_dialog_present(downloads_dialog_new(), GTK_WIDGET(user_data));
+    orion_dialog_present(downloads_dialog_new(), GTK_WIDGET(user_data));
 }
 
 void
@@ -3083,7 +3083,7 @@ void
 install_site_as_app(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-	adw_dialog_present(install_site_as_app_dialog_new(), GTK_WIDGET(win));
+	orion_dialog_present(install_site_as_app_dialog_new(), GTK_WIDGET(win));
 }
 
 void
@@ -3570,7 +3570,7 @@ void
 import_button_from_url_impl(MainWindow* win, orion::ProgrammableButtonId button_id)
 {
     orion::ProfileId profile_id = main_window_get_current_profile_id(win);
-    AdwDialog* dialog = import_from_url_dialog_new();
+    OrionDialog* dialog = import_from_url_dialog_new();
     ImportButtonContextData* context_data = new ImportButtonContextData{
         .id = button_id,
         .profile_id = profile_id
@@ -3580,7 +3580,7 @@ import_button_from_url_impl(MainWindow* win, orion::ProgrammableButtonId button_
             delete static_cast<ImportButtonContextData*>(data);
         }, G_CONNECT_DEFAULT);
 
-    adw_dialog_present(dialog, GTK_WIDGET(win));
+    orion_dialog_present(dialog, GTK_WIDGET(win));
 }
 
 void
@@ -6717,7 +6717,7 @@ edit_bookmark(GSimpleAction* self, GVariant* parameter, gpointer user_data)
     }
     defer([thing]{ g_object_unref(thing); });
     BookmarksColumnviewItem* item = BOOKMARKS_COLUMNVIEW_ITEM(thing);
-    adw_dialog_present(edit_bookmark_dialog_new_for_id(bookmarks_columnview_item_get_id(item).bookmark_id), GTK_WIDGET(win));
+    orion_dialog_present(edit_bookmark_dialog_new_for_id(bookmarks_columnview_item_get_id(item).bookmark_id), GTK_WIDGET(win));
 }
 
 void
@@ -6797,7 +6797,7 @@ void
 import_passwords_from_extension(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-    adw_dialog_present(import_from_extension_dialog_new(), GTK_WIDGET(win));
+    orion_dialog_present(import_from_extension_dialog_new(), GTK_WIDGET(win));
 }
 
 void

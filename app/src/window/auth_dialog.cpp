@@ -9,7 +9,7 @@
 
 struct _AuthDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
     WebKitAuthenticationRequest* request; //How to pass in this request
     GtkEntry* username_entry;
     GtkPasswordEntry* password_entry;
@@ -19,9 +19,9 @@ struct _AuthDialog
     GtkLabel* security_label;
 };
 
-G_DEFINE_TYPE(AuthDialog, auth_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(AuthDialog, auth_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 auth_dialog_new(WebKitAuthenticationRequest* request, gboolean is_secure)
 {   
     AuthDialog* dialog = AUTH_DIALOG(g_object_new(AUTH_DIALOG_TYPE, NULL));
@@ -59,11 +59,11 @@ auth_dialog_new(WebKitAuthenticationRequest* request, gboolean is_secure)
 
 
     webkit_security_origin_unref(origin);
-    return ADW_DIALOG(dialog);
+    return ORION_DIALOG(dialog);
 }
 
 static void
-on_auth_dialog_close(AdwDialog* dialog, gpointer user_data)
+on_auth_dialog_close(OrionDialog* dialog, gpointer user_data)
 {
     AuthDialog* self = AUTH_DIALOG(dialog);
 
@@ -91,7 +91,7 @@ on_cancel_button_clicked(GtkButton* button, gpointer user_data)
     webkit_authentication_request_cancel(self->request);
 
     self->auth_handeled = TRUE;
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
@@ -116,7 +116,7 @@ on_log_in_button_clicked(GtkButton* button, gpointer user_data)
     webkit_credential_free(credential); //TODO Potential use after free in signals?
 
     self->auth_handeled = TRUE;
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void 

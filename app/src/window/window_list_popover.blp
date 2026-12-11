@@ -46,7 +46,8 @@ Box sync_page {
   }
 }
 
-template $WindowListPopover: Adw.Dialog {
+template $WindowListPopover: $OrionDialog {
+  title: _("Windows");
   width-request: 300;
   height-request: 500;
   name:"window-list-popover";

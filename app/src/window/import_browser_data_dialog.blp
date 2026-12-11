@@ -1,7 +1,8 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $ImportBrowserDataDialog: Adw.Dialog {
+template $ImportBrowserDataDialog: $OrionDialog {
+  title: _("Import Browser Data");
   content-width: 400;
   content-height: 200;
   name: "import-browser-data-dialog";

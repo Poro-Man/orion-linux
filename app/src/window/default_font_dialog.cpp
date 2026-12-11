@@ -8,27 +8,27 @@
 
 struct _DefaultFontDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 };
 
-G_DEFINE_TYPE(DefaultFontDialog, default_font_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(DefaultFontDialog, default_font_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 default_font_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(DEFAULT_FONT_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(DEFAULT_FONT_DIALOG_TYPE, NULL));
 }
 
 static void
 on_cancel_clicked(GtkButton* button, gpointer user_data)
 {
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
 on_done_clicked(GtkButton* button, gpointer user_data)
 {
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void

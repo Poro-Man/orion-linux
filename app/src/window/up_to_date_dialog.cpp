@@ -8,15 +8,15 @@
 
 struct _UpToDateDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 };
 
-G_DEFINE_TYPE(UpToDateDialog, up_to_date_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(UpToDateDialog, up_to_date_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 up_to_date_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(UP_TO_DATE_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(UP_TO_DATE_DIALOG_TYPE, NULL));
 }
 
 static void
@@ -38,7 +38,7 @@ on_cancel_clicked(GtkButton* button, gpointer user_data)
 {
 	orion::log_info("up_to_date: on_cancel_clicked()");
 
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void

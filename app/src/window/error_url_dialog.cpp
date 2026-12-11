@@ -5,15 +5,15 @@
 
 struct _ErrorUrlDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 };
 
-G_DEFINE_TYPE(ErrorUrlDialog, error_url_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(ErrorUrlDialog, error_url_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 error_url_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(ERROR_URL_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(ERROR_URL_DIALOG_TYPE, NULL));
 }
 
 static void

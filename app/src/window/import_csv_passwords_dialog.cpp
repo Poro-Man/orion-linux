@@ -11,7 +11,7 @@
 
 struct _ImportCsvPasswordsDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
     uint n_imported;
     std::vector<orion::PasswordItemDto> not_imported_items;
@@ -20,7 +20,7 @@ struct _ImportCsvPasswordsDialog
     GtkButton* open_passwords_button;
 };
 
-G_DEFINE_TYPE(ImportCsvPasswordsDialog, import_csv_passwords_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(ImportCsvPasswordsDialog, import_csv_passwords_dialog, ORION_TYPE_DIALOG)
 
 static void
 set_title_label(ImportCsvPasswordsDialog* self)
@@ -68,13 +68,13 @@ set_open_passwords_button_visible(ImportCsvPasswordsDialog* self, bool visible)
     gtk_widget_set_visible(GTK_WIDGET(self->open_passwords_button), visible);
 }
 
-AdwDialog*
+OrionDialog*
 import_csv_passwords_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(IMPORT_CSV_PASSWORDS_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(IMPORT_CSV_PASSWORDS_DIALOG_TYPE, NULL));
 }
 
-AdwDialog*
+OrionDialog*
 import_csv_passwords_dialog_new_for_import_result(ImportCsvPasswordsDialogOptions options)
 {
     ImportCsvPasswordsDialog* self = APP_IMPORT_CSV_PASSWORDS_DIALOG(import_csv_passwords_dialog_new());
@@ -86,21 +86,21 @@ import_csv_passwords_dialog_new_for_import_result(ImportCsvPasswordsDialogOption
     populate_list_box(self);
     set_open_passwords_button_visible(self, options.show_open_passwords_button);
 
-    return ADW_DIALOG(self);
+    return ORION_DIALOG(self);
 }
 
 static void
 on_ok_clicked(GtkButton* button, gpointer user_data)
 {
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
 on_open_password_preferences_clicked(GtkButton* button, gpointer user_data)
 {
-    AdwDialog* self = ADW_DIALOG(user_data);
+    OrionDialog* self = ORION_DIALOG(user_data);
     GtkWidget* parent = gtk_widget_get_parent(GTK_WIDGET(self));
-    adw_dialog_close(self);
+    orion_dialog_close(self);
 
     AdwDialog* bookmarks_dialog = bookmarks_dialog_new();
     bookmarks_dialog_sidebar_select(BOOKMARKS_DIALOG(bookmarks_dialog), 3); // Passwords page

@@ -7,12 +7,12 @@
 
 struct _ImportFromUrlDialog
 {
-    AdwDialog parent;
+    OrionDialog parent;
 
     GtkEntry* entry;
 };
 
-G_DEFINE_TYPE(ImportFromUrlDialog, import_from_url_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(ImportFromUrlDialog, import_from_url_dialog, ORION_TYPE_DIALOG)
 
 enum {
     SIG_FINISHED,
@@ -21,10 +21,10 @@ enum {
 
 static guint signals[N_SIGNALS] = {};
 
-AdwDialog*
+OrionDialog*
 import_from_url_dialog_new()
 {
-    return ADW_DIALOG(g_object_new(APP_TYPE_IMPORT_FROM_URL_DIALOG, NULL));
+    return ORION_DIALOG(g_object_new(APP_TYPE_IMPORT_FROM_URL_DIALOG, NULL));
 }
 
 static void
@@ -38,7 +38,7 @@ on_cancel_button_clicked(GtkButton* button, gpointer user_data)
 {
     ImportFromUrlDialog* dialog = APP_IMPORT_FROM_URL_DIALOG(user_data);
     g_signal_emit(user_data, signals[SIG_FINISHED], 0, NULL);
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
@@ -46,7 +46,7 @@ on_import_button_clicked(GtkButton* button, gpointer user_data)
 {
     ImportFromUrlDialog* dialog = APP_IMPORT_FROM_URL_DIALOG(user_data);
     g_signal_emit(user_data, signals[SIG_FINISHED], 0, gtk_editable_get_text(GTK_EDITABLE(dialog->entry)));
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void

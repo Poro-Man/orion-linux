@@ -6,10 +6,10 @@
 
 struct _VisitUnsecureWebsiteDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 };
 
-G_DEFINE_TYPE(VisitUnsecureWebsiteDialog, visit_unsecure_website_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(VisitUnsecureWebsiteDialog, visit_unsecure_website_dialog, ORION_TYPE_DIALOG)
 
 enum {
     ALLOW_ONCE,
@@ -20,15 +20,15 @@ enum {
 
 static guint signals[LAST_SIGNAL] = {0};
 
-AdwDialog*
+OrionDialog*
 visit_unsecure_website_dialog_new()
 {
     VisitUnsecureWebsiteDialog* dialog = VISIT_UNSECURE_WEBSITE_DIALOG(g_object_new(VISIT_UNSECURE_WEBSITE_DIALOG_TYPE, NULL));
-	return ADW_DIALOG(dialog);
+	return ORION_DIALOG(dialog);
 }
 
 static void
-on_permissions_request_dialog_close(AdwDialog* dialog, gpointer user_data)
+on_permissions_request_dialog_close(OrionDialog* dialog, gpointer user_data)
 {
     VisitUnsecureWebsiteDialog* self = VISIT_UNSECURE_WEBSITE_DIALOG(dialog);
 }
@@ -45,7 +45,7 @@ on_allow_once_button_clicked(GtkButton* button, gpointer user_data)
 {
     VisitUnsecureWebsiteDialog* self = VISIT_UNSECURE_WEBSITE_DIALOG(user_data);
     g_signal_emit(self, signals[ALLOW_ONCE], 0);
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
@@ -53,7 +53,7 @@ on_allow_always_button_clicked(GtkButton* button, gpointer user_data)
 {
     VisitUnsecureWebsiteDialog* self = VISIT_UNSECURE_WEBSITE_DIALOG(user_data);
     g_signal_emit(self, signals[ALWAYS_ALLOW_FOR_THIS_SITE], 0);
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
@@ -61,7 +61,7 @@ on_cancel_button_clicked(GtkButton* button, gpointer user_data)
 {
     VisitUnsecureWebsiteDialog* self = VISIT_UNSECURE_WEBSITE_DIALOG(user_data);
     g_signal_emit(self, signals[CANCEL], 0);
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void 

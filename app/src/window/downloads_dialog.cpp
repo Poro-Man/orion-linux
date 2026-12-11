@@ -18,10 +18,10 @@ namespace {
 
 struct _DownloadsDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
     GtkListView* downloads_listview;
-    AdwDialog* move_to_trash_dialog;
+    OrionDialog* move_to_trash_dialog;
     GtkExpressionWatch* profile_id_watch;
 
     uint download_count;
@@ -29,7 +29,7 @@ struct _DownloadsDialog
     CppWrapper cpp_data;
 };
 
-G_DEFINE_TYPE(DownloadsDialog, downloads_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(DownloadsDialog, downloads_dialog, ORION_TYPE_DIALOG)
 
 enum {
     PROP_0,
@@ -39,10 +39,10 @@ enum {
 
 static GParamSpec* obj_properties[N_PROPS];
 
-AdwDialog*
+OrionDialog*
 downloads_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(DOWNLOADS_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(DOWNLOADS_DIALOG_TYPE, NULL));
 }
 
 static void
@@ -50,16 +50,16 @@ on_move_to_trash_button_clicked(GtkButton* button, DownloadsDialog* self)
 {
     // Close the popup to avoid consuming the first click on the newly-created
     // confirmation modal dialog below
-    //adw_dialog_close(ADW_DIALOG(self));
+    //orion_dialog_close(ORION_DIALOG(self));
 
-    adw_dialog_present(self->move_to_trash_dialog, GTK_WIDGET(self));
+    orion_dialog_present(self->move_to_trash_dialog, GTK_WIDGET(self));
 }
 
 static void
 on_context_menu_closed(GtkWidget* downloads_item_widget, gpointer user_data)
 {
     // orion::log_verbose("context menu closed");
-    // AdwDialog* self = ADW_DIALOG(gtk_widget_get_ancestor(downloads_item_widget, GTK_TYPE_DIALOG));
+    // OrionDialog* self = ORION_DIALOG(gtk_widget_get_ancestor(downloads_item_widget, GTK_TYPE_DIALOG));
     // //gtk_popover_set_autohide(self, false);
     // //gtk_popover_popup(self);
 
@@ -329,7 +329,7 @@ downloads_dialog_dispose(GObject* object)
     }
     if(self->move_to_trash_dialog)
     {
-        adw_dialog_force_close(ADW_DIALOG(self->move_to_trash_dialog));
+        orion_dialog_force_close(ORION_DIALOG(self->move_to_trash_dialog));
     }
     g_clear_object(&self->move_to_trash_dialog);
     if(self->profile_id_watch)
@@ -391,7 +391,7 @@ downloads_dialog_on_dialog_clicked(GtkWidget* box, gint n_press, gdouble x, gdou
     }
     if(!gtk_widget_contains(box, box_point.x, box_point.y))
     {
-        adw_dialog_close(ADW_DIALOG(dialog));
+        orion_dialog_close(ORION_DIALOG(dialog));
         gtk_gesture_set_state(GTK_GESTURE(gesture), GTK_EVENT_SEQUENCE_CLAIMED);
     }
 }

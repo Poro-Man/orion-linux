@@ -10,19 +10,19 @@
 
 struct _UpdatingOrionDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
 	GtkProgressBar* progress_bar;
 	guint progress_timer_id;
 	double fraction_downloaded;
 };
 
-G_DEFINE_TYPE(UpdatingOrionDialog, updating_orion_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(UpdatingOrionDialog, updating_orion_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 updating_orion_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(UPDATING_ORION_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(UPDATING_ORION_DIALOG_TYPE, NULL));
 }
 
 static gboolean
@@ -63,9 +63,9 @@ on_cancel_clicked(GtkButton* button, gpointer user_data)
 {
 	orion::log_info("updating_orion: on_cancel_clicked()");
 
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 
-	adw_dialog_present(up_to_date_dialog_new(), GTK_WIDGET(orion::gtk::get_parent_window(GTK_WIDGET(user_data))));
+	orion_dialog_present(up_to_date_dialog_new(), GTK_WIDGET(orion_dialog_get_host_window(GTK_WIDGET(user_data))));
 }
 
 static void

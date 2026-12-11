@@ -10,18 +10,18 @@
 
 struct _CheckForUpdatesDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
 	GtkProgressBar* progress_bar;
 	guint progress_timer_id;
 };
 
-G_DEFINE_TYPE(CheckForUpdatesDialog, check_for_updates_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(CheckForUpdatesDialog, check_for_updates_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 check_for_updates_dialog_new()
 {
-	AdwDialog* dialog = ADW_DIALOG(g_object_new(CHECK_FOR_UPDATES_DIALOG_TYPE, NULL));
+	OrionDialog* dialog = ORION_DIALOG(g_object_new(CHECK_FOR_UPDATES_DIALOG_TYPE, NULL));
 	orion::log_debug("check_for_updates: %p", dialog);
 	return dialog;
 }
@@ -59,9 +59,9 @@ on_cancel_clicked(GtkButton* button, gpointer user_data)
 {
 	orion::log_info("check_for_updates: on_cancel_clicked()");
 
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 
-	adw_dialog_present(software_update_dialog_new(), GTK_WIDGET(orion::gtk::get_parent_window(GTK_WIDGET(user_data))));
+	orion_dialog_present(software_update_dialog_new(), GTK_WIDGET(orion_dialog_get_host_window(GTK_WIDGET(user_data))));
 }
 
 static void

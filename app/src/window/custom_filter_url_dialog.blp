@@ -1,7 +1,8 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $CustomFilterUrlDialog: Adw.Dialog {
+template $CustomFilterUrlDialog: $OrionDialog {
+  title: _("Custom Filter List");
   content-width: 400;
   Adw.ToolbarView {
     margin-start:15;

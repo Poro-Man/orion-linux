@@ -1,7 +1,7 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $InstallSiteAsAppDialog: Adw.Dialog {
+template $InstallSiteAsAppDialog: $OrionDialog {
   width-request: 400;
   height-request: 250; // TODO: content-height throws warning in runtime when set too low
   title: _("Install Site as App");

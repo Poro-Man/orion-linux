@@ -1,11 +1,11 @@
 #pragma once
 
 #include <gtk/gtk.h>
-#include <adwaita.h>
+#include "widget/orion_dialog.h"
 #include "../app.h"
 
 #define AUTH_DIALOG_TYPE (auth_dialog_get_type ())
 
-G_DECLARE_FINAL_TYPE(AuthDialog, auth_dialog, AUTH, DIALOG, AdwDialog)
+G_DECLARE_FINAL_TYPE(AuthDialog, auth_dialog, AUTH, DIALOG, OrionDialog)
 
-AdwDialog* auth_dialog_new(WebKitAuthenticationRequest* request, gboolean is_secure);
+OrionDialog* auth_dialog_new(WebKitAuthenticationRequest* request, gboolean is_secure);

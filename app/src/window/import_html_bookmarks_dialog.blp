@@ -1,7 +1,8 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $ImportHtmlBookmarksDialog: Adw.Dialog {
+template $ImportHtmlBookmarksDialog: $OrionDialog {
+  title: _("Import Bookmarks");
   content-width: 400;
   content-height: 150;
   name: "import-html-bookmarks-dialog";

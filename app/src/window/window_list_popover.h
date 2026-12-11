@@ -1,12 +1,12 @@
 #pragma once
 
 #include <gtk/gtk.h>
-#include <adwaita.h>
+#include "widget/orion_dialog.h"
 #include "app.h"
 
 // TODO: rename this to WindowListDialog
 #define WINDOW_LIST_POPOVER_TYPE (window_list_popover_get_type())
 
-G_DECLARE_FINAL_TYPE(WindowListPopover, window_list_popover, WINDOW_LIST, POPOVER, AdwDialog)
+G_DECLARE_FINAL_TYPE(WindowListPopover, window_list_popover, WINDOW_LIST, POPOVER, OrionDialog)
 
-AdwDialog* window_list_popover_new();
+OrionDialog* window_list_popover_new();

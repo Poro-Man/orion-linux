@@ -6,15 +6,15 @@
 
 struct _SubmitNonSecureFormDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 };
 
-G_DEFINE_TYPE(SubmitNonSecureFormDialog, submit_non_secure_form_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(SubmitNonSecureFormDialog, submit_non_secure_form_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 submit_non_secure_form_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(SUBMIT_NON_SECURE_FORM_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(SUBMIT_NON_SECURE_FORM_DIALOG_TYPE, NULL));
 }
 
 static void
@@ -28,7 +28,7 @@ on_close_button_clicked(GtkButton* button, gpointer user_data)
 {
 	orion::log_debug("submit_non_secure_form: on_close_button_clicked()");
 
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void 

@@ -1,5 +1,6 @@
 #include <gdk/gdk.h>
 #include <adwaita.h>
+#include "widget/orion_dialog.h"
 
 #include "../app.h"
 #include "add_web_extension_dialog.h"
@@ -8,16 +9,16 @@
 
 struct _AddWebExtensionDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
     WebExtensions::ExtensionInfo extension;
     std::shared_ptr<WebExtensions::WebExtensionInstallSource> source;
     GtkLabel* add_label;
     int response;
 };
 
-G_DEFINE_TYPE(AddWebExtensionDialog, add_web_extension_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(AddWebExtensionDialog, add_web_extension_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 add_web_extension_dialog_new(const WebExtensions::ExtensionInfo& extension, std::shared_ptr<WebExtensions::WebExtensionInstallSource> source)
 {
     AddWebExtensionDialog* win = ADD_WEB_EXTENSION_DIALOG(g_object_new(ADD_WEB_EXTENSION_DIALOG_TYPE, NULL));
@@ -27,7 +28,7 @@ add_web_extension_dialog_new(const WebExtensions::ExtensionInfo& extension, std:
     std::string name = extension.displayName.value_or("");
     std::string add_label_text = orion::text::translatef(_("Would you like to add the web extension '%1$s'?"), name.c_str());
     gtk_label_set_text(win->add_label, add_label_text.c_str());
-    return ADW_DIALOG(win);
+    return ORION_DIALOG(win);
 }
 
 WebExtensions::ExtensionInfo
@@ -54,14 +55,14 @@ on_add_clicked(GtkButton* button, AddWebExtensionDialog* win)
     if(win->response == GTK_RESPONSE_NONE) {
         win->response = GTK_RESPONSE_OK;
     }
-    adw_dialog_close(ADW_DIALOG(win));
+    orion_dialog_close(ORION_DIALOG(win));
 }
 
 static void
 on_cancel_clicked(GtkButton* button, AddWebExtensionDialog* win)
 {
     win->response = GTK_RESPONSE_CANCEL;
-    adw_dialog_close(ADW_DIALOG(win));
+    orion_dialog_close(ORION_DIALOG(win));
 }
 
 static void

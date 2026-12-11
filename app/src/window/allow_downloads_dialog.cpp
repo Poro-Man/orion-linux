@@ -5,15 +5,15 @@
 
 struct _AllowDownloadsDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 };
 
-G_DEFINE_TYPE(AllowDownloadsDialog, allow_downloads_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(AllowDownloadsDialog, allow_downloads_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 allow_downloads_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(ALLOW_DOWNLOADS_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(ALLOW_DOWNLOADS_DIALOG_TYPE, NULL));
 }
 
 static void

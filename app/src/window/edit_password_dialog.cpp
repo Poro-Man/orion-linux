@@ -8,7 +8,7 @@
 
 struct _EditPasswordDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
     orion::PasswordItemId id;
     GString* url;
@@ -40,12 +40,12 @@ struct _EditPasswordDialog
     guint timer_id;
 };
 
-G_DEFINE_TYPE(EditPasswordDialog, edit_password_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(EditPasswordDialog, edit_password_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 edit_password_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(EDIT_PASSWORD_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(EDIT_PASSWORD_DIALOG_TYPE, NULL));
 }
 
 static void
@@ -150,7 +150,7 @@ void edit_password_dialog_set_verification_code(EditPasswordDialog* dialog, cons
 static void
 on_cancel_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
@@ -181,7 +181,7 @@ on_save_password_clicked(GtkButton* button, gpointer user_data)
         if (!dialog_strong) return;
         EditPasswordDialog* dialog = APP_EDIT_PASSWORD_DIALOG(dialog_strong.get());
 
-        adw_dialog_close(ADW_DIALOG(dialog));
+        orion_dialog_close(ORION_DIALOG(dialog));
     });
 }
 
@@ -189,7 +189,7 @@ static void
 on_delete_verification_code_clicked(GtkButton* button, gpointer user_data)
 {
     EditPasswordDialog* self = APP_EDIT_PASSWORD_DIALOG(user_data);
-    AdwDialog* dialog = delete_verification_code_dialog_new();
+    OrionDialog* dialog = delete_verification_code_dialog_new();
 
     delete_verification_code_dialog_set_delete_cb(
         DELETE_VERIFICATION_CODE_DIALOG(dialog),
@@ -221,7 +221,7 @@ on_delete_verification_code_clicked(GtkButton* button, gpointer user_data)
         },
         self
     );
-    adw_dialog_present(dialog, GTK_WIDGET(user_data));
+    orion_dialog_present(dialog, GTK_WIDGET(user_data));
 }
 
 static void
@@ -235,7 +235,7 @@ on_setup_clicked(GtkButton* button, gpointer user_data)
     std::string code;
     orion::Error err = global_core_api->generate_totp_verification_code(query, &code);
     if (err) {
-        adw_dialog_present(invalid_setup_key_dialog_new(), GTK_WIDGET(user_data));
+        orion_dialog_present(invalid_setup_key_dialog_new(), GTK_WIDGET(user_data));
         VERIFY_LOG(err);
     }
 

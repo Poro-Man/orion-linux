@@ -10,20 +10,20 @@
 // TODO: rename this to WindowListDialog
 struct _WindowListPopover
 {
-	AdwDialog parent;
+	OrionDialog parent;
     GtkListView* synced_devices_list_view;
 };
 
-G_DEFINE_TYPE(WindowListPopover, window_list_popover, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(WindowListPopover, window_list_popover, ORION_TYPE_DIALOG)
 
 // TODO: fix this hack
 // This is a workaround - this stores the last window list popover needed to handle the "response" signal
 static WindowListPopover* window_list_popover;
 
-AdwDialog*
+OrionDialog*
 window_list_popover_new()
 {
-	auto popover = ADW_DIALOG(g_object_new(WINDOW_LIST_POPOVER_TYPE, NULL));
+	auto popover = ORION_DIALOG(g_object_new(WINDOW_LIST_POPOVER_TYPE, NULL));
     window_list_popover = WINDOW_LIST_POPOVER(popover);
 	return popover;
 }

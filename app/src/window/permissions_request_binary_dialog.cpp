@@ -19,7 +19,7 @@ namespace //force internal linkage to avoid potential ODR violations
 
 struct _PermissionsRequestBinaryDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
     
     GtkLabel* perm_label;
     GtkLabel* change_label;
@@ -28,9 +28,9 @@ struct _PermissionsRequestBinaryDialog
     PermissionReqestBinaryDialogCppWrapper cpp_wrapper;
 };
 
-G_DEFINE_TYPE(PermissionsRequestBinaryDialog, permissions_request_binary_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(PermissionsRequestBinaryDialog, permissions_request_binary_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 permissions_request_binary_dialog_new(PermissionHandler* handler, const std::string& website, std::shared_ptr<orion::gtk::GObjectPtr> request_ultra_ptr)
 {
     orion::log_debug("Display permissions request dialog.");
@@ -44,7 +44,7 @@ permissions_request_binary_dialog_new(PermissionHandler* handler, const std::str
     gtk_label_set_text(dialog->perm_label, handler->primary_description(dialog->cpp_wrapper.website).c_str());
     gtk_label_set_text(dialog->change_label, handler->secondary_description().c_str());
 
-	return ADW_DIALOG(dialog);
+	return ORION_DIALOG(dialog);
 }
 
 static void 
@@ -64,7 +64,7 @@ resolve_request(gpointer user_data , gboolean allow, gboolean rememberChoice){
 
     dialog->request_handeled = TRUE;
 
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 

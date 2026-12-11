@@ -2,28 +2,28 @@
 
 struct _CrashReporterDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
     GtkTextView* details_text_view;
 };
 
-G_DEFINE_TYPE(CrashReporterDialog, crash_reporter_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(CrashReporterDialog, crash_reporter_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 crash_reporter_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(CRASH_REPORTER_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(CRASH_REPORTER_DIALOG_TYPE, NULL));
 }
 
 static void
 on_dont_send_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
 on_send_crash_log_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void

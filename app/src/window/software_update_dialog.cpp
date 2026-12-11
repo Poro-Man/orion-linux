@@ -8,15 +8,15 @@
 
 struct _SoftwareUpdateDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 };
 
-G_DEFINE_TYPE(SoftwareUpdateDialog, software_update_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(SoftwareUpdateDialog, software_update_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 software_update_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(SOFTWARE_UPDATE_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(SOFTWARE_UPDATE_DIALOG_TYPE, NULL));
 }
 
 static void
@@ -30,9 +30,9 @@ on_install_update_clicked(GtkButton* button, gpointer user_data)
 {
 	orion::log_info("software_update: on_install_update_clicked()");
 
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 
-	adw_dialog_present(updating_orion_dialog_new(), GTK_WIDGET(orion::gtk::get_parent_window(GTK_WIDGET(user_data))));
+	orion_dialog_present(updating_orion_dialog_new(), GTK_WIDGET(orion_dialog_get_host_window(GTK_WIDGET(user_data))));
 }
 
 static void

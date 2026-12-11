@@ -1,11 +1,11 @@
 #pragma once
 
 #include <gtk/gtk.h>
-#include <adwaita.h>
+#include "widget/orion_dialog.h"
 #include "app.h"
 
 #define IMPORT_FROM_EXTENSION_DIALOG_TYPE (import_from_extension_dialog_get_type())
 
-G_DECLARE_FINAL_TYPE(ImportFromExtensionDialog, import_from_extension_dialog, IMPORT_FROM_EXTENSION, DIALOG, AdwDialog)
+G_DECLARE_FINAL_TYPE(ImportFromExtensionDialog, import_from_extension_dialog, IMPORT_FROM_EXTENSION, DIALOG, OrionDialog)
 
-AdwDialog* import_from_extension_dialog_new();
+OrionDialog* import_from_extension_dialog_new();

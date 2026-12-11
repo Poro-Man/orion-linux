@@ -18,7 +18,7 @@ struct AddWebsiteDialogContext {
 
 struct _AddWebsiteDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
     GtkButton* cancel_button;
     GtkButton* add_button;
@@ -27,7 +27,7 @@ struct _AddWebsiteDialog
     AddWebsiteDialogContext* context;
 };
 
-G_DEFINE_TYPE(AddWebsiteDialog, add_website_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(AddWebsiteDialog, add_website_dialog, ORION_TYPE_DIALOG)
 
 static void
 add_website_dialog_update_options(AddWebsiteDialog* dialog)
@@ -45,7 +45,7 @@ add_website_dialog_update_options(AddWebsiteDialog* dialog)
     gtk_widget_set_sensitive(GTK_WIDGET(dialog->add_button), dialog->context && !dialog->context->options.empty());
 }
 
-AdwDialog*
+OrionDialog*
 add_website_dialog_new(
     orion::ProfileId profile_id,
     const std::string& key_name,
@@ -61,13 +61,13 @@ add_website_dialog_new(
         .options = std::move(options),
     };
     add_website_dialog_update_options(dialog);
-	return ADW_DIALOG(dialog);
+	return ORION_DIALOG(dialog);
 }
 
 static void
 on_cancel_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static std::string
@@ -111,7 +111,7 @@ on_add_clicked(GtkButton* button, gpointer user_data)
         VERIFY_LOG(reply.err);
     });
 
-    adw_dialog_close(ADW_DIALOG(dialog));
+    orion_dialog_close(ORION_DIALOG(dialog));
 }
 
 static void

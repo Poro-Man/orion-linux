@@ -13,7 +13,7 @@
 
 struct _CertificateInfoDialog
 {
-    AdwDialog parent;
+    OrionDialog parent;
 
     GtkLabel* title_label;
     GtkListBox* certificate_list;
@@ -23,7 +23,7 @@ struct _CertificateInfoDialog
     GTlsCertificateFlags tls_errors;
 };
 
-G_DEFINE_TYPE(CertificateInfoDialog, certificate_info_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(CertificateInfoDialog, certificate_info_dialog, ORION_TYPE_DIALOG)
 
 static void certificate_info_dialog_populate_details(CertificateInfoDialog* self, GTlsCertificate* certificate);
 
@@ -782,12 +782,12 @@ certificate_info_dialog_set_certificate_info(
     }
 }
 
-AdwDialog*
+OrionDialog*
 certificate_info_dialog_new(GTlsCertificate* certificate, GTlsCertificateFlags tls_errors, const char* uri)
 {
     auto dialog = CERTIFICATE_INFO_DIALOG(g_object_new(CERTIFICATE_INFO_DIALOG_TYPE, NULL));
     certificate_info_dialog_set_certificate_info(dialog, certificate, tls_errors, uri);
-    return ADW_DIALOG(dialog);
+    return ORION_DIALOG(dialog);
 }
 
 static void
@@ -812,7 +812,7 @@ static void
 on_ok_button_clicked(GtkButton* button, gpointer user_data)
 {
     auto win = CERTIFICATE_INFO_DIALOG(user_data);
-    adw_dialog_close(ADW_DIALOG(win));
+    orion_dialog_close(ORION_DIALOG(win));
 }
 
 static void

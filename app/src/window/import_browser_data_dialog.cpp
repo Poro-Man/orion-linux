@@ -10,28 +10,28 @@
 
 struct _ImportBrowserDataDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
     GtkListBox* list_box;
 };
 
-G_DEFINE_TYPE(ImportBrowserDataDialog, import_browser_data_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(ImportBrowserDataDialog, import_browser_data_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 import_browser_data_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(IMPORT_BROWSER_DATA_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(IMPORT_BROWSER_DATA_DIALOG_TYPE, NULL));
 }
 
 static void
 on_cancel_clicked(GtkButton* button, gpointer user_data)
 {
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
 on_import_clicked(GtkButton* button, gpointer user_data)
 {
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 
     ImportBrowserDataDialog* self = IMPORT_BROWSER_DATA_DIALOG(user_data);
     GtkListBoxRow* row = gtk_list_box_get_selected_row(self->list_box);
@@ -39,9 +39,9 @@ on_import_clicked(GtkButton* button, gpointer user_data)
     orion::log_debug("on_import_clicked: name:%s", name);
 
     if (strcmp(name, "browser") == 0) {
-        adw_dialog_present(import_from_browser_dialog_new(), GTK_WIDGET(user_data));
+        orion_dialog_present(import_from_browser_dialog_new(), GTK_WIDGET(user_data));
     } else if (strcmp(name, "extension") == 0) {
-        adw_dialog_present(import_from_extension_dialog_new(), GTK_WIDGET(user_data));
+        orion_dialog_present(import_from_extension_dialog_new(), GTK_WIDGET(user_data));
     }
 }
 

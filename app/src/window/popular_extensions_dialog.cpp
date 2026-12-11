@@ -274,8 +274,8 @@ on_extension_fetched(PopularExtensionsDialog* self, std::shared_ptr<WebExtension
         return;
     }
     orion::log_debug("Fetched '%s'", sku.value.c_str());
-    AdwDialog* dialog = add_web_extension_dialog_new(extension, source);
-    adw_dialog_present(dialog, GTK_WIDGET(win));
+    OrionDialog* dialog = add_web_extension_dialog_new(extension, source);
+    orion_dialog_present(dialog, GTK_WIDGET(win));
     g_signal_connect(dialog, "closed", G_CALLBACK(on_add_web_extension_dialog_closed), self);
 }
 

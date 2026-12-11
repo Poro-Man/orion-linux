@@ -21,7 +21,7 @@ struct StagedFilterList {
 
 struct _FilterListsDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
     GtkListBox* list_box;
     GtkTextBuffer* custom_filter_buffer;
@@ -40,7 +40,7 @@ struct _FilterListsDialog
     bool is_loading_data{};
 };
 
-G_DEFINE_TYPE(FilterListsDialog, filter_lists_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(FilterListsDialog, filter_lists_dialog, ORION_TYPE_DIALOG)
 
 static void stage_user_filter_list(FilterListsDialog* self, const orion::FilterListDto& filter_list);
 static void on_filter_list_toggled(GtkCheckButton* check_button, gpointer user_data);
@@ -49,10 +49,10 @@ namespace {
 constexpr char filter_list_data_key[] = "filter-list";
 }
 
-AdwDialog*
+OrionDialog*
 filter_lists_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(FILTER_LISTS_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(FILTER_LISTS_DIALOG_TYPE, NULL));
 }
 
 static int64_t
@@ -96,7 +96,7 @@ on_add_button_clicked(GtkButton* button, gpointer user_data)
         return;
     }
 
-    AdwDialog* dialog = custom_filter_url_dialog_new();
+    OrionDialog* dialog = custom_filter_url_dialog_new();
     orion::ProfileId profile_id = main_window_get_current_profile_id(main_window);
     orion::gtk::WeakRefWrapper self_weak(self);
     custom_filter_url_dialog_set_url_exists_callback(
@@ -140,14 +140,14 @@ on_add_button_clicked(GtkButton* button, gpointer user_data)
             stage_user_filter_list(FILTER_LISTS_DIALOG(self_strong.get()), filter_list);
         }
     );
-    adw_dialog_present(dialog, GTK_WIDGET(self));
+    orion_dialog_present(dialog, GTK_WIDGET(self));
 }
 
 static void
 on_cancel_button_clicked(GtkButton* button, gpointer user_data)
 {
     (void)button;
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 struct EditFilterListActionData {
@@ -175,7 +175,7 @@ on_edit_filter_list_action_activate(GSimpleAction*, GVariant*, gpointer user_dat
     auto parent_strong = data->parent_dialog.lock();
     if (!parent_strong) return;
 
-    AdwDialog* dialog = custom_filter_url_dialog_new();
+    OrionDialog* dialog = custom_filter_url_dialog_new();
     custom_filter_url_dialog_set_filter_list(
         CUSTOM_FILTER_URL_DIALOG(dialog),
         data->filter_list
@@ -195,7 +195,7 @@ on_edit_filter_list_action_activate(GSimpleAction*, GVariant*, gpointer user_dat
             stage_user_filter_list(FILTER_LISTS_DIALOG(parent_strong.get()), filter_list);
         }
     );
-    adw_dialog_present(dialog, GTK_WIDGET(parent_strong.get()));
+    orion_dialog_present(dialog, GTK_WIDGET(parent_strong.get()));
 }
 
 static void
@@ -715,7 +715,7 @@ on_staged_filter_list_operation_finished(
             "on_staged_filter_list_operation_finished: failed to get root main window");
     }
 
-    adw_dialog_close(ADW_DIALOG(self));
+    orion_dialog_close(ORION_DIALOG(self));
 }
 
 static void
@@ -724,7 +724,7 @@ on_done_button_clicked(GtkButton* button, gpointer user_data)
     FilterListsDialog* self = FILTER_LISTS_DIALOG(user_data);
     if (self->staged_filter_lists->empty()
         && self->staged_removed_filter_list_ids->empty()) {
-        adw_dialog_close(ADW_DIALOG(self));
+        orion_dialog_close(ORION_DIALOG(self));
         return;
     }
 

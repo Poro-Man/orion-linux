@@ -1,12 +1,12 @@
 #pragma once
 
 #include <gtk/gtk.h>
-#include <adwaita.h>
+#include "widget/orion_dialog.h"
 #include "app.h"
 
 #define DELETE_CSV_PASSWORDS_DIALOG_TYPE (delete_csv_passwords_dialog_get_type())
 
-G_DECLARE_FINAL_TYPE(DeleteCsvPasswordsDialog, delete_csv_passwords_dialog, APP, DELETE_CSV_PASSWORDS_DIALOG, AdwDialog)
+G_DECLARE_FINAL_TYPE(DeleteCsvPasswordsDialog, delete_csv_passwords_dialog, APP, DELETE_CSV_PASSWORDS_DIALOG, OrionDialog)
 
-AdwDialog* delete_csv_passwords_dialog_new();
-AdwDialog* delete_csv_passwords_dialog_new_for_import_result(uint n_imported, const char* csv_file_name);
+OrionDialog* delete_csv_passwords_dialog_new();
+OrionDialog* delete_csv_passwords_dialog_new_for_import_result(uint n_imported, const char* csv_file_name);

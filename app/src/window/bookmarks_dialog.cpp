@@ -137,7 +137,7 @@ bookmarks_dialog_get_passwords_search_filter(BookmarksDialog* self)
 static void
 on_new_profile_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_present(profile_dialog_new_create(), GTK_WIDGET(user_data));
+    orion_dialog_present(profile_dialog_new_create(), GTK_WIDGET(user_data));
 }
 
 static void

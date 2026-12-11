@@ -5,10 +5,10 @@
 
 struct _MoveDownloadsToTrashDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 };
 
-G_DEFINE_TYPE(MoveDownloadsToTrashDialog, move_downloads_to_trash_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(MoveDownloadsToTrashDialog, move_downloads_to_trash_dialog, ORION_TYPE_DIALOG)
 
 enum {
     SIGNAL_FINISHED,
@@ -21,20 +21,20 @@ static void
 on_cancel_button_clicked(GtkButton* button, MoveDownloadsToTrashDialog* win)
 {
     g_signal_emit(win, obj_signals[SIGNAL_FINISHED], 0, MoveDownloadsToTrashDialogResult::cancel);
-	adw_dialog_close(ADW_DIALOG(win));
+	orion_dialog_close(ORION_DIALOG(win));
 }
 
 static void
 on_confirm_button_clicked(GtkButton* button, MoveDownloadsToTrashDialog* win)
 {
     g_signal_emit(win, obj_signals[SIGNAL_FINISHED], 0, MoveDownloadsToTrashDialogResult::confirm);
-	adw_dialog_close(ADW_DIALOG(win));
+	orion_dialog_close(ORION_DIALOG(win));
 }
 
-AdwDialog*
+OrionDialog*
 move_downloads_to_trash_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(MOVE_DOWNLOADS_TO_TRASH_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(MOVE_DOWNLOADS_TO_TRASH_DIALOG_TYPE, NULL));
 }
 
 static void

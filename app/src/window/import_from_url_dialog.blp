@@ -1,7 +1,8 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $ImportFromUrlDialog: Adw.Dialog {
+template $ImportFromUrlDialog: $OrionDialog {
+  title: _("Import from URL");
   width-request: 500;
 
   Box {

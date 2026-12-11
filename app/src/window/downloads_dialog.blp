@@ -1,7 +1,8 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $DownloadsDialog: Adw.Dialog {
+template $DownloadsDialog: $OrionDialog {
+  title: _("Downloads");
   width-request: 500;
   follows-content-size: true;
   Box content_box {
