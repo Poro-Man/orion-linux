@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include <string>
+#include "widget/orion_split_view.h"
 #include <atomic>
 
 #include "js_sidebar.h"
@@ -115,8 +116,8 @@ on_close_clicked(GtkButton* button, JsSidebar* self)
     if(!MAIN_IS_WINDOW(root)) return;
     MainWindow* win = MAIN_WINDOW(root);
 
-    AdwOverlaySplitView* view = main_window_get_js_sidebar_split_view(win);
-    adw_overlay_split_view_set_show_sidebar(view, false);
+    OrionOverlaySplitView* view = main_window_get_js_sidebar_split_view(win);
+    orion_overlay_split_view_set_show_sidebar(view, false);
 }
 
 

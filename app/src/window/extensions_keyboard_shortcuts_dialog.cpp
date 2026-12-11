@@ -12,7 +12,7 @@ struct _ExtensionsKeyboardShortcutsDialog
 	OrionDialog parent;
     orion::ExtensionId id;
 
-    AdwPreferencesPage* pref_page;
+    GtkWidget* pref_page;
     OrionAcceleratorEntry* activate_accelerator_entry;
     OrionAcceleratorEntry* lock_accelerator_entry;
 };

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <gtk/gtk.h>
+#include "widget/orion_split_view.h"
 #include <adwaita.h>
 #include <core/webextensions/runtime.h>
 #include <webextensions/webview_factory_host.h>
@@ -56,7 +57,7 @@ MainWindow* main_window_new(
 SaveWindowPopover* main_window_on_save_window(MainWindow* win);
 OrionWebviewTabView* main_window_get_webview_tab_view(MainWindow* win);
 Sidebar* main_window_get_sidebar(MainWindow* win);
-AdwOverlaySplitView* main_window_get_js_sidebar_split_view(MainWindow* win);
+OrionOverlaySplitView* main_window_get_js_sidebar_split_view(MainWindow* win);
 TabBar* main_window_get_tab_bar(MainWindow* win);
 GtkPopover* main_window_get_window_list_popover(MainWindow* win);
 //currently only set by right button_released_handler

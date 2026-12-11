@@ -1,6 +1,6 @@
 #include "widget/header_bar_util.h"
 
-#include <adwaita.h>
+#include "widget/orion_split_view.h"
 #include <string>
 
 namespace orion::gtk {
@@ -13,10 +13,10 @@ enum class Side { none, start, end };
 Side
 side_of(GtkWidget* widget)
 {
-    GtkWidget* split = gtk_widget_get_ancestor(widget, ADW_TYPE_NAVIGATION_SPLIT_VIEW);
+    GtkWidget* split = gtk_widget_get_ancestor(widget, ORION_TYPE_NAVIGATION_SPLIT_VIEW);
     if (!split) return Side::none;
-    AdwNavigationPage* sidebar = adw_navigation_split_view_get_sidebar(ADW_NAVIGATION_SPLIT_VIEW(split));
-    AdwNavigationPage* content = adw_navigation_split_view_get_content(ADW_NAVIGATION_SPLIT_VIEW(split));
+    OrionNavigationPage* sidebar = orion_navigation_split_view_get_sidebar(ORION_NAVIGATION_SPLIT_VIEW(split));
+    OrionNavigationPage* content = orion_navigation_split_view_get_content(ORION_NAVIGATION_SPLIT_VIEW(split));
     if (sidebar && gtk_widget_is_ancestor(widget, GTK_WIDGET(sidebar))) return Side::start;
     if (content && gtk_widget_is_ancestor(widget, GTK_WIDGET(content))) return Side::end;
     return Side::none;

@@ -4,6 +4,7 @@
 #define ENABLE_KAGI_SERVICE 1
 
 #include <gtk/gtk.h>
+#include "widget/orion_split_view.h"
 #include "widget/orion_toolbar_view.h"
 #include <gdk/gdk.h>
 #include <adwaita.h>
@@ -172,9 +173,9 @@ struct _MainWindow
     EraseElementsBar* erase_elements_bar;
     BookmarksBar* bookmarks_bar;
     FindBar* find_bar;
-    AdwOverlaySplitView* overlay_split_view;
+    OrionOverlaySplitView* overlay_split_view;
     Sidebar* sidebar;
-    AdwOverlaySplitView* js_sidebar_split_view;
+    OrionOverlaySplitView* js_sidebar_split_view;
 
     GtkPopover* test_popover;
 
@@ -1323,7 +1324,7 @@ main_window_get_auto_show_sidebar_in_current_screen_mode(MainWindow* self)
 static void
 change_sidebar_visibility(MainWindow* self, gboolean is_visible)
 {
-    adw_overlay_split_view_set_show_sidebar(self->overlay_split_view, is_visible);
+    orion_overlay_split_view_set_show_sidebar(self->overlay_split_view, is_visible);
 
     gboolean auto_show_sidebar = main_window_get_auto_show_sidebar_in_current_screen_mode(self);
 
@@ -1379,7 +1380,7 @@ main_window_sync_sidebar(MainWindow* self)
     gboolean show_sidebar = orion::gtk::get_boolean_action_state(G_ACTION_MAP(self), "toggle-sidebar");
     gboolean auto_show_sidebar = main_window_get_auto_show_sidebar_in_current_screen_mode(self);
 
-    adw_overlay_split_view_set_collapsed(self->overlay_split_view, auto_show_sidebar);
+    orion_overlay_split_view_set_collapsed(self->overlay_split_view, auto_show_sidebar);
     
     change_sidebar_visibility(self, show_sidebar);
 
@@ -3080,7 +3081,7 @@ main_window_get_sidebar(MainWindow* win)
     return win->sidebar;
 }
 
-AdwOverlaySplitView*
+OrionOverlaySplitView*
 main_window_get_js_sidebar_split_view(MainWindow* win)
 {
     return win->js_sidebar_split_view;
@@ -3540,7 +3541,7 @@ handle_auto_show_sidebar_motion(MainWindow* self, gdouble x, gdouble y)
     gboolean auto_show_sidebar = main_window_get_auto_show_sidebar_in_current_screen_mode(self);
     if (!auto_show_sidebar) return;
 
-    gboolean show_sidebar = adw_overlay_split_view_get_show_sidebar(self->overlay_split_view);
+    gboolean show_sidebar = orion_overlay_split_view_get_show_sidebar(self->overlay_split_view);
 
     if (!show_sidebar && x <= 10) // on Mac, this condition is basically x == 0
     {

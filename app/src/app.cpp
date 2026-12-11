@@ -45,6 +45,7 @@
 #include "platform/theme/theme_service.h"
 #include "widget/orion_dialog.h"
 #include "widget/orion_toolbar_view.h"
+#include "widget/orion_split_view.h"
 #include "content_block/filter_store.h"
 #include "content_block/embedded_filter_lists.h"
 #include "window/orion_webview_tabview_widgets/scripts/certificate_warning_scripts.h"
@@ -1585,6 +1586,9 @@ orion_app_startup(OrionApp* self)
     // them before any layout is built.
     g_type_ensure(ORION_TYPE_DIALOG);
     g_type_ensure(ORION_TYPE_TOOLBAR_VIEW);
+    g_type_ensure(ORION_TYPE_NAVIGATION_PAGE);
+    g_type_ensure(ORION_TYPE_NAVIGATION_SPLIT_VIEW);
+    g_type_ensure(ORION_TYPE_OVERLAY_SPLIT_VIEW);
 
     orion_app_setup_profile_observer(self);
 

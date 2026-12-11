@@ -22,8 +22,8 @@ template $BookmarksDialog: $OrionDialog {
   title: _("Bookmarks window");
   name: "bookmarks-dialog";
 
-  Adw.NavigationSplitView {
-    sidebar: Adw.NavigationPage navigationSidebar{
+  $OrionNavigationSplitView {
+    sidebar: $OrionNavigationPage navigationSidebar{
       title:_("sidebar");
       $OrionToolbarView {
         [top]
@@ -130,7 +130,7 @@ template $BookmarksDialog: $OrionDialog {
     };
 
 
-    content: Adw.NavigationPage {
+    content: $OrionNavigationPage {
       title:_("content");
       
       Stack content_stack {

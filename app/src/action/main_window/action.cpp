@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include "action.h"
+#include "widget/orion_split_view.h"
 #include "widget/orion_alert_dialog.h"
 #include "widget/orion_dialog.h"
 
@@ -7468,11 +7469,11 @@ run_javascript_code(GSimpleAction* self, GVariant* parameter, gpointer user_data
     {
         std::string_view script_string(script_c_str, script_len);
 
-        AdwOverlaySplitView* split_view = main_window_get_js_sidebar_split_view(MAIN_WINDOW(win));
-        JsSidebar* js_sidebar = APP_JS_SIDEBAR(adw_overlay_split_view_get_sidebar(split_view));
+        OrionOverlaySplitView* split_view = main_window_get_js_sidebar_split_view(MAIN_WINDOW(win));
+        JsSidebar* js_sidebar = APP_JS_SIDEBAR(orion_overlay_split_view_get_sidebar(split_view));
 
         if(g_variant_get_boolean(auto_open_sidebar_val))
-            adw_overlay_split_view_set_show_sidebar(split_view, TRUE);
+            orion_overlay_split_view_set_show_sidebar(split_view, TRUE);
 
         //TODO: title
         std::string script_with_epoch = orion::gtk::get_orion_internals_script(

@@ -2,6 +2,7 @@
 
 #if defined(ENABLE_WEBKIT) && ENABLE_WEBKIT
 #include <gtk/gtk.h>
+#include "widget/orion_split_view.h"
 #include "widget/orion_alert_dialog.h"
 #include "widget/orion_dialog.h"
 #include <webkit/webkit.h>
@@ -2730,8 +2731,8 @@ on_orion_internals_call_received(WebKitUserContentManager* mgr, JSCValue* value,
     OrionWindow* orion_win = ORION_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
     if(!MAIN_IS_WINDOW(orion_win)) return;
     MainWindow* win = MAIN_WINDOW(orion_win);
-    AdwOverlaySplitView* js_sidebar_split_view = main_window_get_js_sidebar_split_view(win);
-    JsSidebar* js_sidebar = APP_JS_SIDEBAR(adw_overlay_split_view_get_sidebar(js_sidebar_split_view));
+    OrionOverlaySplitView* js_sidebar_split_view = main_window_get_js_sidebar_split_view(win);
+    JsSidebar* js_sidebar = APP_JS_SIDEBAR(orion_overlay_split_view_get_sidebar(js_sidebar_split_view));
     
     if(!js_sidebar_match_epoch(js_sidebar, epoch))
     {
@@ -2777,11 +2778,11 @@ on_orion_internals_call_received(WebKitUserContentManager* mgr, JSCValue* value,
 
     } else if(0 == g_strcmp0(method, "openSidebarContent")) {
 
-        adw_overlay_split_view_set_show_sidebar(js_sidebar_split_view, TRUE);
+        orion_overlay_split_view_set_show_sidebar(js_sidebar_split_view, TRUE);
 
     } else if(0 == g_strcmp0(method, "closeSidebarContent")) {
 
-        adw_overlay_split_view_set_show_sidebar(js_sidebar_split_view, FALSE);
+        orion_overlay_split_view_set_show_sidebar(js_sidebar_split_view, FALSE);
 
     } else {
         //method should never be NULL here
@@ -2803,8 +2804,8 @@ on_orion_internals_async_call_received(WebKitUserContentManager* mgr, JSCValue* 
     OrionWindow* orion_win = ORION_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
     if(!MAIN_IS_WINDOW(orion_win)) return;
     MainWindow* win = MAIN_WINDOW(orion_win);
-    AdwOverlaySplitView* js_sidebar_split_view = main_window_get_js_sidebar_split_view(win);
-    JsSidebar* js_sidebar = APP_JS_SIDEBAR(adw_overlay_split_view_get_sidebar(js_sidebar_split_view));
+    OrionOverlaySplitView* js_sidebar_split_view = main_window_get_js_sidebar_split_view(win);
+    JsSidebar* js_sidebar = APP_JS_SIDEBAR(orion_overlay_split_view_get_sidebar(js_sidebar_split_view));
 
     if(!js_sidebar_match_epoch(js_sidebar, epoch))
     {

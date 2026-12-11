@@ -2529,8 +2529,8 @@ template $SettingsDialog: $OrionDialog {
         title: _("Websites");
         child: ScrolledWindow {
           propagate-natural-height: true;
-          Adw.NavigationSplitView { //Websites tab
-            sidebar: Adw.NavigationPage websites_sidebar {
+          $OrionNavigationSplitView { //Websites tab
+            sidebar: $OrionNavigationPage websites_sidebar {
               title:"websites_sidebar";
               Box {
                 margin-top:35;
@@ -2854,7 +2854,7 @@ template $SettingsDialog: $OrionDialog {
               }
             };
 
-            content: Adw.NavigationPage websites_main_view {
+            content: $OrionNavigationPage websites_main_view {
               title:"websites_main_view";
               styles [
                 "websites-settings-main-view"

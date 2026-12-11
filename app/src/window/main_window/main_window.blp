@@ -18,15 +18,15 @@ template $MainWindow: Adw.ApplicationWindow {
     create-tab => $on_create_tab();
 
     child: Overlay {
-      Adw.OverlaySplitView overlay_split_view {
+      $OrionOverlaySplitView overlay_split_view {
         show-sidebar: false; // initial state (avoids flickering)
 
         sidebar: $Sidebar sidebar {
         };
 
-        content: Adw.OverlaySplitView js_sidebar_split_view {
+        content: $OrionOverlaySplitView js_sidebar_split_view {
           show-sidebar: false;
-          sidebar-position: end;
+          sidebar-position: "end";
 
           sidebar: $JsSidebar js_sidebar {
 

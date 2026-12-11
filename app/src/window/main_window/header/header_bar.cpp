@@ -1,4 +1,5 @@
 #include <string>
+#include "widget/orion_split_view.h"
 
 #include <common/src/log.h>
 #include <common/src/string_util.h>
@@ -2600,11 +2601,11 @@ header_bar_root(GtkWidget* widget)
         return;
     }
 
-    GtkWidget* overlay_split_view = gtk_widget_get_ancestor(widget, ADW_TYPE_OVERLAY_SPLIT_VIEW);
+    GtkWidget* overlay_split_view = gtk_widget_get_ancestor(widget, ORION_TYPE_OVERLAY_SPLIT_VIEW);
     if (overlay_split_view) {
         GtkExpression* visibility_params[] = {
             gtk_property_expression_new(
-                ADW_TYPE_OVERLAY_SPLIT_VIEW,
+                ORION_TYPE_OVERLAY_SPLIT_VIEW,
                 gtk_object_expression_new(G_OBJECT(overlay_split_view)),
                 "show-sidebar"
             ),

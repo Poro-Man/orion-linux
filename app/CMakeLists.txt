@@ -36,6 +36,7 @@ add_executable(${APPLICATION_COMMAND}
   src/widget/orion_alert_dialog.cpp
   src/widget/orion_toolbar_view.cpp
   src/widget/header_bar_util.cpp
+  src/widget/orion_split_view.cpp
   src/accel/accel.cpp
   src/util/action_util.cpp
   src/util/dialog_util.cpp

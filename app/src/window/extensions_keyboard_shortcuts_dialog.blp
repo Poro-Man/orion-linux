@@ -1,5 +1,4 @@
 using Gtk 4.0;
-using Adw 1;
 
 template $ExtensionsKeyboardShortcutsDialog: $OrionDialog { //TODO: init this whole thing in code
   styles [
@@ -10,12 +9,31 @@ template $ExtensionsKeyboardShortcutsDialog: $OrionDialog { //TODO: init this wh
   content-height: 310;
   title:"1Password - Password Manager";
 
-  Adw.PreferencesPage pref_page {
-    title: bind template.title;
-    description:_("2 active keyboard shortcuts");
-    Adw.PreferencesGroup {
+  ScrolledWindow pref_page {
+    hscrollbar-policy: never;
+    propagate-natural-height: true;
 
-      Adw.PreferencesRow {
+    Box {
+      orientation: vertical;
+      spacing: 12;
+      margin-top: 18;
+      margin-bottom: 18;
+      margin-start: 12;
+      margin-end: 12;
+
+      Label {
+        label: _("2 active keyboard shortcuts");
+        wrap: true;
+        styles ["dim-label"]
+      }
+
+    ListBox {
+      selection-mode: none;
+      styles ["boxed-list"]
+
+
+      ListBoxRow {
+        activatable: false;
         Box {
           margin-bottom: 10;
           margin-start: 10;
@@ -37,7 +55,8 @@ template $ExtensionsKeyboardShortcutsDialog: $OrionDialog { //TODO: init this wh
         }
       }
 
-      Adw.PreferencesRow {
+      ListBoxRow {
+        activatable: false;
         Box {
           margin-bottom: 10;
           margin-start: 10;
@@ -59,6 +78,8 @@ template $ExtensionsKeyboardShortcutsDialog: $OrionDialog { //TODO: init this wh
         }
       }
       
+    }
+
       Box {
         margin-start:10;
         margin-end:10;
