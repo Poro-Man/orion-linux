@@ -9,4 +9,4 @@
 // TODO: rename this to CustomizeThemeDialog
 G_DECLARE_FINAL_TYPE(CustomizeThemePopover, customize_theme_popover, CUSTOMIZE_THEME, POPOVER, AdwDialog)
 
-AdwDialog* customize_theme_popover_new();
+AdwDialog* customize_theme_popover_new(orion::ProfileId profile_id);

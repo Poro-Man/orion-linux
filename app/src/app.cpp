@@ -42,6 +42,7 @@
 #include "util/action_util.h"
 
 #include "platform/libsecret/libsecret.h"
+#include "platform/theme/theme_service.h"
 #include "content_block/filter_store.h"
 #include "content_block/embedded_filter_lists.h"
 #include "window/orion_webview_tabview_widgets/scripts/certificate_warning_scripts.h"
@@ -68,6 +69,7 @@ namespace {
         orion::ObserverId use_ctrl_z_to_undo_close_tab_observer;
         orion::ObserverId tabs_change_observer;
         orion::ObserverId theme_change_observer;
+        orion::ObserverId tint_change_observer;
         orion::ObserverId profile_observer;
         orion::ObserverId downloads_observer;
         orion::ObserverId programmable_buttons_observer;
@@ -666,6 +668,7 @@ orion_app_clear_observers(OrionApp* self)
     global_core_api->single_setting_change().clear_observer(&self->cpp_data.use_ctrl_z_to_undo_close_tab_observer);
     global_core_api->tabs_change().clear_observer(&self->cpp_data.tabs_change_observer);
     global_core_api->single_setting_change().clear_observer(&self->cpp_data.theme_change_observer);
+    global_core_api->single_setting_change().clear_observer(&self->cpp_data.tint_change_observer);
     global_core_api->profiles_change().clear_observer(&self->cpp_data.profile_observer);
     global_core_api->downloads_change().clear_observer(&self->cpp_data.downloads_observer);
     global_core_api->programmable_buttons_change().clear_observer(&self->cpp_data.programmable_buttons_observer);
@@ -1132,18 +1135,17 @@ orion_app_remove_download_for_id(OrionApp* app, orion::DownloadId id)
 void
 orion_app_update_theme(OrionApp* app, orion::ProfileId profile_id)
 {
+    // Colors are decided by orion::theme::ThemeService; this only feeds it the
+    // focused profile's preferences.
     auto set_theme = [](orion::settings::Theme theme){
-        AdwStyleManager* style_manager = adw_style_manager_get_default();
-        switch (theme) {
-            case orion::settings::Theme::light:
-                adw_style_manager_set_color_scheme(style_manager, ADW_COLOR_SCHEME_PREFER_LIGHT);
-                break;
-            case orion::settings::Theme::dark:
-                adw_style_manager_set_color_scheme(style_manager, ADW_COLOR_SCHEME_PREFER_DARK);
-                break;
-            default:
-                adw_style_manager_set_color_scheme(style_manager, ADW_COLOR_SCHEME_DEFAULT);
-        }
+        using orion::theme::UserScheme;
+        UserScheme scheme = UserScheme::system;
+        if (theme == orion::settings::Theme::light) scheme = UserScheme::light;
+        else if (theme == orion::settings::Theme::dark) scheme = UserScheme::dark;
+        orion::theme::ThemeService::get().set_user_scheme(scheme);
+    };
+    auto set_tint = [](const std::string& tint){
+        orion::theme::ThemeService::get().set_tint(tint);
     };
 
     global_core_api->get_setting(profile_id, orion::settings::appearance::theme,
@@ -1152,12 +1154,26 @@ orion_app_update_theme(OrionApp* app, orion::ProfileId profile_id)
             set_theme(reply.value);
         }
     );
+    global_core_api->get_setting(profile_id, orion::settings::appearance::tabs_title_bar_tint,
+        [set_tint](orion::GetSettingReply<std::string> reply){
+            VERIFY_LOG(reply.err);
+            set_tint(reply.value);
+        }
+    );
 
     if (!app->cpp_data.theme_change_observer.value) {
         app->cpp_data.theme_change_observer = global_core_api->add_single_setting_change_observer(
             orion::settings::appearance::theme,
             [set_theme](orion::SingleSettingChange<orion::settings::Theme> change){
                 set_theme(change.new_value);
+            }
+        );
+    }
+    if (!app->cpp_data.tint_change_observer.value) {
+        app->cpp_data.tint_change_observer = global_core_api->add_single_setting_change_observer(
+            orion::settings::appearance::tabs_title_bar_tint,
+            [set_tint](orion::SingleSettingChange<std::string> change){
+                set_tint(change.new_value);
             }
         );
     }
@@ -1560,6 +1576,8 @@ void
 orion_app_startup(OrionApp* self)
 {
     setup_accels(self);
+
+    orion::theme::ThemeService::get().start();
 
     orion_app_setup_profile_observer(self);
 

@@ -75,6 +75,19 @@ links the system `webkitgtk-6.0`.
 
 Then configure and build as above with the `linux-release` (or `linux-debug`) preset.
 
+### Theming
+
+Colors come from `app/src/platform/theme/` (`ThemeService`). In order, it uses:
+- the user's choice in Settings
+- the KDE color scheme in `~/.config/kdeglobals`, when its light/dark matches
+- the `org.freedesktop.appearance` portal keys
+- GTK settings
+
+The startup log prints a `ThemeService: source=... dark=... accent=...` line.
+To force a source while testing, set
+`ORION_THEME_SOURCE=kde` (KDE palette even if it disagrees with the portal)
+or `ORION_THEME_SOURCE=none` (ignore kdeglobals).
+
 ### Ubuntu: AppArmor
 When attempting to debug native build, you may get failures with dbus proxy.
 ```

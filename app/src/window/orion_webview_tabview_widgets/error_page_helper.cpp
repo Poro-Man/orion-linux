@@ -1,4 +1,5 @@
 #if defined(ENABLE_WEBKIT) && ENABLE_WEBKIT
+#include "platform/theme/theme_service.h"
 #include "error_page_helper.h"
 #include <gtk/gtk.h>
 #include <webkit/webkit.h>
@@ -62,11 +63,8 @@ ErrorPageBuilder::load()
 std::string
 ErrorPageBuilder::get_accent_color_hex(GtkWidget* widget) const
 {
-    AdwStyleManager* styleManager = adw_style_manager_get_default();
-    AdwAccentColor accent = adw_style_manager_get_accent_color(styleManager);
-    GdkRGBA color;
-    adw_accent_color_to_rgba(accent, &color);
-    return rgba_to_hex(color);
+    // Same accent as the browser UI: KDE scheme, portal accent or default.
+    return orion::theme::ThemeService::get().palette().accent_bg.to_hex();
 }
 
 std::string

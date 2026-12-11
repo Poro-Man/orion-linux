@@ -30,6 +30,8 @@ add_executable(${APPLICATION_COMMAND}
   src/app_password_storage.cpp
   src/app_profile_data_holder.cpp
   src/platform/libsecret/libsecret.cpp
+  src/platform/theme/palette.cpp
+  src/platform/theme/theme_service.cpp
   src/accel/accel.cpp
   src/util/action_util.cpp
   src/util/dialog_util.cpp
