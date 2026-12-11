@@ -1589,10 +1589,10 @@ on_export_profile_data_file_chosen(GObject* object, GAsyncResult* result, gpoint
 
     log_info("on_export_profile_data_file_chosen: %s", file_name);
 
-    AdwDialog* dialog = export_profile_data_dialog_new_for_file_name(
+    OrionDialog* dialog = export_profile_data_dialog_new_for_file_name(
         file_name, main_window_get_current_profile_id(main_window)
     );
-    adw_dialog_present(dialog, GTK_WIDGET(main_window));
+    orion_dialog_present(dialog, GTK_WIDGET(main_window));
 }
 
 void
@@ -2663,7 +2663,7 @@ void
 clear_history(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-	adw_dialog_present(clear_history_dialog_new(), GTK_WIDGET(win));
+	orion_dialog_present(clear_history_dialog_new(), GTK_WIDGET(win));
 }
 
 void
@@ -3112,7 +3112,7 @@ low_power_mode(GSimpleAction* self, GVariant* parameter, gpointer user_data)
             });
         } else {
             // Ask the user if they want to enable low power mode
-            adw_dialog_present(low_power_mode_dialog_new(), GTK_WIDGET(win));
+            orion_dialog_present(low_power_mode_dialog_new(), GTK_WIDGET(win));
         }
     });
 }
@@ -3740,7 +3740,7 @@ void
 summarize_page(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-    adw_dialog_present(summary_unavailable_dialog_new(), GTK_WIDGET(win));
+    orion_dialog_present(summary_unavailable_dialog_new(), GTK_WIDGET(win));
 }
 
 //-------------------------------------------------------------------------

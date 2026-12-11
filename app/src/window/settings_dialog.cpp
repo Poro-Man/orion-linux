@@ -398,8 +398,8 @@ on_customize_theme_button_clicked(GtkButton* button, gpointer user_data)
 {
     GtkRoot* root = gtk_widget_get_root(GTK_WIDGET(user_data));
     if (!MAIN_IS_WINDOW(root)) return;
-    AdwDialog* dialog = customize_theme_popover_new(main_window_get_current_profile_id(MAIN_WINDOW(root)));
-    adw_dialog_present(dialog, GTK_WIDGET(user_data));
+    OrionDialog* dialog = customize_theme_popover_new(main_window_get_current_profile_id(MAIN_WINDOW(root)));
+    orion_dialog_present(dialog, GTK_WIDGET(user_data));
 }
 
 static void

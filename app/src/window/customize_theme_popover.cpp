@@ -21,7 +21,7 @@ static constexpr std::array<const char*, 15> kTintNames{
 
 struct _CustomizeThemePopover
 {
-    AdwDialog parent;
+    OrionDialog parent;
 
     std::array<GtkCheckButton*, kTintNames.size()> named_buttons;
     GtkCheckButton* custom_color_button;
@@ -32,7 +32,7 @@ struct _CustomizeThemePopover
     gboolean updating;     // set while syncing buttons from the setting
 };
 
-G_DEFINE_TYPE(CustomizeThemePopover, customize_theme_popover, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(CustomizeThemePopover, customize_theme_popover, ORION_TYPE_DIALOG)
 
 static void
 customize_theme_popover_save(CustomizeThemePopover* self, const std::string& value)
@@ -116,7 +116,7 @@ on_custom_color_button_toggled(GtkCheckButton* button, gpointer user_data)
     g_object_unref(color_dialog);
 }
 
-AdwDialog*
+OrionDialog*
 customize_theme_popover_new(orion::ProfileId profile_id)
 {
     auto* self = CUSTOMIZE_THEME_POPOVER(g_object_new(CUSTOMIZE_THEME_POPOVER_TYPE, NULL));
@@ -132,7 +132,7 @@ customize_theme_popover_new(orion::ProfileId profile_id)
             customize_theme_popover_select(self, reply.value);
         });
 
-    return ADW_DIALOG(self);
+    return ORION_DIALOG(self);
 }
 
 static void

@@ -1,5 +1,18 @@
 # Creating new dialog 
 
+> **New dialogs use `OrionDialog`, not `AdwDialog`.** libadwaita is being
+> removed (see `MIGRATION_PLAN.md`, phase 3). `OrionDialog`
+> (`app/src/widget/orion_dialog.h`) is a modal `GtkWindow` with the same API:
+> - In the Blueprint file, write `template $ResetOrionDialog: $OrionDialog { ... }`.
+> - In code, use `OrionDialog`, `ORION_TYPE_DIALOG`, `ORION_DIALOG()`,
+>   `orion_dialog_present()` and `orion_dialog_close()`.
+>
+> The dialog is its own window. To reach the browser window from a widget
+> inside it, use `orion_dialog_get_host_window(widget)` instead of
+> `gtk_widget_get_root(widget)`. Copy a dialog that has already been
+> ported, such as `clear_history_dialog`.
+> The examples below still show the old `AdwDialog` names.
+
 It is possible to create new dialog from scratch, or it can be created by copying an existing dialog and editing it. The process below is based on copying and editing an existing dialog. This is an example of new dialog with the name `Reset Orion` (which will cover the functionality of Orion browser restoration to default settings and the like):
 1. Create new file `/app/src/window/reset_orion_dialog.blp` that is a copy of another dialog, for example `/app/src/window/add_bookmark_dialog.blp`
 2. Edit Blueprint file `/app/src/window/reset_orion_dialog.blp`:

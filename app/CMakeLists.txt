@@ -32,6 +32,7 @@ add_executable(${APPLICATION_COMMAND}
   src/platform/libsecret/libsecret.cpp
   src/platform/theme/palette.cpp
   src/platform/theme/theme_service.cpp
+  src/widget/orion_dialog.cpp
   src/accel/accel.cpp
   src/util/action_util.cpp
   src/util/dialog_util.cpp

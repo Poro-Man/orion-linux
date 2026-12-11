@@ -6,15 +6,15 @@
 
 struct _ClearHistoryDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 };
 
-G_DEFINE_TYPE(ClearHistoryDialog, clear_history_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(ClearHistoryDialog, clear_history_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 clear_history_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(CLEAR_HISTORY_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(CLEAR_HISTORY_DIALOG_TYPE, NULL));
 }
 
 static void
@@ -22,9 +22,9 @@ on_clear_clicked(GtkButton* button, gpointer user_data)
 {
 
     const orion::ProfileHistoryQuery query{
-        .profile_id = main_window_get_current_profile_id(MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(button)))),
+        .profile_id = main_window_get_current_profile_id(MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(button)))),
     };
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
     
     global_core_api->clear_history_entries(query, [](orion::Error err){
         VERIFY_LOG(err);
@@ -35,7 +35,7 @@ on_clear_clicked(GtkButton* button, gpointer user_data)
 static void
 on_cancel_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void

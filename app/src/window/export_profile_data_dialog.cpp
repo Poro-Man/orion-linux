@@ -23,7 +23,7 @@ namespace
 
 struct _ExportProfileDataDialog
 {
-    AdwDialog parent;
+    OrionDialog parent;
 
     GtkTextView* log_text_view;
     GtkButton* ok_button;
@@ -31,7 +31,7 @@ struct _ExportProfileDataDialog
     ExportProfileDataDialogPrivate private_data;
 };
 
-G_DEFINE_TYPE(ExportProfileDataDialog, export_profile_data_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(ExportProfileDataDialog, export_profile_data_dialog, ORION_TYPE_DIALOG)
 
 static void
 append_log_line(ExportProfileDataDialog* self, const std::string& line)
@@ -44,7 +44,8 @@ append_log_line(ExportProfileDataDialog* self, const std::string& line)
 
     g_idle_add_once([](gpointer data){
         ExportProfileDataDialog* self = APP_EXPORT_PROFILE_DATA_DIALOG(data);
-        if (!gtk_widget_get_root(GTK_WIDGET(self))) {
+        // The dialog is its own window: skip if it has been closed.
+        if (!gtk_widget_get_mapped(GTK_WIDGET(self))) {
             g_object_unref(self);
             return;
         }
@@ -56,13 +57,13 @@ append_log_line(ExportProfileDataDialog* self, const std::string& line)
     }, g_object_ref(self));
 }
 
-AdwDialog*
+OrionDialog*
 export_profile_data_dialog_new()
 {
-    return ADW_DIALOG(g_object_new(EXPORT_PROFILE_DATA_DIALOG_TYPE, NULL));
+    return ORION_DIALOG(g_object_new(EXPORT_PROFILE_DATA_DIALOG_TYPE, NULL));
 }
 
-AdwDialog*
+OrionDialog*
 export_profile_data_dialog_new_for_file_name(const char* file_name, orion::ProfileId profile_id)
 {
     ExportProfileDataDialog* self = APP_EXPORT_PROFILE_DATA_DIALOG(export_profile_data_dialog_new());
@@ -72,7 +73,7 @@ export_profile_data_dialog_new_for_file_name(const char* file_name, orion::Profi
     GtkTextBuffer* buffer = gtk_text_view_get_buffer(self->log_text_view);
     gtk_text_buffer_set_text(buffer, "", -1);
 
-    return ADW_DIALOG(self);
+    return ORION_DIALOG(self);
 }
 
 static void
@@ -90,13 +91,13 @@ on_cancel_clicked(GtkButton* button, gpointer user_data)
         gtk_widget_set_sensitive(GTK_WIDGET(self->cancel_button), false);
         return;
     }
-    adw_dialog_close(ADW_DIALOG(self));
+    orion_dialog_close(ORION_DIALOG(self));
 }
 
 static void
 on_ok_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
