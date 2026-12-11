@@ -76,6 +76,9 @@ add_submodule(reflectcpp third_party/reflectcpp
     -DREFLECTCPP_JSON=ON
     -DREFLECTCPP_UBJSON=OFF
     -DREFLECTCPP_XML=ON
+    # XML support would otherwise turn on reflect-cpp's own vcpkg download;
+    # pugixml is already built above and found via the install prefix.
+    -DREFLECTCPP_USE_VCPKG=OFF
 )
 find_package(reflectcpp CONFIG REQUIRED)
 
