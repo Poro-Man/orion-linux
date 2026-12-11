@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include "action.h"
+#include "widget/orion_alert_dialog.h"
 #include "widget/orion_dialog.h"
 
 #include <iostream>
@@ -198,7 +199,7 @@ delete_profile_file_system_data(orion::ProfileId profile_id)
 }
 
 static void
-delete_current_profile_dialog_on_response(AdwAlertDialog* self, gchar* response, MainWindow* user_data)
+delete_current_profile_dialog_on_response(OrionAlertDialog* self, gchar* response, MainWindow* user_data)
 {
     if(strcmp(response, "delete")==0)
     {
@@ -249,38 +250,38 @@ delete_profile_internal(ProfileId profile_id, MainWindow* win)
         if (!win_strong) return;
         MainWindow* win = MAIN_WINDOW(win_strong.get());
         
-        AdwDialog* dialog = adw_alert_dialog_new(NULL, NULL);
+        OrionDialog* dialog = orion_alert_dialog_new(NULL, NULL);
         orion::ProfileId* profile_id_ptr = new orion::ProfileId(profile_id);
         g_object_set_data_full(G_OBJECT(dialog), "orion-profile-id", profile_id_ptr, [](gpointer data){
             delete (orion::ProfileId*)(data);
         });
         //NOTE: long heading has issues with size allocation,
         //see console output when bringing this dialog up
-        adw_alert_dialog_format_heading(ADW_ALERT_DIALOG(dialog),
+        orion_alert_dialog_format_heading(ORION_ALERT_DIALOG(dialog),
             _("Are you sure you want to permanently delete “%s” profile?"), profile.name.c_str());
         
-        adw_alert_dialog_set_body(ADW_ALERT_DIALOG(dialog),
+        orion_alert_dialog_set_body(ORION_ALERT_DIALOG(dialog),
             _("Browser will be restarted due to deleting current profile."));
 
-        adw_alert_dialog_add_responses(
-            ADW_ALERT_DIALOG(dialog),
+        orion_alert_dialog_add_responses(
+            ORION_ALERT_DIALOG(dialog),
             "cancel", _("_Cancel"),
             "delete", _("_Delete"),
             NULL);
 
-        adw_alert_dialog_set_response_appearance(
-            ADW_ALERT_DIALOG(dialog),
+        orion_alert_dialog_set_response_appearance(
+            ORION_ALERT_DIALOG(dialog),
             "delete",
-            ADW_RESPONSE_DESTRUCTIVE);
+            ORION_RESPONSE_DESTRUCTIVE);
 
-        adw_alert_dialog_set_default_response(ADW_ALERT_DIALOG(dialog), "delete");
-        adw_alert_dialog_set_close_response(ADW_ALERT_DIALOG(dialog), "cancel");
+        orion_alert_dialog_set_default_response(ORION_ALERT_DIALOG(dialog), "delete");
+        orion_alert_dialog_set_close_response(ORION_ALERT_DIALOG(dialog), "cancel");
 
         g_signal_connect(dialog, "response", G_CALLBACK(delete_current_profile_dialog_on_response), win);
 
 
         main_window_popdown_all_popovers(win);
-        adw_dialog_present(dialog, GTK_WIDGET(win));
+        orion_dialog_present(dialog, GTK_WIDGET(win));
     });
 }
 
@@ -801,7 +802,7 @@ void
 about_orion(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-	adw_dialog_present(about_dialog_new_adw(), GTK_WIDGET(win));
+	about_dialog_present(GTK_WIDGET(win));
 }
 
 void
@@ -4591,7 +4592,7 @@ sidebar_type(GSimpleAction* action, GVariant* parameter, gpointer user_data)
 }
 
 static void
-on_clear_reading_list_confirmation(AdwAlertDialog* self, gchar* response, gpointer user_data)
+on_clear_reading_list_confirmation(OrionAlertDialog* self, gchar* response, gpointer user_data)
 {
 	orion::log_debug("on_clear_reading_list_confirmation: %s", response);
     if(strcmp(response, "clear") == 0)
@@ -4611,31 +4612,31 @@ void
 reading_list_clear_all_items(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-    AdwDialog* dialog = adw_alert_dialog_new(NULL, NULL);
+    OrionDialog* dialog = orion_alert_dialog_new(NULL, NULL);
 
-	adw_alert_dialog_format_body_markup(
-		ADW_ALERT_DIALOG(dialog),
+	orion_alert_dialog_format_body_markup(
+		ORION_ALERT_DIALOG(dialog),
 		_("<b>Are you sure you want to clear your Reading List?</b>\n\nAll items in your Reading List will be removed.")
     );
 
-	adw_alert_dialog_add_responses(
-		ADW_ALERT_DIALOG(dialog),
+	orion_alert_dialog_add_responses(
+		ORION_ALERT_DIALOG(dialog),
 		"cancel", _("C_ancel"),
 		"clear", _("_Clear"),
 		NULL
     );
 
-	adw_alert_dialog_set_response_appearance(
-		ADW_ALERT_DIALOG(dialog),
+	orion_alert_dialog_set_response_appearance(
+		ORION_ALERT_DIALOG(dialog),
 		"clear",
-		ADW_RESPONSE_DESTRUCTIVE
+		ORION_RESPONSE_DESTRUCTIVE
     );
 
-	adw_alert_dialog_set_default_response(ADW_ALERT_DIALOG(dialog), "clear");
-	adw_alert_dialog_set_close_response(ADW_ALERT_DIALOG(dialog), "cancel");
+	orion_alert_dialog_set_default_response(ORION_ALERT_DIALOG(dialog), "clear");
+	orion_alert_dialog_set_close_response(ORION_ALERT_DIALOG(dialog), "cancel");
 
 	g_signal_connect(dialog, "response", G_CALLBACK(on_clear_reading_list_confirmation), win);
-	adw_dialog_present(dialog, GTK_WIDGET(win));
+	orion_dialog_present(dialog, GTK_WIDGET(win));
 
 	// popping down the popover is crucial to be able to receive the "response" signal
     main_window_popdown_all_popovers(win);
@@ -6000,7 +6001,7 @@ struct RestoreSnapshotCallbackData
 };
 
 static void
-on_restore_snapshot_confirmation(AdwAlertDialog* self, gchar* response, gpointer user_data)
+on_restore_snapshot_confirmation(OrionAlertDialog* self, gchar* response, gpointer user_data)
 {
 	orion::log_debug("on_restore_snapshot_confirmation: %s", response);
     if (g_strcmp0(response, "yes") != 0) {
@@ -6073,11 +6074,11 @@ format_timestamp(orion::UnixTimeUtc64 timestamp)
 static void
 no_snapshot_to_restore_dialog(MainWindow* win)
 {
-    AdwDialog* dialog = adw_alert_dialog_new(_("No Snapshot"), _("No workspace snapshot created yet."));
+    OrionDialog* dialog = orion_alert_dialog_new(_("No Snapshot"), _("No workspace snapshot created yet."));
 
-    adw_alert_dialog_add_response(ADW_ALERT_DIALOG(dialog), "ok", "_OK");
-    adw_alert_dialog_set_response_appearance(ADW_ALERT_DIALOG(dialog), "ok", ADW_RESPONSE_SUGGESTED);
-    adw_dialog_present(dialog, GTK_WIDGET(win));
+    orion_alert_dialog_add_response(ORION_ALERT_DIALOG(dialog), "ok", "_OK");
+    orion_alert_dialog_set_response_appearance(ORION_ALERT_DIALOG(dialog), "ok", ORION_RESPONSE_SUGGESTED);
+    orion_dialog_present(dialog, GTK_WIDGET(win));
 }
 
 void
@@ -6103,29 +6104,29 @@ restore_snapshot_menu(GSimpleAction* self, GVariant* parameter, gpointer user_da
 
         std::string timestamp_desc = format_timestamp(reply.snapshot.created_at);
 
-        AdwDialog* dialog = adw_alert_dialog_new(NULL, NULL);
+        OrionDialog* dialog = orion_alert_dialog_new(NULL, NULL);
 
-        adw_alert_dialog_format_body_markup(
-            ADW_ALERT_DIALOG(dialog),
+        orion_alert_dialog_format_body_markup(
+            ORION_ALERT_DIALOG(dialog),
             _("<b>Are you sure you want to restore snapshot taken on “%s”?</b>"),
             timestamp_desc.c_str()
         );
 
-        adw_alert_dialog_add_responses(
-            ADW_ALERT_DIALOG(dialog),
+        orion_alert_dialog_add_responses(
+            ORION_ALERT_DIALOG(dialog),
             "no", _("_No"),
             "yes", _("_Yes"),
             NULL
         );
 
-        adw_alert_dialog_set_response_appearance(
-            ADW_ALERT_DIALOG(dialog),
+        orion_alert_dialog_set_response_appearance(
+            ORION_ALERT_DIALOG(dialog),
             "yes",
-            ADW_RESPONSE_SUGGESTED
+            ORION_RESPONSE_SUGGESTED
         );
 
-        adw_alert_dialog_set_default_response(ADW_ALERT_DIALOG(dialog), "yes");
-        adw_alert_dialog_set_close_response(ADW_ALERT_DIALOG(dialog), "no");
+        orion_alert_dialog_set_default_response(ORION_ALERT_DIALOG(dialog), "yes");
+        orion_alert_dialog_set_close_response(ORION_ALERT_DIALOG(dialog), "no");
 
         RestoreSnapshotCallbackData* callback_data = new RestoreSnapshotCallbackData{
             .win = win,
@@ -6138,7 +6139,7 @@ restore_snapshot_menu(GSimpleAction* self, GVariant* parameter, gpointer user_da
                 delete static_cast<RestoreSnapshotCallbackData*>(data);
             }, G_CONNECT_AFTER);
 
-        adw_dialog_present(dialog, GTK_WIDGET(win));
+        orion_dialog_present(dialog, GTK_WIDGET(win));
 
         // popping down the popover is crucial to be able to receive the "response" signal
         main_window_popdown_all_popovers(win);
@@ -6309,7 +6310,7 @@ struct DeleteStoredWindowCallbackData
 };
 
 static void
-on_delete_stored_window_confirmation(AdwAlertDialog* self, gchar* response, gpointer user_data)
+on_delete_stored_window_confirmation(OrionAlertDialog* self, gchar* response, gpointer user_data)
 {
     // alert dialog is always closed automatically after any response
 	if (g_strcmp0(response, "cancel") == 0) {
@@ -6357,29 +6358,29 @@ delete_window(GSimpleAction* self, GVariant* parameter, gpointer user_data)
             const char* window_group_name = window.name.c_str();
             int tabs_count = reply.ids.size();
 
-            AdwDialog* dialog = adw_alert_dialog_new(NULL, NULL);
+            OrionDialog* dialog = orion_alert_dialog_new(NULL, NULL);
 
-            adw_alert_dialog_format_heading(ADW_ALERT_DIALOG(dialog), _("Delete “%s”?"), window_group_name);
+            orion_alert_dialog_format_heading(ORION_ALERT_DIALOG(dialog), _("Delete “%s”?"), window_group_name);
 
-            adw_alert_dialog_format_body_markup(
-                ADW_ALERT_DIALOG(dialog),
+            orion_alert_dialog_format_body_markup(
+                ORION_ALERT_DIALOG(dialog),
                 _("Are you sure you want to delete “%s”?\n\nThis would delete a group with %d tabs."),
                 window_group_name,
                 tabs_count);
 
-            adw_alert_dialog_add_responses(
-                ADW_ALERT_DIALOG(dialog),
+            orion_alert_dialog_add_responses(
+                ORION_ALERT_DIALOG(dialog),
                 "cancel", _("_Cancel"),
                 "delete", _("_Delete"),
                 NULL);
 
-            adw_alert_dialog_set_response_appearance(
-                ADW_ALERT_DIALOG(dialog),
+            orion_alert_dialog_set_response_appearance(
+                ORION_ALERT_DIALOG(dialog),
                 "delete",
-                ADW_RESPONSE_DESTRUCTIVE);
+                ORION_RESPONSE_DESTRUCTIVE);
 
-            adw_alert_dialog_set_default_response(ADW_ALERT_DIALOG(dialog), "delete");
-            adw_alert_dialog_set_close_response(ADW_ALERT_DIALOG(dialog), "cancel");
+            orion_alert_dialog_set_default_response(ORION_ALERT_DIALOG(dialog), "delete");
+            orion_alert_dialog_set_close_response(ORION_ALERT_DIALOG(dialog), "cancel");
 
             // pass both window.id and main_window pointer to the callback
             DeleteStoredWindowCallbackData* callback_data = new DeleteStoredWindowCallbackData{win, window.id};
@@ -6390,7 +6391,7 @@ delete_window(GSimpleAction* self, GVariant* parameter, gpointer user_data)
                 },
                 G_CONNECT_DEFAULT);
 
-            adw_dialog_present(dialog, GTK_WIDGET(win));
+            orion_dialog_present(dialog, GTK_WIDGET(win));
 
             // popping down the popovers is crucial to be able to receive the "response" signal
             main_window_popdown_all_popovers(win);
@@ -6776,7 +6777,7 @@ add_bookmark_folder(GSimpleAction* self, GVariant* parameter, gpointer user_data
 }
 
 static void
-import_passwords_from_browser_on_response(AdwAlertDialog* self, gchar* response, gpointer user_data)
+import_passwords_from_browser_on_response(OrionAlertDialog* self, gchar* response, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
     import_passwords_csv_file_internal(win, false /* show_passwords_button */);
@@ -6786,19 +6787,19 @@ void
 import_passwords_from_browser(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-    //adw_dialog_present(import_from_browser_dialog_new(), GTK_WIDGET(win));
+    //orion_dialog_present(import_from_browser_dialog_new(), GTK_WIDGET(win));
 
-    AdwDialog* dialog = adw_alert_dialog_new(
+    OrionDialog* dialog = orion_alert_dialog_new(
         _("Use Import From CSV file"),
         _("Export your passwords from the other browser as a CSV file"
             " and import them into Orion using Import From CSV file action.")
     );
 
-    adw_alert_dialog_add_response(ADW_ALERT_DIALOG(dialog), "ok", _("OK"));
-    adw_alert_dialog_set_default_response(ADW_ALERT_DIALOG(dialog), "ok");
-    adw_alert_dialog_set_response_appearance(ADW_ALERT_DIALOG(dialog), "ok", ADW_RESPONSE_SUGGESTED);
+    orion_alert_dialog_add_response(ORION_ALERT_DIALOG(dialog), "ok", _("OK"));
+    orion_alert_dialog_set_default_response(ORION_ALERT_DIALOG(dialog), "ok");
+    orion_alert_dialog_set_response_appearance(ORION_ALERT_DIALOG(dialog), "ok", ORION_RESPONSE_SUGGESTED);
     g_signal_connect(dialog, "response", G_CALLBACK(import_passwords_from_browser_on_response), win);
-    adw_dialog_present(dialog, GTK_WIDGET(win));
+    orion_dialog_present(dialog, GTK_WIDGET(win));
 }
 
 void

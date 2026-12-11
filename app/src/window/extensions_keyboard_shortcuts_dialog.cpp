@@ -9,7 +9,7 @@
 
 struct _ExtensionsKeyboardShortcutsDialog
 {
-	AdwPreferencesDialog parent;
+	OrionDialog parent;
     orion::ExtensionId id;
 
     AdwPreferencesPage* pref_page;
@@ -17,13 +17,13 @@ struct _ExtensionsKeyboardShortcutsDialog
     OrionAcceleratorEntry* lock_accelerator_entry;
 };
 
-G_DEFINE_TYPE(ExtensionsKeyboardShortcutsDialog, extensions_keyboard_shortcuts_dialog, ADW_TYPE_PREFERENCES_DIALOG)
+G_DEFINE_TYPE(ExtensionsKeyboardShortcutsDialog, extensions_keyboard_shortcuts_dialog, ORION_TYPE_DIALOG)
 
 
 static void
 on_cancel_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
@@ -38,7 +38,7 @@ on_save_clicked(GtkButton* button, gpointer user_data)
     query.lock_shortcut = orion_accelerator_entry_get_accelerator_string(dialog->lock_accelerator_entry);
     global_core_api->update_extension(query, [](orion::UpdateExtensionReply reply){VERIFY_LOG(reply.err);});
 
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
@@ -73,7 +73,7 @@ extensions_keyboard_shortcuts_dialog_init(ExtensionsKeyboardShortcutsDialog* win
 	gtk_widget_init_template(GTK_WIDGET(win));
 }
 
-AdwDialog*
+OrionDialog*
 extensions_keyboard_shortcuts_dialog_new(orion::ExtensionId id)
 {
     ExtensionsKeyboardShortcutsDialog* dialog = (ExtensionsKeyboardShortcutsDialog*)g_object_new(EXTENSIONS_KEYBOARD_SHORTCUTS_DIALOG_TYPE, NULL);
@@ -101,7 +101,7 @@ extensions_keyboard_shortcuts_dialog_new(orion::ExtensionId id)
 
 
 
-	return ADW_DIALOG(dialog);
+	return ORION_DIALOG(dialog);
 }
 
 static void

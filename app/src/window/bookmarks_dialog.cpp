@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include <gtk/gtk.h>
+#include "widget/orion_alert_dialog.h"
 #include <gdk/gdk.h>
 #include <vector>
 #include <string>
@@ -141,42 +142,42 @@ on_new_profile_clicked(GtkButton* button, gpointer user_data)
 }
 
 static void
-on_uninstall_confirmation(AdwAlertDialog* self, gchar* response, gpointer user_data)
+on_uninstall_confirmation(OrionAlertDialog* self, gchar* response, gpointer user_data)
 {
     orion::log_debug("on_uninstall_confirmation: %s", response);
-	adw_dialog_close(ADW_DIALOG(self));
+	orion_dialog_close(ORION_DIALOG(self));
 }
 
 static void
 on_uninstall_clicked(GtkButton* button, gpointer user_data)
 {
-    AdwDialog* dialog = adw_alert_dialog_new(NULL, NULL);
+    OrionDialog* dialog = orion_alert_dialog_new(NULL, NULL);
     GtkWidget* win = GTK_WIDGET(user_data);
 
-	adw_alert_dialog_format_body_markup(
-		ADW_ALERT_DIALOG(dialog),
+	orion_alert_dialog_format_body_markup(
+		ORION_ALERT_DIALOG(dialog),
         // TODO: fill the name dynamically
 		_("<b>This extension will be unistalled immediately. You can’t undo this action.</b>\n\nAre you sure you want to uninstall ‘1Password – Password Manager (example)’")
     );
 
-	adw_alert_dialog_add_responses(
-		ADW_ALERT_DIALOG(dialog),
+	orion_alert_dialog_add_responses(
+		ORION_ALERT_DIALOG(dialog),
 		"cancel", _("_Cancel"),
 		"uninstall", _("_Uninstall"),
 		NULL
     );
 
-	adw_alert_dialog_set_response_appearance(
-		ADW_ALERT_DIALOG(dialog),
+	orion_alert_dialog_set_response_appearance(
+		ORION_ALERT_DIALOG(dialog),
 		"uninstall",
-		ADW_RESPONSE_DESTRUCTIVE
+		ORION_RESPONSE_DESTRUCTIVE
     );
 
-	adw_alert_dialog_set_default_response(ADW_ALERT_DIALOG(dialog), "uninstall");
-	adw_alert_dialog_set_close_response(ADW_ALERT_DIALOG(dialog), "cancel");
+	orion_alert_dialog_set_default_response(ORION_ALERT_DIALOG(dialog), "uninstall");
+	orion_alert_dialog_set_close_response(ORION_ALERT_DIALOG(dialog), "cancel");
 
 	g_signal_connect(dialog, "response", G_CALLBACK(on_uninstall_confirmation), win);
-	adw_dialog_present(dialog, GTK_WIDGET(win));
+	orion_dialog_present(dialog, GTK_WIDGET(win));
 }
 
 static void
@@ -186,7 +187,7 @@ on_add_password_clicked(GtkButton* button, gpointer user_data)
 }
 
 static void
-delete_selected_passwords_dialog_on_response(AdwAlertDialog* dialog, gchar* response, gpointer user_data)
+delete_selected_passwords_dialog_on_response(OrionAlertDialog* dialog, gchar* response, gpointer user_data)
 {
     orion::log_debug("delete_selected_passwords_dialog_on_response: %s", response);
     if (g_strcmp0(response, "remove") != 0) {
@@ -224,9 +225,9 @@ delete_selected_passwords_dialog_on_response(AdwAlertDialog* dialog, gchar* resp
 
         auto dialog_strong = dialog_weak.lock();
         if (!dialog_strong) return;
-        AdwDialog* dialog = ADW_DIALOG(dialog_strong.get());
+        OrionDialog* dialog = ORION_DIALOG(dialog_strong.get());
         
-        adw_dialog_close(ADW_DIALOG(dialog));
+        orion_dialog_close(ORION_DIALOG(dialog));
     });
 }
 
@@ -245,7 +246,7 @@ on_remove_password_clicked(GtkButton* button, gpointer user_data)
         return;
     }
 
-    AdwDialog* dialog = adw_alert_dialog_new(NULL, NULL);
+    OrionDialog* dialog = orion_alert_dialog_new(NULL, NULL);
 
     if (n_selected == 1) {
         GtkMultiSelection* multi_selection = GTK_MULTI_SELECTION(selection);
@@ -262,41 +263,41 @@ on_remove_password_clicked(GtkButton* button, gpointer user_data)
         const char* username = passwords_columnview_item_get_username(item)->str;
         const char* website = passwords_columnview_item_get_url(item)->str;
      
-        adw_alert_dialog_format_heading(ADW_ALERT_DIALOG(dialog),
+        orion_alert_dialog_format_heading(ORION_ALERT_DIALOG(dialog),
             _("Are you sure you want to remove the password for “%s” on “%s”?"),
             username, website
         );
-        adw_alert_dialog_set_body(ADW_ALERT_DIALOG(dialog),
+        orion_alert_dialog_set_body(ORION_ALERT_DIALOG(dialog),
             _("This password will be removed from all your devices.")
         );
     } else {
-        adw_alert_dialog_format_heading(ADW_ALERT_DIALOG(dialog),
+        orion_alert_dialog_format_heading(ORION_ALERT_DIALOG(dialog),
             _("Are you sure you want to remove these passwords?")
         );
-        adw_alert_dialog_set_body(ADW_ALERT_DIALOG(dialog),
+        orion_alert_dialog_set_body(ORION_ALERT_DIALOG(dialog),
             _("These passwords will be removed from all your devices.")
         );
     }
 
-    adw_alert_dialog_add_responses(
-        ADW_ALERT_DIALOG(dialog),
+    orion_alert_dialog_add_responses(
+        ORION_ALERT_DIALOG(dialog),
         "cancel", _("_Cancel"),
         "remove", _("_Remove"),
         NULL
     );
 
-    adw_alert_dialog_set_response_appearance(
-        ADW_ALERT_DIALOG(dialog),
+    orion_alert_dialog_set_response_appearance(
+        ORION_ALERT_DIALOG(dialog),
         "remove",
-        ADW_RESPONSE_DESTRUCTIVE
+        ORION_RESPONSE_DESTRUCTIVE
     );
 
-    adw_alert_dialog_set_default_response(ADW_ALERT_DIALOG(dialog), "cancel");
-    adw_alert_dialog_set_close_response(ADW_ALERT_DIALOG(dialog), "cancel");
+    orion_alert_dialog_set_default_response(ORION_ALERT_DIALOG(dialog), "cancel");
+    orion_alert_dialog_set_close_response(ORION_ALERT_DIALOG(dialog), "cancel");
 
     g_signal_connect(dialog, "response", G_CALLBACK(delete_selected_passwords_dialog_on_response), bookmarks_dialog);
 
-    adw_dialog_present(dialog, GTK_WIDGET(bookmarks_dialog));
+    orion_dialog_present(dialog, GTK_WIDGET(bookmarks_dialog));
 }
 
 static void

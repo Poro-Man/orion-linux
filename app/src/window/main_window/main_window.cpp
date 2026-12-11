@@ -2495,20 +2495,8 @@ on_profile_id_notify(MainWindow* win, GParamSpec* pspec, gpointer user_data)
 static void
 main_window_force_close_all_dialogs(MainWindow* self)
 {
-    GListModel* dialogs = adw_application_window_get_dialogs(ADW_APPLICATION_WINDOW(self));
-    defer([dialogs](){ g_object_unref(dialogs); });
-
-    guint n = g_list_model_get_n_items(dialogs);
-
-    for (guint i = 0; i < n; i++) {
-        AdwDialog* dialog = ADW_DIALOG(g_list_model_get_item(dialogs, i));
-        defer([dialog](){ g_object_unref(dialog); });
-        
-        adw_dialog_force_close(dialog);
-    }
-
-    // OrionDialogs are separate windows: close the ones presented from this
-    // window (directly or from another dialog).
+    // Dialogs are separate windows (OrionDialog): close the ones presented
+    // from this window, directly or from another dialog.
     GList* toplevels = gtk_window_list_toplevels();
     for (GList* l = toplevels; l; l = l->next) {
         if (ORION_IS_DIALOG(l->data) &&

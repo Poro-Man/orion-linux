@@ -1,4 +1,5 @@
 #include <gdk/gdk.h>
+#include "widget/orion_alert_dialog.h"
 
 #include <common/src/filter_list.h>
 #include <common/src/uuid.h>
@@ -167,13 +168,13 @@ show_download_error(CustomFilterUrlDialog* self)
 {
     set_downloading(self, false);
 
-    AdwDialog* dialog = adw_alert_dialog_new(
+    OrionDialog* dialog = orion_alert_dialog_new(
         _("Filter List Download Failed"),
         _("The filter list could not be downloaded. Check the URL and try again."));
-    adw_alert_dialog_add_response(ADW_ALERT_DIALOG(dialog), "ok", _("OK"));
-    adw_alert_dialog_set_default_response(ADW_ALERT_DIALOG(dialog), "ok");
-    adw_alert_dialog_set_close_response(ADW_ALERT_DIALOG(dialog), "ok");
-    adw_dialog_present(dialog, GTK_WIDGET(self));
+    orion_alert_dialog_add_response(ORION_ALERT_DIALOG(dialog), "ok", _("OK"));
+    orion_alert_dialog_set_default_response(ORION_ALERT_DIALOG(dialog), "ok");
+    orion_alert_dialog_set_close_response(ORION_ALERT_DIALOG(dialog), "ok");
+    orion_dialog_present(dialog, GTK_WIDGET(self));
 }
 
 static void
@@ -265,12 +266,12 @@ on_add_button_clicked(GtkButton* button, gpointer user_data)
     const auto* url_exists_callback = static_cast<const CustomFilterUrlDialogUrlExistsCallback*>(
         g_object_get_data(G_OBJECT(self), url_exists_callback_data_key));
     if (!self->is_editing && url_exists_callback && (*url_exists_callback)(url)) {
-        AdwDialog* dialog = adw_alert_dialog_new(
+        OrionDialog* dialog = orion_alert_dialog_new(
             _("Error"), _("A custom filter with this URL already exists."));
-        adw_alert_dialog_add_response(ADW_ALERT_DIALOG(dialog), "ok", _("OK"));
-        adw_alert_dialog_set_default_response(ADW_ALERT_DIALOG(dialog), "ok");
-        adw_alert_dialog_set_close_response(ADW_ALERT_DIALOG(dialog), "ok");
-        adw_dialog_present(dialog, GTK_WIDGET(self));
+        orion_alert_dialog_add_response(ORION_ALERT_DIALOG(dialog), "ok", _("OK"));
+        orion_alert_dialog_set_default_response(ORION_ALERT_DIALOG(dialog), "ok");
+        orion_alert_dialog_set_close_response(ORION_ALERT_DIALOG(dialog), "ok");
+        orion_dialog_present(dialog, GTK_WIDGET(self));
         return;
     }
 

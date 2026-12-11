@@ -33,6 +33,7 @@ add_executable(${APPLICATION_COMMAND}
   src/platform/theme/palette.cpp
   src/platform/theme/theme_service.cpp
   src/widget/orion_dialog.cpp
+  src/widget/orion_alert_dialog.cpp
   src/accel/accel.cpp
   src/util/action_util.cpp
   src/util/dialog_util.cpp
@@ -351,7 +352,6 @@ set(BLUEPRINT_FILES
     src/window/main_window/js_sidebar/js_sidebar.blp
 	src/window/main_menu/main_menu.blp
     src/window/main_window_context_menus.blp
-	src/window/about_dialog.blp
 	src/window/settings_dialog.blp
 	src/window/reset_orion_dialog.blp
 	src/window/check_for_updates_dialog.blp
@@ -492,7 +492,7 @@ set(XML_GLUE_CLOSE "</file>")
 list(JOIN GRESOURCE_XML_FILES ${XML_GLUE_CLOSE}${XML_GLUE_OPEN} GRESOURCE_XML_FILES_GLUED)
 set(GRESOURCE_XML_FILES_RESULT ${XML_GLUE_OPEN}${GRESOURCE_XML_FILES_GLUED}${XML_GLUE_CLOSE})
 
-# We need app metainfo file for AdwAboutDialog (adw_about_dialog_new_from_appdata) to work properly
+# App metainfo (release notes, desktop integration).
 configure_file(../cmake/app.metainfo.xml.in app.metainfo.xml)
 
 configure_file(data/app.gresource.xml.in app.gresource.xml)

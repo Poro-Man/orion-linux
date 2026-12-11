@@ -11,6 +11,10 @@
 > inside it, use `orion_dialog_get_host_window(widget)` instead of
 > `gtk_widget_get_root(widget)`. Copy a dialog that has already been
 > ported, such as `clear_history_dialog`.
+> For confirmation popups use `OrionAlertDialog`
+> (`app/src/widget/orion_alert_dialog.h`), a drop-in for `AdwAlertDialog`:
+> `orion_alert_dialog_new`, `orion_alert_dialog_add_responses`, and the
+> same "response" signal.
 > The examples below still show the old `AdwDialog` names.
 
 It is possible to create new dialog from scratch, or it can be created by copying an existing dialog and editing it. The process below is based on copying and editing an existing dialog. This is an example of new dialog with the name `Reset Orion` (which will cover the functionality of Orion browser restoration to default settings and the like):

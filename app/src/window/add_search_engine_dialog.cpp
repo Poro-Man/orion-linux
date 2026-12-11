@@ -1,4 +1,5 @@
 #include <gdk/gdk.h>
+#include "widget/orion_alert_dialog.h"
 #include <common/src/log.h>
 #include <core/dto/search_engine_dto.h>
 
@@ -37,16 +38,16 @@ add_search_engine_dialog_new(const orion::SearchEngineDto& dto)
 void
 show_error_dialog(GtkWidget* parent, const std::string& heading, const std::string& body_markup)
 {
-    AdwAlertDialog* dialog = ADW_ALERT_DIALOG(adw_alert_dialog_new(NULL, NULL));
+    OrionAlertDialog* dialog = ORION_ALERT_DIALOG(orion_alert_dialog_new(NULL, NULL));
 
-    adw_alert_dialog_set_heading(dialog, heading.c_str());
-	adw_alert_dialog_format_body_markup(dialog, "%s", body_markup.c_str());
+    orion_alert_dialog_set_heading(dialog, heading.c_str());
+	orion_alert_dialog_format_body_markup(dialog, "%s", body_markup.c_str());
 
-	adw_alert_dialog_add_responses(dialog, "ok", _("_OK"), NULL);
-	adw_alert_dialog_set_response_appearance(dialog, "ok", ADW_RESPONSE_SUGGESTED);
+	orion_alert_dialog_add_responses(dialog, "ok", _("_OK"), NULL);
+	orion_alert_dialog_set_response_appearance(dialog, "ok", ORION_RESPONSE_SUGGESTED);
 
-	adw_alert_dialog_set_default_response(dialog, "ok");
-	adw_alert_dialog_set_close_response(dialog, "ok");
+	orion_alert_dialog_set_default_response(dialog, "ok");
+	orion_alert_dialog_set_close_response(dialog, "ok");
 
     orion_dialog_present(ORION_DIALOG(dialog), parent);
 }

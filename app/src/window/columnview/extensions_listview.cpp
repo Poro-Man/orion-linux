@@ -115,8 +115,8 @@ on_extension_keyboard_shortcuts_button_clicked(GtkButton* self, gpointer user_da
 {
     ExtensionItem* item = EXTENSION_ITEM(gtk_list_item_get_item(GTK_LIST_ITEM(user_data)));
     orion::ExtensionId* id = extension_item_get_id(item);
-    AdwDialog* dialog = extensions_keyboard_shortcuts_dialog_new(*id);
-    adw_dialog_present(dialog, GTK_WIDGET(gtk_widget_get_root(GTK_WIDGET(self))));
+    OrionDialog* dialog = extensions_keyboard_shortcuts_dialog_new(*id);
+    orion_dialog_present(dialog, GTK_WIDGET(self));
 }
 
 

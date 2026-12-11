@@ -161,8 +161,8 @@ on_activate(OrionAddressEntry* self, gpointer user_data)
                         // Try to search using default search engine (if it is set)
                         if (default_engine == orion::settings::SearchEngine::none) {
                             //TODO: callback to then actually start the search
-                            AdwDialog* dialog = set_default_search_engine_dialog_new(win);
-                            adw_dialog_present(dialog, GTK_WIDGET(win));
+                            OrionDialog* dialog = set_default_search_engine_dialog_new(win);
+                            orion_dialog_present(dialog, GTK_WIDGET(win));
                             return;
                         }
 

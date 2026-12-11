@@ -21,20 +21,6 @@ get_parent_window(GtkWidget* widget)
     return NULL;
 }
 
-AdwDialog*
-get_parent_adw_dialog(GtkWidget* widget)
-{
-    if (!widget) return NULL;
-    GtkWidget* current = GTK_WIDGET(widget);
-    do {
-        current = gtk_widget_get_parent(current);
-        if (ADW_IS_DIALOG(current)) {
-            return ADW_DIALOG(current);
-        }
-    } while (current != NULL);
-    return NULL;
-}
-
 GtkWidget*
 get_child_by_name(GtkWidget* parent, const char* name)
 {

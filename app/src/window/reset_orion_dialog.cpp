@@ -1,4 +1,5 @@
 #include <gtk/gtk.h>
+#include "widget/orion_alert_dialog.h"
 #include <core/settings.h>
 #include <common/src/log.h>
 #include "main_window/main_window.h"
@@ -99,7 +100,7 @@ on_cancel_clicked(GtkButton*button, gpointer user_data)
  * and calls reset_option for each checked option.
  */
 static void
-on_reset_orion_confirmation(AdwAlertDialog* self, gchar* response, gpointer user_data)
+on_reset_orion_confirmation(OrionAlertDialog* self, gchar* response, gpointer user_data)
 {
     orion::log_debug("on_reset_orion_confirmation: %s", response);
     if (g_strcmp0(response, "reset") == 0)
@@ -128,28 +129,28 @@ static void
 on_reset_clicked(GtkButton* button, gpointer user_data)
 {
     GtkWidget* parent = GTK_WIDGET(user_data);
-    AdwDialog* dialog = adw_alert_dialog_new(NULL, NULL);
+    OrionDialog* dialog = orion_alert_dialog_new(NULL, NULL);
 
-    adw_alert_dialog_format_body_markup(
-        ADW_ALERT_DIALOG(dialog),
+    orion_alert_dialog_format_body_markup(
+        ORION_ALERT_DIALOG(dialog),
         _("<b>Are you sure you want to reset Orion?</b>\n\nYou cannot undo this operation."));
 
-    adw_alert_dialog_add_responses(
-        ADW_ALERT_DIALOG(dialog),
+    orion_alert_dialog_add_responses(
+        ORION_ALERT_DIALOG(dialog),
         "cancel", _("_Cancel"),
         "reset", _("_Reset"),
         NULL);
 
-    adw_alert_dialog_set_response_appearance(
-        ADW_ALERT_DIALOG(dialog),
+    orion_alert_dialog_set_response_appearance(
+        ORION_ALERT_DIALOG(dialog),
         "reset",
-        ADW_RESPONSE_DESTRUCTIVE);
+        ORION_RESPONSE_DESTRUCTIVE);
 
-    adw_alert_dialog_set_default_response(ADW_ALERT_DIALOG(dialog), "reset");
-    adw_alert_dialog_set_close_response(ADW_ALERT_DIALOG(dialog), "cancel");
+    orion_alert_dialog_set_default_response(ORION_ALERT_DIALOG(dialog), "reset");
+    orion_alert_dialog_set_close_response(ORION_ALERT_DIALOG(dialog), "cancel");
 
     g_signal_connect(dialog, "response", G_CALLBACK(on_reset_orion_confirmation), parent);
-    adw_dialog_present(dialog, parent);
+    orion_dialog_present(dialog, parent);
 }
 
 /**

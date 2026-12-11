@@ -1,4 +1,5 @@
 #include <gtk/gtk.h>
+#include "widget/orion_alert_dialog.h"
 #include <iostream>
 #include <sstream>
 
@@ -41,7 +42,7 @@ struct AlreadyExistsData {
 };
 
 static void
-on_already_exists_response(AdwAlertDialog* self, gchar* response, gpointer user_data)
+on_already_exists_response(OrionAlertDialog* self, gchar* response, gpointer user_data)
 {
     AlreadyExistsData* data = static_cast<AlreadyExistsData*>(user_data);
     defer([data]{ delete data; });
@@ -111,17 +112,17 @@ on_save_password_clicked(GtkButton* button, gpointer user_data)
                 username.c_str(), url.c_str()
             );
 
-            AdwDialog* alert_dialog = adw_alert_dialog_new(
+            OrionDialog* alert_dialog = orion_alert_dialog_new(
                 _("Username for website already exists."),
                 text.c_str()
             );
 
-            adw_alert_dialog_add_response(ADW_ALERT_DIALOG(alert_dialog), "no", _("No"));
-            adw_alert_dialog_add_response(ADW_ALERT_DIALOG(alert_dialog), "yes", _("Yes"));
+            orion_alert_dialog_add_response(ORION_ALERT_DIALOG(alert_dialog), "no", _("No"));
+            orion_alert_dialog_add_response(ORION_ALERT_DIALOG(alert_dialog), "yes", _("Yes"));
 
-            adw_alert_dialog_set_default_response(ADW_ALERT_DIALOG(alert_dialog), "yes");
-            adw_alert_dialog_set_response_appearance(ADW_ALERT_DIALOG(alert_dialog), "yes", ADW_RESPONSE_SUGGESTED);
-            adw_alert_dialog_set_close_response(ADW_ALERT_DIALOG(alert_dialog), "no");
+            orion_alert_dialog_set_default_response(ORION_ALERT_DIALOG(alert_dialog), "yes");
+            orion_alert_dialog_set_response_appearance(ORION_ALERT_DIALOG(alert_dialog), "yes", ORION_RESPONSE_SUGGESTED);
+            orion_alert_dialog_set_close_response(ORION_ALERT_DIALOG(alert_dialog), "no");
 
             AlreadyExistsData* data = new AlreadyExistsData{
                 .dialog = dialog,
@@ -130,7 +131,7 @@ on_save_password_clicked(GtkButton* button, gpointer user_data)
             };
 
             g_signal_connect(alert_dialog, "response", G_CALLBACK(on_already_exists_response), data);
-            adw_dialog_present(alert_dialog, GTK_WIDGET(dialog));
+            orion_dialog_present(alert_dialog, GTK_WIDGET(dialog));
         });
 }
 

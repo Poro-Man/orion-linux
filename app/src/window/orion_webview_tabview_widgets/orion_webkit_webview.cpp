@@ -2,6 +2,7 @@
 
 #if defined(ENABLE_WEBKIT) && ENABLE_WEBKIT
 #include <gtk/gtk.h>
+#include "widget/orion_alert_dialog.h"
 #include "widget/orion_dialog.h"
 #include <webkit/webkit.h>
 
@@ -305,30 +306,30 @@ show_external_app_ask_dialog(
     GtkWidget* parent,
     std::function<void(bool allowed)> on_response)
 {
-    AdwDialog* alert = adw_alert_dialog_new(nullptr, nullptr);
+    OrionDialog* alert = orion_alert_dialog_new(nullptr, nullptr);
     if (website.empty()) {
-        adw_alert_dialog_set_heading(ADW_ALERT_DIALOG(alert), _("Open in external application?"));
+        orion_alert_dialog_set_heading(ORION_ALERT_DIALOG(alert), _("Open in external application?"));
     } else {
         gchar* heading = g_strdup_printf(_("Allow \"%s\" to open an external application?"), website.c_str());
-        adw_alert_dialog_set_heading(ADW_ALERT_DIALOG(alert), heading);
+        orion_alert_dialog_set_heading(ORION_ALERT_DIALOG(alert), heading);
         g_free(heading);
     }
-    adw_alert_dialog_set_body(ADW_ALERT_DIALOG(alert), _("You can change this in Website Settings."));
-    adw_alert_dialog_add_responses(ADW_ALERT_DIALOG(alert),
+    orion_alert_dialog_set_body(ORION_ALERT_DIALOG(alert), _("You can change this in Website Settings."));
+    orion_alert_dialog_add_responses(ORION_ALERT_DIALOG(alert),
         "deny",  _("Don't Allow"),
         "allow", _("Allow"),
         nullptr);
-    adw_alert_dialog_set_default_response(ADW_ALERT_DIALOG(alert), "allow");
+    orion_alert_dialog_set_default_response(ORION_ALERT_DIALOG(alert), "allow");
 
     auto* cb = new std::function<void(bool)>(std::move(on_response));
     g_signal_connect_data(alert, "response",
-        G_CALLBACK(+[](AdwAlertDialog*, const char* resp, std::function<void(bool)>* data) {
+        G_CALLBACK(+[](OrionAlertDialog*, const char* resp, std::function<void(bool)>* data) {
             (*data)(std::string_view(resp) == "allow");
             delete data;
         }),
         cb, [](gpointer, GClosure*){}, G_CONNECT_DEFAULT);
 
-    adw_dialog_present(alert, parent);
+    orion_dialog_present(alert, parent);
 }
 
 static gboolean
@@ -1163,35 +1164,35 @@ orion_webkit_webview_decide_policy_response(WebKitWebView* self, WebKitPolicyDec
                             if(app) parent = GTK_WIDGET(gtk_application_get_active_window(GTK_APPLICATION(app)));
                         }
 
-                        AdwDialog* alert = adw_alert_dialog_new(nullptr, nullptr);
+                        OrionDialog* alert = orion_alert_dialog_new(nullptr, nullptr);
                         if (website.empty()) {
-                            adw_alert_dialog_set_heading(ADW_ALERT_DIALOG(alert),
+                            orion_alert_dialog_set_heading(ORION_ALERT_DIALOG(alert),
                                 _("Do you want to allow downloads on this page?"));
                         } else {
                             gchar* heading = g_strdup_printf(_("Do you want to allow downloads on %s?"), website.c_str());
-                            adw_alert_dialog_set_heading(ADW_ALERT_DIALOG(alert), heading);
+                            orion_alert_dialog_set_heading(ORION_ALERT_DIALOG(alert), heading);
                             g_free(heading);
                         }
-                        adw_alert_dialog_set_body(ADW_ALERT_DIALOG(alert),
+                        orion_alert_dialog_set_body(ORION_ALERT_DIALOG(alert),
                             _("You can change which websites can download files in Orion Websites preferences."));
-                        adw_alert_dialog_add_responses(ADW_ALERT_DIALOG(alert),
+                        orion_alert_dialog_add_responses(ORION_ALERT_DIALOG(alert),
                             "deny", _("Don't Allow"),
                             "allow", _("Allow"),
                             nullptr);
-                        adw_alert_dialog_set_default_response(ADW_ALERT_DIALOG(alert), "allow");
+                        orion_alert_dialog_set_default_response(ORION_ALERT_DIALOG(alert), "allow");
 
                         auto* cb = new std::function<void(bool)>([decision_guard](bool allowed) {
                             if (allowed) webkit_policy_decision_download(decision_guard.get());
                             else webkit_policy_decision_ignore(decision_guard.get());
                         });
                         g_signal_connect_data(alert, "response",
-                            G_CALLBACK(+[](AdwAlertDialog*, const char* resp, std::function<void(bool)>* data) {
+                            G_CALLBACK(+[](OrionAlertDialog*, const char* resp, std::function<void(bool)>* data) {
                                 (*data)(std::string_view(resp) == "allow");
                                 delete data;
                             }),
                             cb, [](gpointer, GClosure*){}, G_CONNECT_DEFAULT);
 
-                        adw_dialog_present(alert, parent);
+                        orion_dialog_present(alert, parent);
                         break;
                     }
 

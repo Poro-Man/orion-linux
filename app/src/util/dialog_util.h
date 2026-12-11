@@ -30,12 +30,9 @@ do { \
 namespace orion::gtk {
 
 // Returns NULL if the parent window could not be found. This function is useful
-// to determine the parent of AdwDialog instance.
+// to determine the window a widget inside a dialog belongs to.
 GtkWindow* get_parent_window(GtkWidget* widget);
 
-// Returns NULL if the parent AdwDialog could not be found. This function is useful
-// to determine the parent of a widget within an AdwDialog.
-AdwDialog* get_parent_adw_dialog(GtkWidget* widget);
 
 GtkWidget* get_child_by_name(GtkWidget* parent, const char* name);
 std::vector<GtkWidget*> get_descendants_by_name(GtkWidget* root, const char* type_name);
