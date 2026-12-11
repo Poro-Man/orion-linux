@@ -12,7 +12,7 @@
 
 struct _AddPasswordDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
     GtkEntry* url_entry;
     GtkEntry* username_entry;
@@ -20,18 +20,18 @@ struct _AddPasswordDialog
     GtkButton* save_password_button;
 };
 
-G_DEFINE_TYPE(AddPasswordDialog, add_password_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(AddPasswordDialog, add_password_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 add_password_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(ADD_PASSWORD_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(ADD_PASSWORD_DIALOG_TYPE, NULL));
 }
 
 static void
 on_cancel_clicked(GtkButton* button, gpointer user_data)
 {
-	adw_dialog_close(ADW_DIALOG(user_data));
+	orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 struct AlreadyExistsData {
@@ -61,7 +61,7 @@ on_already_exists_response(AdwAlertDialog* self, gchar* response, gpointer user_
             AddPasswordDialog* dialog = ADD_PASSWORD_DIALOG(dialog_strong.get());
             
             // close AddPasswordDialog only on success
-            adw_dialog_close(ADW_DIALOG(dialog));
+            orion_dialog_close(ORION_DIALOG(dialog));
         });
     }
 }
@@ -70,7 +70,7 @@ static void
 on_save_password_clicked(GtkButton* button, gpointer user_data)
 {
     AddPasswordDialog* dialog = ADD_PASSWORD_DIALOG(user_data);
-    MainWindow* main_window = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(dialog)));
+    MainWindow* main_window = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(dialog)));
     orion::ProfileId profile_id = main_window_get_current_profile_id(main_window);
     std::string url = gtk_editable_get_text(GTK_EDITABLE(ADD_PASSWORD_DIALOG(user_data)->url_entry));
     std::string username = gtk_editable_get_text(GTK_EDITABLE(ADD_PASSWORD_DIALOG(user_data)->username_entry));
@@ -101,7 +101,7 @@ on_save_password_clicked(GtkButton* button, gpointer user_data)
 
             if (!reply.already_exists) {
                 // close the dialog only on success
-                adw_dialog_close(ADW_DIALOG(dialog));
+                orion_dialog_close(ORION_DIALOG(dialog));
                 return;
             }
 

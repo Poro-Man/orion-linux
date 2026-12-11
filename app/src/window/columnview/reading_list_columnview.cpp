@@ -1,4 +1,5 @@
 #include <gtk/gtk.h>
+#include "widget/orion_dialog.h"
 #include <gdk/gdk.h>
 #include <vector>
 #include <list>
@@ -56,7 +57,7 @@ on_cell_row_secondary_released(GtkGestureClick* click, gint n_press, gdouble x, 
 	// Claiming is crucial, otherwise no more than a single right-click event will be triggered
 	gtk_gesture_set_state(GTK_GESTURE(click), GTK_EVENT_SEQUENCE_CLAIMED);
 
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(data->parent));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(data->parent));
     ContextMenuData context_menu_data;
     context_menu_data.user_data = data->user_data;
     main_window_set_context_menu_data(win, std::move(context_menu_data));
@@ -155,7 +156,7 @@ reading_list_factory_bind_b(GtkSignalListItemFactory* factory, gpointer listitem
     {
 	    gtk_label_set_text(label, (reading_list_columnview_item_get_title(item))->str);
         orion::Uri uri = orion::Uri::parse_user_input(reading_list_columnview_item_get_address(item)->str);
-        orion::gtk::load_gtk_image_favicon_from_uri(ORION_WINDOW(gtk_widget_get_root(GTK_WIDGET(user_data))), icon, uri.uri().c_str());
+        orion::gtk::load_gtk_image_favicon_from_uri(ORION_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(user_data))), icon, uri.uri().c_str());
     }
     else
     {
@@ -506,7 +507,7 @@ void
 reading_list_column_view_map(GtkColumnView* reading_list_column_view, BookmarksDialog* win)
 {
     //TODO: change this to use profiles correctly, currently just a hack to work on the rest
-    orion::ProfileId id = main_window_get_current_profile_id(MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(win))));
+    orion::ProfileId id = main_window_get_current_profile_id(MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(win))));
     orion::GetReadingListEntryIdsQuery query;
     query.added_after = orion::UnixTimeUtc64(0);
     query.added_before = orion::UnixTimeUtc64Max;

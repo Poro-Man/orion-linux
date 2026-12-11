@@ -11,7 +11,7 @@
 #include "reset_orion_dialog.h"
 #include "reset_orion_resetter.h"
 
-#define widget_get_profile_id(widget) main_window_get_current_profile_id(MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(widget))))
+#define widget_get_profile_id(widget) main_window_get_current_profile_id(MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(widget))))
 
 /**
  * @brief Helper that can register and instantiate a list of Resetter types.
@@ -63,22 +63,22 @@ using AllResetters = ResetterRegistry<
  */
 struct _ResetOrionDialog
 {
-    AdwDialog parent;
+    OrionDialog parent;
     std::vector<std::unique_ptr<OptionResetterBase>> cleaners;
     int current_older_than_index;
 };
 
-G_DEFINE_TYPE(ResetOrionDialog, reset_orion_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(ResetOrionDialog, reset_orion_dialog, ORION_TYPE_DIALOG)
 
 /**
  * @brief Create a new ResetOrionDialog instance.
  *
- * @return New AdwDialog instance.
+ * @return New OrionDialog instance.
  */
-AdwDialog*
+OrionDialog*
 reset_orion_dialog_new()
 {
-    return ADW_DIALOG(g_object_new(RESET_ORION_DIALOG_TYPE, NULL));
+    return ORION_DIALOG(g_object_new(RESET_ORION_DIALOG_TYPE, NULL));
 }
 
 /**
@@ -89,7 +89,7 @@ reset_orion_dialog_new()
 static void
 on_cancel_clicked(GtkButton*button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(RESET_ORION_DIALOG(user_data)));
+    orion_dialog_close(ORION_DIALOG(RESET_ORION_DIALOG(user_data)));
 }
 
 /**
@@ -107,7 +107,7 @@ on_reset_orion_confirmation(AdwAlertDialog* self, gchar* response, gpointer user
 
         ResetOrionDialog* dialog = RESET_ORION_DIALOG(user_data);
         orion::ProfileId profile_id = widget_get_profile_id(dialog);
-        MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(dialog)));
+        MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(dialog)));
         for (auto& cleaner : dialog->cleaners)
         {
             if (cleaner->is_checked(profile_id))
@@ -115,7 +115,7 @@ on_reset_orion_confirmation(AdwAlertDialog* self, gchar* response, gpointer user
                 cleaner->reset_option(profile_id, dialog->current_older_than_index, win);
             }
         }
-        adw_dialog_close(ADW_DIALOG(dialog));
+        orion_dialog_close(ORION_DIALOG(dialog));
     }
 }
 
@@ -186,7 +186,7 @@ reset_orion_dialog_finalize(GObject* object)
 static void
 on_older_than_drop_down_notify_selected(GtkDropDown* drop_down, GParamSpec* pspec, gpointer user_data)
 {
-    orion::ProfileId profile_id = main_window_get_current_profile_id(MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(drop_down))));
+    orion::ProfileId profile_id = main_window_get_current_profile_id(MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(drop_down))));
     int selected_index = gtk_drop_down_get_selected(drop_down);
 
     /*
@@ -210,7 +210,7 @@ on_older_than_drop_down_notify_selected(GtkDropDown* drop_down, GParamSpec* pspe
  */
 static void
 on_older_than_drop_down_map(GtkDropDown* drop_down, gpointer user_data) {
-    orion::ProfileId profile_id = main_window_get_current_profile_id(MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(drop_down))));
+    orion::ProfileId profile_id = main_window_get_current_profile_id(MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(drop_down))));
     auto wrapped_ref = std::make_shared<orion::gtk::WeakRefWrapper>(drop_down);
     ResetOrionDialog* dialog = RESET_ORION_DIALOG(user_data);
     global_core_api->get_setting(profile_id, orion::settings::reset_orion::older_than,

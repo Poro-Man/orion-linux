@@ -10,31 +10,31 @@
 
 struct _QuitOrionDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
     GtkLabel* body_label;
     GtkCheckButton* show_warning_check_button;
 };
 
-G_DEFINE_TYPE(QuitOrionDialog, quit_orion_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(QuitOrionDialog, quit_orion_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 quit_orion_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(QUIT_ORION_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(QUIT_ORION_DIALOG_TYPE, NULL));
 }
 
 static void
 on_cancel_clicked(GtkButton* button, gpointer user_data)
 {
-	adw_dialog_close(ADW_DIALOG(QUIT_ORION_DIALOG(user_data)));
+	orion_dialog_close(ORION_DIALOG(QUIT_ORION_DIALOG(user_data)));
 }
 
 static void
 on_quit_clicked(GtkButton* button, gpointer user_data)
 {
     QuitOrionDialog* self = QUIT_ORION_DIALOG(user_data);
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     orion::ProfileId profile_id = main_window_get_current_profile_id(win);
     orion::gtk::WeakRefWrapper self_weak(self);
 
@@ -43,7 +43,7 @@ on_quit_clicked(GtkButton* button, gpointer user_data)
         if (!self_strong) return;
         QuitOrionDialog* self = QUIT_ORION_DIALOG(self_strong.get());
 
-        adw_dialog_close(ADW_DIALOG(self));
+        orion_dialog_close(ORION_DIALOG(self));
         //orion_app_quit();
         // TODO: quit only opened windows for current profile
         orion::profile::quit(profile_id);
@@ -67,7 +67,7 @@ quit_orion_dialog_root(GtkWidget* widget)
     GTK_WIDGET_CLASS(quit_orion_dialog_parent_class)->root(widget);
 
     QuitOrionDialog* self = QUIT_ORION_DIALOG(widget);
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(widget));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(widget));
     orion::ProfileId profile_id = main_window_get_current_profile_id(win);
     orion::gtk::WeakRefWrapper self_weak(self);
 

@@ -1,4 +1,5 @@
 #include <core/settings.h>
+#include "widget/orion_dialog.h"
 
 
 #include "radio_button_settings.h"
@@ -8,7 +9,7 @@
 void
 on_share_crash_radio_buttons_map(GtkCheckButton* button_a, gpointer user_data)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(user_data)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(user_data)));
     GActionMap* action_map = G_ACTION_MAP(win);
     GAction* action = g_action_map_lookup_action(action_map, "share-crash-reports-setting");
     auto wrapped_ref = std::make_shared<orion::gtk::WeakRefWrapper>(action);
@@ -28,7 +29,7 @@ on_share_crash_radio_buttons_map(GtkCheckButton* button_a, gpointer user_data)
 void
 on_app_icon_radio_buttons_map(GtkCheckButton* button_a, gpointer user_data)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(user_data)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(user_data)));
     GActionMap* action_map = G_ACTION_MAP(win);
     GAction* action = g_action_map_lookup_action(action_map, "app-icon-setting");
     auto wrapped_ref = std::make_shared<orion::gtk::WeakRefWrapper>(action);

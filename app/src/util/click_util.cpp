@@ -1,4 +1,5 @@
 #include "click_util.h"
+#include "widget/orion_dialog.h"
 
 #include <common/src/log.h>
 #include <vector>
@@ -244,7 +245,7 @@ button_released_handler(
 
 	// Claiming is crucial, otherwise no more than a single right-click event will be triggered
 	gtk_gesture_set_state(GTK_GESTURE(click), GTK_EVENT_SEQUENCE_CLAIMED);
-    main_window_set_last_right_clicked_widget(MAIN_WINDOW(gtk_widget_get_root(widget)),GTK_WIDGET(widget));
+    main_window_set_last_right_clicked_widget(MAIN_WINDOW(orion_dialog_get_host_window(widget)),GTK_WIDGET(widget));
 }
 
 void
@@ -255,7 +256,7 @@ button_released_handler_manual_pos(GtkGestureClick* click, GtkPopoverMenu* popov
 
 	// Claiming is crucial, otherwise no more than a single right-click event will be triggered
 	gtk_gesture_set_state(GTK_GESTURE(click), GTK_EVENT_SEQUENCE_CLAIMED);
-    main_window_set_last_right_clicked_widget(MAIN_WINDOW(gtk_widget_get_root(widget)),GTK_WIDGET(widget));
+    main_window_set_last_right_clicked_widget(MAIN_WINDOW(orion_dialog_get_host_window(widget)),GTK_WIDGET(widget));
 }
 
 void

@@ -6,6 +6,7 @@
 #include <gtk/gtk.h>
 #include <gdk/gdk.h>
 #include <adwaita.h>
+#include "widget/orion_dialog.h"
 
 #include <rfl/json.hpp>
 
@@ -2505,6 +2506,24 @@ main_window_force_close_all_dialogs(MainWindow* self)
         
         adw_dialog_force_close(dialog);
     }
+
+    // OrionDialogs are separate windows: close the ones presented from this
+    // window (directly or from another dialog).
+    GList* toplevels = gtk_window_list_toplevels();
+    for (GList* l = toplevels; l; l = l->next) {
+        if (ORION_IS_DIALOG(l->data) &&
+            orion_dialog_get_host_window(GTK_WIDGET(l->data)) == GTK_WINDOW(self)) {
+            g_object_ref(l->data);
+        } else {
+            l->data = NULL;
+        }
+    }
+    for (GList* l = toplevels; l; l = l->next) {
+        if (!l->data) continue;
+        orion_dialog_force_close(ORION_DIALOG(l->data));
+        g_object_unref(l->data);
+    }
+    g_list_free(toplevels);
 }
 
 static void
@@ -2682,8 +2701,8 @@ main_window_popup_settings_for_website(MainWindow* self)
 
     orion::Uri current_uri = orion_webview_tab_content_get_uri(content);
     std::string website = current_uri.authority();
-    AdwDialog* dialog = settings_for_website_popover_new(website);
-    adw_dialog_present(dialog, GTK_WIDGET(self));
+    OrionDialog* dialog = settings_for_website_popover_new(website);
+    orion_dialog_present(dialog, GTK_WIDGET(self));
 }
 
 orion::ProfileId
@@ -2784,8 +2803,8 @@ on_rss_feeds_button_clicked(GtkButton* button, gpointer user_data)
 static void
 on_page_tweaks_button_clicked(GtkButton* button, gpointer user_data)
 {
-    AdwDialog* dialog = page_tweaks_popover_new();
-    adw_dialog_present(dialog, GTK_WIDGET(user_data));
+    OrionDialog* dialog = page_tweaks_popover_new();
+    orion_dialog_present(dialog, GTK_WIDGET(user_data));
 }
 
 SaveWindowPopover*
@@ -2818,13 +2837,13 @@ main_window_on_save_window(MainWindow* win)
 static void
 on_add_page_to_button_clicked(GtkButton* button, gpointer user_data)
 {
-	adw_dialog_present(add_bookmark_dialog_new_init_from_current_page(MAIN_WINDOW(user_data)), GTK_WIDGET(user_data));
+	orion_dialog_present(add_bookmark_dialog_new_init_from_current_page(MAIN_WINDOW(user_data)), GTK_WIDGET(user_data));
 }
 
 static void
 on_history_button_clicked(GtkButton* button, MainWindow* win)
 {
-	adw_dialog_present(bookmarks_dialog_new(), GTK_WIDGET(win));
+	orion_dialog_present(bookmarks_dialog_new(), GTK_WIDGET(win));
 }
 
 void
@@ -2920,7 +2939,7 @@ main_window_show_certificates_dialog(MainWindow* self)
         }
     }
 
-    adw_dialog_present(certificate_info_dialog_new(certificate, tls_errors, uri), GTK_WIDGET(self));
+    orion_dialog_present(certificate_info_dialog_new(certificate, tls_errors, uri), GTK_WIDGET(self));
 #else
     orion_dialog_present(certificate_info_dialog_new(), GTK_WIDGET(self));
 #endif
@@ -4159,10 +4178,10 @@ open_test_dialog(MainWindow* win)
         },
         .show_open_passwords_button = true,
     };
-    AdwDialog* dialog = import_csv_passwords_dialog_new_for_import_result(options);
+    OrionDialog* dialog = import_csv_passwords_dialog_new_for_import_result(options);
     dialog = delete_csv_passwords_dialog_new_for_import_result(6, "/home/user/passwords.csv");
     dialog = fill_password_dialog_new(nullptr);
-    adw_dialog_present(ADW_DIALOG(dialog), GTK_WIDGET(win));
+    orion_dialog_present(ORION_DIALOG(dialog), GTK_WIDGET(win));
 #endif // OPEN_TEST_DIALOG && !defined(NDEBUG)
 }
 

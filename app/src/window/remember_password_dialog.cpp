@@ -12,12 +12,12 @@
 
 struct _RememberPasswordDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
     gboolean request_handled = FALSE;
     RememberPasswordDialogArgs args;
 };
 
-G_DEFINE_TYPE(RememberPasswordDialog, remember_password_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(RememberPasswordDialog, remember_password_dialog, ORION_TYPE_DIALOG)
 
 enum {
     SIGNAL_SAVE_PASSWORD,
@@ -28,16 +28,16 @@ enum {
 
 static guint signals[LAST_SIGNAL] = { 0 };
 
-AdwDialog*
+OrionDialog*
 remember_password_dialog_new(const RememberPasswordDialogArgs& args)
 {
     RememberPasswordDialog* dialog = REMEMBER_PASSWORD_DIALOG(g_object_new(REMEMBER_PASSWORD_DIALOG_TYPE, NULL));
     dialog->args = args;
-	return ADW_DIALOG(dialog);
+	return ORION_DIALOG(dialog);
 }
 
 static void
-on_remember_password_dialog_close(AdwDialog* dialog, gpointer user_data)
+on_remember_password_dialog_close(OrionDialog* dialog, gpointer user_data)
 {
     RememberPasswordDialog* self = REMEMBER_PASSWORD_DIALOG(dialog);
 
@@ -56,7 +56,7 @@ on_save_password_button_clicked(GtkButton* button, gpointer user_data)
     g_signal_emit(self, signals[SIGNAL_SAVE_PASSWORD], 0);
     orion::gtk::WeakRefWrapper self_weak(self);
 
-    MainWindow* main_window = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(user_data)));
+    MainWindow* main_window = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(user_data)));
     orion::ProfileId profile_id = main_window_get_current_profile_id(main_window);
 
     orion::CreatePasswordItemQuery query{
@@ -71,7 +71,7 @@ on_save_password_button_clicked(GtkButton* button, gpointer user_data)
         auto self_strong = self_weak.lock();
         if (!self_strong) return;
         RememberPasswordDialog* self = REMEMBER_PASSWORD_DIALOG(self_strong.get());
-        adw_dialog_close(ADW_DIALOG(self));
+        orion_dialog_close(ORION_DIALOG(self));
     });
 }
 
@@ -87,7 +87,7 @@ on_never_allow_button_clicked(GtkButton* button, gpointer user_data)
 
     orion::gtk::WeakRefWrapper self_weak(self);
 
-    MainWindow* main_window = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(user_data)));
+    MainWindow* main_window = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(user_data)));
     orion::ProfileId profile_id = main_window_get_current_profile_id(main_window);
 
     orion::CreateNeverSavePasswordItemQuery query{
@@ -100,7 +100,7 @@ on_never_allow_button_clicked(GtkButton* button, gpointer user_data)
         auto self_strong = self_weak.lock();
         if (!self_strong) return;
         RememberPasswordDialog* self = REMEMBER_PASSWORD_DIALOG(self_strong.get());
-        adw_dialog_close(ADW_DIALOG(self));
+        orion_dialog_close(ORION_DIALOG(self));
     });
 }
 
@@ -111,7 +111,7 @@ on_not_now_button_clicked(GtkButton* button, gpointer user_data)
     RememberPasswordDialog* self = REMEMBER_PASSWORD_DIALOG(user_data);
     self->request_handled = TRUE;
     g_signal_emit(self, signals[SIGNAL_NOT_NOW], 0);
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void

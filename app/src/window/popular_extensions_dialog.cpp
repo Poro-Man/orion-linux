@@ -34,7 +34,7 @@ fetch_extension(WebExtensions::ExtensionInfo extension, WebExtensions::WebExtens
 
 struct _PopularExtensionsDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
 	GtkListBox* sidebar_list_box;
 
@@ -56,7 +56,7 @@ struct _PopularExtensionsDialog
     orion::ObserverId extensions_change_observer_id;
 };
 
-G_DEFINE_TYPE(PopularExtensionsDialog, popular_extensions_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(PopularExtensionsDialog, popular_extensions_dialog, ORION_TYPE_DIALOG)
 
 static GListStore*
 list_store_init(const std::vector<WebExtensions::ExtensionInfo>& extension_info_list)
@@ -95,17 +95,17 @@ popular_extensions_dialog_init_from_internal_store(PopularExtensionsDialog* self
     gtk_grid_view_set_model(self->browse_better_grid_view, extension_info_list_model(extension_list.browserBetter.value_or(std::vector<WebExtensions::ExtensionInfo>())));
 }
 
-AdwDialog*
+OrionDialog*
 popular_extensions_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(POPULAR_EXTENSIONS_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(POPULAR_EXTENSIONS_DIALOG_TYPE, NULL));
 }
 
 static void
 on_manage_extensions_button_clicked(GtkButton* button, gpointer user_data)
 {
-	AdwDialog* dialog = bookmarks_dialog_new();
-	adw_dialog_present(dialog, GTK_WIDGET(user_data));
+	OrionDialog* dialog = bookmarks_dialog_new();
+	orion_dialog_present(dialog, GTK_WIDGET(user_data));
 	bookmarks_dialog_sidebar_select(BOOKMARKS_DIALOG(dialog), 4);
 }
 
@@ -251,7 +251,7 @@ on_add_web_extension_dialog_closed(AddWebExtensionDialog *dialog, gpointer user_
         update_extension(self, extension, ExtensionInstallState::Installable);
         co_return;
     }
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(dialog)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(dialog)));
     orion::InstallExtensionQuery query{};
     query.profile_id = main_window_get_current_profile_id(win);
     query.sku = sku;
@@ -266,7 +266,7 @@ on_add_web_extension_dialog_closed(AddWebExtensionDialog *dialog, gpointer user_
 static void
 on_extension_fetched(PopularExtensionsDialog* self, std::shared_ptr<WebExtensions::WebExtensionInstallSource> source, const WebExtensions::ExtensionInfo& extension)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     orion::ExtensionSku sku = global_core_api->internal_store().get_extension_sku(extension);
     if(!source) {
         orion::log_debug("Fetch cancelled '%s'", sku.value.c_str());
@@ -282,7 +282,7 @@ on_extension_fetched(PopularExtensionsDialog* self, std::shared_ptr<WebExtension
 static detached_task
 update_installable_state(PopularExtensionsDialog* dialog)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(dialog)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(dialog)));
     orion::gtk::WeakRefWrapper weak_ref(dialog);
     orion::GetInstalledExtensionIdsQuery query;
     query.profile_id = main_window_get_current_profile_id(win);
@@ -473,7 +473,7 @@ popular_extensions_dialog_finalize(GObject* gobject)
 static gboolean
 on_store_activate_link(GtkLinkButton* button, gpointer user_data)
 {
-    auto parent_window = orion::gtk::get_parent_window(GTK_WIDGET(button));
+    auto parent_window = orion_dialog_get_host_window(GTK_WIDGET(button));
     if (parent_window) {
         //get uri from button
         const char* uri = gtk_link_button_get_uri(button);
@@ -484,10 +484,10 @@ on_store_activate_link(GtkLinkButton* button, gpointer user_data)
             "open-uri-in-new-tab",
             uri_variant);
 
-        if (user_data && ADW_IS_DIALOG(user_data)) {
-            adw_dialog_close(ADW_DIALOG(user_data));
+        if (user_data && ORION_IS_DIALOG(user_data)) {
+            orion_dialog_close(ORION_DIALOG(user_data));
         } else {
-            orion::log_warning("on_store_activate_link: user_data not a valid AdwDialog!");
+            orion::log_warning("on_store_activate_link: user_data not a valid OrionDialog!");
         }
     }
     return TRUE;

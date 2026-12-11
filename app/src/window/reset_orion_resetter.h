@@ -2,6 +2,7 @@
 #pragma once
 
 #include <cstdio>
+#include "widget/orion_dialog.h"
 #include <ctime>
 #include <string>
 #include <map>
@@ -97,7 +98,7 @@ protected:
     static void
     on_toggled_static(GtkCheckButton* button, gpointer user_data)
     {
-        orion::ProfileId profile_id = main_window_get_current_profile_id(MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(button))));
+        orion::ProfileId profile_id = main_window_get_current_profile_id(MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(button))));
         bool val = gtk_check_button_get_active(button);
         checked_states[profile_id] = val;
         global_core_api->set_setting(profile_id, s_setting, val,
@@ -114,7 +115,7 @@ protected:
     static void
     on_map_static(GtkCheckButton* button, gpointer user_data)
     {
-        orion::ProfileId profile_id = main_window_get_current_profile_id(MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(button))));
+        orion::ProfileId profile_id = main_window_get_current_profile_id(MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(button))));
         auto wrapped_ref = std::make_shared<orion::gtk::WeakRefWrapper>(button);
         global_core_api->get_setting(profile_id, s_setting,
                                      [wrapped_ref, profile_id,user_data](orion::GetSettingReply<bool> reply)

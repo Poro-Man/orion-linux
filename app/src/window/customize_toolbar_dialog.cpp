@@ -20,7 +20,7 @@
 
 struct _CustomizeToolbarDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
     GtkButton* done_button;
     GtkPopover* overflow_menu_popover;
@@ -34,7 +34,7 @@ struct _CustomizeToolbarDialog
     GtkDropDown* toolbar_item_style_dropdown;
 };
 
-G_DEFINE_TYPE(CustomizeToolbarDialog, customize_toolbar_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(CustomizeToolbarDialog, customize_toolbar_dialog, ORION_TYPE_DIALOG)
 
 using DragSourcePrepareCb = GdkContentProvider*(*)(GtkDragSource* self, gdouble x, gdouble y, gpointer user_data);
 
@@ -290,7 +290,7 @@ create_drag_source(ToolbarItem* item, DragSourcePrepareCb prepare_cb)
 static void
 on_done_button_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
@@ -302,7 +302,7 @@ on_destroy(CustomizeToolbarDialog* win)
     }
 }
 
-AdwDialog*
+OrionDialog*
 customize_toolbar_dialog_new(bool is_compact_tab_layout)
 {
 	CustomizeToolbarDialog* dialog = CUSTOMIZE_TOOLBAR_DIALOG(g_object_new(CUSTOMIZE_TOOLBAR_DIALOG_TYPE, NULL));
@@ -311,7 +311,7 @@ customize_toolbar_dialog_new(bool is_compact_tab_layout)
     if (is_compact_tab_layout) {
         gtk_widget_set_sensitive(GTK_WIDGET(dialog->toolbar_item_style_dropdown), FALSE);
     }
-    return ADW_DIALOG(dialog);
+    return ORION_DIALOG(dialog);
 }
 
 static void
@@ -333,7 +333,7 @@ on_available_box_item_drag_source_prepare(GtkDragSource* self, gdouble x, gdoubl
     }
     orion::ToolbarItemType item_type = it->second;
 
-    GtkRoot* root = gtk_widget_get_root(widget);
+    GtkWindow* root = orion_dialog_get_host_window(widget);
     if (!MAIN_IS_WINDOW(root)) {
         orion::log_warning("on_available_box_item_drag_source_prepare: root widget is not MainWindow");
         return NULL;
@@ -665,7 +665,7 @@ on_overflow_menu_toolbar_item_drop_target_drop(
     orion::ToolbarItemId next_item_id{0};
     
     GtkWidget* widget = gtk_event_controller_get_widget(GTK_EVENT_CONTROLLER(self));
-    AdwDialog* adw_dialog = orion::gtk::get_parent_adw_dialog(widget);
+    GtkRoot* adw_dialog = gtk_widget_get_root(widget);
     if (!adw_dialog || !CUSTOMIZE_TOOLBAR_IS_DIALOG(adw_dialog)) {
         orion::log_warning("on_overflow_menu_toolbar_item_drop_target_drop: failed to get parent CustomizeToolbarDialog");
         return FALSE;
@@ -1397,7 +1397,7 @@ on_toolbar_item_style_dropdown_map(GtkWidget* widget, gpointer user_data)
     }
     orion::ProfileId profile_id = main_window_get_current_profile_id(win);
     orion::gtk::WeakRefWrapper dropdown_weak(GTK_DROP_DOWN(widget));
-    CustomizeToolbarDialog* dialog = CUSTOMIZE_TOOLBAR_DIALOG(orion::gtk::get_parent_adw_dialog(widget));
+    CustomizeToolbarDialog* dialog = CUSTOMIZE_TOOLBAR_DIALOG(gtk_widget_get_root(widget));
     
     if (dialog->is_compact_tab_layout) {
         gtk_drop_down_set_selected(dialog->toolbar_item_style_dropdown, 1); // 1 = Icon Only (always in Compact Tabs mode)
@@ -1442,7 +1442,7 @@ customize_toolbar_dialog_map(GtkWidget* widget, gpointer user_data)
 {
     orion::log_verbose("customize_toolbar_dialog_map");
 
-    GtkRoot* root = gtk_widget_get_root(widget);
+    GtkWindow* root = orion_dialog_get_host_window(widget);
 
     if (!MAIN_IS_WINDOW(root)) {
         orion::log_warning("customize_toolbar_dialog_map: cannot get main window");
@@ -1605,7 +1605,7 @@ customize_toolbar_dialog_root(GtkWidget* widget)
     GTK_WIDGET_CLASS(customize_toolbar_dialog_parent_class)->root(widget); // important: always call up
 
     CustomizeToolbarDialog* self = CUSTOMIZE_TOOLBAR_DIALOG(widget);
-    GtkRoot* root = gtk_widget_get_root(GTK_WIDGET(self));
+    GtkWindow* root = orion_dialog_get_host_window(GTK_WIDGET(self));
     if (!GTK_IS_ROOT(root) || !MAIN_IS_WINDOW(root)) {
         orion::log_warning("register_overflow_menu_items_observer: failed to get main window for dialog");
         return;

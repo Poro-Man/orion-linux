@@ -40,7 +40,7 @@
 
 struct _SettingsDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
     GtkStack* stack;
     GtkButton* manage_filter_lists_button;
@@ -62,7 +62,7 @@ struct _SettingsDialog
     bool content_blocker_update_pending;
 };
 
-G_DEFINE_TYPE(SettingsDialog, settings_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(SettingsDialog, settings_dialog, ORION_TYPE_DIALOG)
 
 namespace {
 static void settings_dialog_present_add_website_dialog(SettingsDialog* self, GtkWidget* parent);
@@ -97,7 +97,7 @@ settings_dialog_present_from_last_selected(MainWindow* parent_window)
 
                 // mark settings dialog as open on the main window so title binding can reflect it
                 main_window_set_settings_dialog_open(win, TRUE);
-                g_signal_connect_data(dialog, "closed", G_CALLBACK(+[](AdwDialog* d, gpointer user_data){
+                g_signal_connect_data(dialog, "closed", G_CALLBACK(+[](OrionDialog* d, gpointer user_data){
                     MainWindow* win = MAIN_WINDOW(user_data);
                     orion::log_verbose("settings_dialog closed: dialog=%p parent=%p", d, win);
                     main_window_set_settings_dialog_open(win, FALSE);
@@ -116,7 +116,7 @@ settings_dialog_present_from_last_selected(MainWindow* parent_window)
                     g_object_unref(user_data);
                 },
                 G_CONNECT_DEFAULT);
-                adw_dialog_present(ADW_DIALOG(dialog), GTK_WIDGET(win));
+                orion_dialog_present(ORION_DIALOG(dialog), GTK_WIDGET(win));
                 g_object_unref(win);
             }
         });
@@ -133,7 +133,7 @@ settings_dialog_present_with_page_selected(MainWindow* parent_window, int page)
     
     // mark settings dialog as open on the main window so title binding can reflect it
     main_window_set_settings_dialog_open(parent_window, TRUE);
-    g_signal_connect_data(dialog, "closed", G_CALLBACK(+[](AdwDialog* d, gpointer user_data){
+    g_signal_connect_data(dialog, "closed", G_CALLBACK(+[](OrionDialog* d, gpointer user_data){
         MainWindow* win = MAIN_WINDOW(user_data);
         orion::log_debug("settings_dialog closed: dialog=%p parent=%p", d, win);
         main_window_set_settings_dialog_open(win, FALSE);
@@ -152,7 +152,7 @@ settings_dialog_present_with_page_selected(MainWindow* parent_window, int page)
         g_object_unref(user_data);
     },
     G_CONNECT_DEFAULT);
-    adw_dialog_present(ADW_DIALOG(dialog), GTK_WIDGET(parent_window));
+    orion_dialog_present(ORION_DIALOG(dialog), GTK_WIDGET(parent_window));
 }
 
 void
@@ -270,7 +270,7 @@ on_sync_export_to_file_finished(GObject* object, GAsyncResult* result, gpointer 
 static void
 on_sync_export_to_file_clicked(GtkButton* button, gpointer user_data)
 {
-    GtkRoot* root = gtk_widget_get_root(GTK_WIDGET(button));
+    GtkWindow* root = orion_dialog_get_host_window(GTK_WIDGET(button));
     if (!root) {
         orion::log_warning("on_sync_export_to_file_clicked: failed to get root widget from button");
         return;
@@ -298,7 +298,7 @@ on_sync_export_to_file_clicked(GtkButton* button, gpointer user_data)
 static void
 on_sync_import_from_file_clicked(GtkButton* button, gpointer user_data)
 {
-    GtkRoot* root = gtk_widget_get_root(GTK_WIDGET(button));
+    GtkWindow* root = orion_dialog_get_host_window(GTK_WIDGET(button));
     if (!root) {
         orion::log_warning("on_sync_import_from_file_clicked: failed to get root widget from button");
         return;
@@ -318,7 +318,7 @@ on_sync_import_from_file_clicked(GtkButton* button, gpointer user_data)
 static gboolean
 on_search_learn_more_link_activated(GtkLabel* label, gchar* uri, gpointer user_data)
 {
-    GtkRoot* root = gtk_widget_get_root(GTK_WIDGET(label));
+    GtkWindow* root = orion_dialog_get_host_window(GTK_WIDGET(label));
     if (!root) {
         orion::log_warning("on_search_learn_more_link_activated: failed to get root widget from label");
         return FALSE;
@@ -331,7 +331,7 @@ on_search_learn_more_link_activated(GtkLabel* label, gchar* uri, gpointer user_d
         g_variant_new_string(uri)
     );
 
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
     return TRUE;
 }
 
@@ -352,39 +352,39 @@ on_manage_search_engines_clicked(GtkButton* button, gpointer user_data)
 static void
 on_manage_website_data_clicked(GtkButton* button, gpointer user_data)
 {
-    AdwDialog* dialog = manage_website_data_dialog_new();
-    adw_dialog_present(dialog, GTK_WIDGET(user_data));
+    OrionDialog* dialog = manage_website_data_dialog_new();
+    orion_dialog_present(dialog, GTK_WIDGET(user_data));
 }
 
 static void
 on_manage_profiles_clicked(GtkButton* button, gpointer user_data)
 {
-    AdwDialog* dialog = bookmarks_dialog_new();
+    OrionDialog* dialog = bookmarks_dialog_new();
     bookmarks_dialog_sidebar_select(BOOKMARKS_DIALOG(dialog), 5);
-    adw_dialog_present(dialog, GTK_WIDGET(user_data));
+    orion_dialog_present(dialog, GTK_WIDGET(user_data));
 }
 
 static void
 on_manage_passwords_clicked(GtkButton* button, gpointer user_data)
 {
-    AdwDialog* dialog = bookmarks_dialog_new();
+    OrionDialog* dialog = bookmarks_dialog_new();
     bookmarks_dialog_sidebar_select(BOOKMARKS_DIALOG(dialog), 3);
-    adw_dialog_present(dialog, GTK_WIDGET(user_data));
+    orion_dialog_present(dialog, GTK_WIDGET(user_data));
 }
 
 static void
 on_reset_orion_clicked(GtkButton* button, gpointer user_data)
 {
-    AdwDialog* dialog = reset_orion_dialog_new();
-    adw_dialog_present(dialog, GTK_WIDGET(user_data));
+    OrionDialog* dialog = reset_orion_dialog_new();
+    orion_dialog_present(dialog, GTK_WIDGET(user_data));
 }
 
 static void
 on_manage_extensions_clicked(GtkButton* button, gpointer user_data)
 {
-    AdwDialog* dialog = bookmarks_dialog_new();
+    OrionDialog* dialog = bookmarks_dialog_new();
     bookmarks_dialog_sidebar_select(BOOKMARKS_DIALOG(dialog), 4);
-    adw_dialog_present(dialog, GTK_WIDGET(user_data));
+    orion_dialog_present(dialog, GTK_WIDGET(user_data));
 }
 
 static void
@@ -396,7 +396,7 @@ on_add_website_clicked(GtkButton* button, gpointer user_data)
 static void
 on_customize_theme_button_clicked(GtkButton* button, gpointer user_data)
 {
-    GtkRoot* root = gtk_widget_get_root(GTK_WIDGET(user_data));
+    GtkWindow* root = orion_dialog_get_host_window(GTK_WIDGET(user_data));
     if (!MAIN_IS_WINDOW(root)) return;
     OrionDialog* dialog = customize_theme_popover_new(main_window_get_current_profile_id(MAIN_WINDOW(root)));
     orion_dialog_present(dialog, GTK_WIDGET(user_data));
@@ -433,7 +433,7 @@ on_stack_selection_changed(GtkSelectionModel* selection, guint position, guint n
     if(gtk_bitset_get_size(selection_bitset))
     {
         int64_t page_num = gtk_bitset_get_nth(selection_bitset, 0);
-        GtkRoot* root = gtk_widget_get_root(GTK_WIDGET(user_data));
+        GtkWindow* root = orion_dialog_get_host_window(GTK_WIDGET(user_data));
         if(MAIN_IS_WINDOW(root))
         {
             global_core_api->set_setting(main_window_get_current_profile_id(MAIN_WINDOW(root)), orion::settings::general::selected_settings_tab_index, page_num,
@@ -445,7 +445,7 @@ on_stack_selection_changed(GtkSelectionModel* selection, guint position, guint n
 static void
 no_kagi_account_on_restore_subscription_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 
     orion_dialog_present(log_in_to_kagi_dialog_new(), GTK_WIDGET(user_data));
 }
@@ -453,7 +453,7 @@ no_kagi_account_on_restore_subscription_clicked(GtkButton* button, gpointer user
 static void
 no_kagi_account_on_subscribe_to_orion_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 
     orion_dialog_present(get_orion_plus_dialog_new(), GTK_WIDGET(user_data));
 }
@@ -461,13 +461,13 @@ no_kagi_account_on_subscribe_to_orion_clicked(GtkButton* button, gpointer user_d
 static void
 no_kagi_account_on_cancel_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
 on_restore_purchase_clicked(GtkButton* button, gpointer user_data)
 {
-    AdwDialog* dialog = adw_dialog_new();
+    OrionDialog* dialog = orion_dialog_new();
     GtkWidget* box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
     gtk_widget_set_margin_top(box, 16);
     gtk_widget_set_margin_end(box, 16);
@@ -508,8 +508,8 @@ on_restore_purchase_clicked(GtkButton* button, gpointer user_data)
     g_signal_connect(button2, "clicked", G_CALLBACK(no_kagi_account_on_subscribe_to_orion_clicked), dialog);
     g_signal_connect(button3, "clicked", G_CALLBACK(no_kagi_account_on_cancel_clicked), dialog);
 
-    adw_dialog_set_child(dialog, box);
-    adw_dialog_present(dialog, GTK_WIDGET(user_data));
+    gtk_window_set_child(GTK_WINDOW(dialog), box);
+    orion_dialog_present(dialog, GTK_WIDGET(user_data));
 }
 
 static void
@@ -845,7 +845,7 @@ configured_website_setting_static_type(const std::string& key_name)
 static bool
 settings_dialog_get_current_profile_id(GtkWidget* widget, orion::ProfileId* profile_id)
 {
-    GtkRoot* root = gtk_widget_get_root(widget);
+    GtkWindow* root = orion_dialog_get_host_window(widget);
     if (!MAIN_IS_WINDOW(root)) return false;
 
     *profile_id = main_window_get_current_profile_id(MAIN_WINDOW(root));
@@ -1119,7 +1119,7 @@ settings_dialog_refresh_configured_websites(SettingsDialog* self)
         return;
     }
 
-    GtkRoot* root = gtk_widget_get_root(GTK_WIDGET(self));
+    GtkWindow* root = orion_dialog_get_host_window(GTK_WIDGET(self));
     if (!MAIN_IS_WINDOW(root)) {
         settings_dialog_set_configured_websites_rows(self, {});
         return;

@@ -134,9 +134,9 @@ bookmarks_bar_get_bookmark_popover_menu(BookmarksBar* self)
 static void
 on_bookmarks_bar_bookmarks_button_clicked(GtkButton* button, gpointer user_data)
 {
-    AdwDialog* dialog = bookmarks_dialog_new();
+    OrionDialog* dialog = bookmarks_dialog_new();
     bookmarks_dialog_sidebar_select(BOOKMARKS_DIALOG(dialog), 1);
-    adw_dialog_present(dialog ,GTK_WIDGET(gtk_widget_get_root(GTK_WIDGET(button))));
+    orion_dialog_present(dialog, GTK_WIDGET(button));
 }
 
 void

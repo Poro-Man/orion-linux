@@ -207,6 +207,15 @@ orion_dialog_present(OrionDialog* self, GtkWidget* parent)
         }
     }
 
+    // Widgets inside the dialog use the browser window's "win." actions
+    // (menus, buttons). They were reachable when the dialog lived inside the
+    // window; forward them now that it is its own window.
+    if (GtkWindow* host = orion_dialog_get_host_window(parent)) {
+        if (G_IS_ACTION_GROUP(host)) {
+            gtk_widget_insert_action_group(GTK_WIDGET(self), "win", G_ACTION_GROUP(host));
+        }
+    }
+
     // Avoid a second title bar when the content brings its own header bar.
     // An empty, hidden titlebar widget turns off GTK's default one.
     if (!gtk_window_get_titlebar(GTK_WINDOW(self))) {

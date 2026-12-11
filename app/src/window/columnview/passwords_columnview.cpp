@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include <gtk/gtk.h>
+#include "widget/orion_dialog.h"
 #include <gdk/gdk.h>
 #include <vector>
 #include <string>
@@ -90,7 +91,7 @@ on_row_left_clicked(GtkGestureClick* click, gint n_press, gdouble x, gdouble y, 
         edit_password_dialog_set_verification_code(dialog,
             passwords_columnview_item_get_verification_code(item)->str
         );
-        adw_dialog_present(ADW_DIALOG(dialog), bookmarks_dialog);
+        orion_dialog_present(ORION_DIALOG(dialog), bookmarks_dialog);
     }
 }
 
@@ -361,7 +362,7 @@ on_totp_timer(gpointer user_data)
     orion::log_verbose("passwords_columnview: on_totp_timer");
 
     GtkColumnView* columnview = GTK_COLUMN_VIEW(user_data);
-    MainWindow* main_win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(user_data)));
+    MainWindow* main_win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(user_data)));
     BookmarksDialog* dialog = BOOKMARKS_DIALOG(
         gtk_widget_get_ancestor(GTK_WIDGET(user_data), BOOKMARKS_DIALOG_TYPE)
     );
@@ -462,7 +463,7 @@ passwords_column_view_map(GtkWidget* self, gpointer user_data)
 {
     orion::log_verbose("passwords_column_view_map");
     BookmarksDialog* dialog = BOOKMARKS_DIALOG(user_data);
-    MainWindow* main_win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(dialog)));
+    MainWindow* main_win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(dialog)));
     orion::ProfileId profile_id = main_window_get_current_profile_id(main_win);
 
     GListStore* root = g_list_store_new(G_TYPE_OBJECT);

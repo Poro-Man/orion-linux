@@ -1,4 +1,5 @@
 #include <gtk/gtk.h>
+#include "widget/orion_dialog.h"
 #include <gdk/gdk.h>
 #include <vector>
 #include <string>
@@ -83,7 +84,7 @@ on_cell_row_secondary_released(GtkGestureClick* click, gint n_press, gdouble x, 
 	// Claiming is crucial, otherwise no more than a single right-click event will be triggered
 	gtk_gesture_set_state(GTK_GESTURE(click), GTK_EVENT_SEQUENCE_CLAIMED);
 
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(data->parent));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(data->parent));
     ContextMenuData context_menu_data;
     context_menu_data.user_data = data->user_data;
 
@@ -600,7 +601,7 @@ bookmarks_factory_bind_a(GtkSignalListItemFactory* factory, GObject* listitem, g
     if(type==BookmarksColumnviewItemType::bookmark)
     {
         orion::Uri uri = orion::Uri::parse_user_input(bookmarks_columnview_item_get_rightside_text(item)->str);
-        orion::gtk::load_gtk_image_favicon_from_uri(ORION_WINDOW(gtk_widget_get_root(GTK_WIDGET(user_data))), icon, uri.uri().c_str());
+        orion::gtk::load_gtk_image_favicon_from_uri(ORION_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(user_data))), icon, uri.uri().c_str());
     }
     else
     {
@@ -1162,7 +1163,7 @@ void
 bookmarks_column_view_prepare_model_with_query(GtkColumnView* bookmarks_column_view, std::string query_str)
 {
     g_object_ref(bookmarks_column_view);
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(bookmarks_column_view)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(bookmarks_column_view)));
     orion::ProfileId profile_id = main_window_get_current_profile_id(win);
 
     orion::gtk::WeakRefWrapper ref(bookmarks_column_view);
@@ -1203,7 +1204,7 @@ void
 bookmarks_column_view_prepare_model(GtkColumnView* bookmarks_column_view)
 {
     g_object_ref(bookmarks_column_view);
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(bookmarks_column_view)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(bookmarks_column_view)));
     orion::ProfileId profile_id = main_window_get_current_profile_id(win);
     auto wrapped_ref = std::make_shared<orion::gtk::WeakRefWrapper>(bookmarks_column_view);
     global_core_api->get_bookmark_folder_ids(profile_id, [wrapped_ref, profile_id](orion::GetBookmarkFolderIdsReply reply)
@@ -1387,6 +1388,6 @@ on_bookmarks_column_view_activate(GtkColumnView* view, guint pos, gpointer user_
     BookmarksColumnviewItem* item = BOOKMARKS_COLUMNVIEW_ITEM(thing);
     if(bookmarks_columnview_item_get_item_type(item)==BookmarksColumnviewItemType::bookmark)
     {
-        main_window_load_bookmark(MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(view))), bookmarks_columnview_item_get_rightside_text(item)->str);
+        main_window_load_bookmark(MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(view))), bookmarks_columnview_item_get_rightside_text(item)->str);
     }
 }

@@ -2,6 +2,7 @@
 
 #if defined(ENABLE_WEBKIT) && ENABLE_WEBKIT
 #include <gtk/gtk.h>
+#include "widget/orion_dialog.h"
 #include <webkit/webkit.h>
 
 #include <algorithm>
@@ -342,12 +343,12 @@ orion_webkit_webview_authenticate(WebKitWebView* web_view, WebKitAuthenticationR
     g_signal_connect(request, "authenticated", G_CALLBACK(orion_webkit_webview_authenticated), NULL);
     g_signal_connect(request, "cancelled", G_CALLBACK(orion_webkit_webview_cancelled), NULL);
 
-    AdwDialog* dialog = NULL;
+    OrionDialog* dialog = NULL;
     dialog = auth_dialog_new(request, orion_webkit_webview_is_connection_secure(web_view));
     GtkWidget *toplevel = gtk_widget_get_ancestor(GTK_WIDGET(web_view), GTK_TYPE_WINDOW);
 
     if (dialog != NULL) {
-		adw_dialog_present(dialog, GTK_WIDGET(toplevel));
+		orion_dialog_present(dialog, GTK_WIDGET(toplevel));
 	}
 
     return TRUE;
@@ -592,8 +593,8 @@ on_scrape_username_password_finish(GObject* source, GAsyncResult* res, gpointer 
                                     .password = password,
                                 };
                                 
-                                AdwDialog* remember_dialog = remember_password_dialog_new(args);
-                                adw_dialog_present(remember_dialog, GTK_WIDGET(webview));
+                                OrionDialog* remember_dialog = remember_password_dialog_new(args);
+                                orion_dialog_present(remember_dialog, GTK_WIDGET(webview));
                                 return;
                             } else {
                                 orion::log_debug(
@@ -631,8 +632,8 @@ on_scrape_username_password_finish(GObject* source, GAsyncResult* res, gpointer 
                                 .new_password = password,
                             };
 
-                            AdwDialog* remember_dialog = update_password_dialog_new(args);
-                            adw_dialog_present(remember_dialog, GTK_WIDGET(webview));
+                            OrionDialog* remember_dialog = update_password_dialog_new(args);
+                            orion_dialog_present(remember_dialog, GTK_WIDGET(webview));
                         });
                     });
                 });
@@ -1719,7 +1720,7 @@ orion_webkit_webview_permission_request(WebKitWebView* web_view, WebKitPermissio
             } else {
                 orion::log_debug("Permission request could not be autoresolved - prompting user");
 
-                AdwDialog* dialog = nullptr;
+                OrionDialog* dialog = nullptr;
                 switch (handler->get_type_of_dialog())
                 {
                 case PermissionHandler::TypeOfDialog::binary:
@@ -1741,7 +1742,7 @@ orion_webkit_webview_permission_request(WebKitWebView* web_view, WebKitPermissio
                 if (dialog && web_view) { //Should be OK to prompt user
                     GtkWidget* parent = gtk_widget_get_ancestor(GTK_WIDGET(web_view), GTK_TYPE_WINDOW);
                     if (parent) {
-                        adw_dialog_present(dialog, parent);
+                        orion_dialog_present(dialog, parent);
                     }
                 } else { //Failed to display dialog - deny request and clean up
                     webkit_permission_request_deny(WEBKIT_PERMISSION_REQUEST(request_shared_unique_ptr.get()->get()));
@@ -2416,8 +2417,8 @@ orion_webkit_webview_user_media_request_permission_handler(const UserMediaPermis
                 auto request_shared_unique_ptr = std::make_shared<orion::gtk::GObjectPtr>(
                     (GObject*)g_object_ref(request)
                 );
-                AdwDialog* dialog = permissions_request_dialog_new(handler, website, request_shared_unique_ptr);
-                adw_dialog_present(dialog, GTK_WIDGET(win));
+                OrionDialog* dialog = permissions_request_dialog_new(handler, website, request_shared_unique_ptr);
+                orion_dialog_present(dialog, GTK_WIDGET(win));
                 break;
             }
         }

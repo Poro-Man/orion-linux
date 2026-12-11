@@ -61,15 +61,15 @@ struct _PageTweaksPopover
 //         {250.0, orion::settings::PageZoom::zoom_250}, {300.0, orion::settings::PageZoom::zoom_300}
 //     }};
 
-G_DEFINE_TYPE(PageTweaksPopover, page_tweaks_popover, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(PageTweaksPopover, page_tweaks_popover, ORION_TYPE_DIALOG)
 
 static void on_font_drop_down_notify_selected(GtkDropDown* drop_down, GParamSpec* pspec, PageTweaksPopover* self);
 static gboolean on_disable_sticky_switch_state_set(GtkSwitch* sw, GParamSpec* pspec, PageTweaksPopover* self);
 
-AdwDialog*
+OrionDialog*
 page_tweaks_popover_new()
 {
-	return ADW_DIALOG(g_object_new(PAGE_TWEAKS_POPOVER_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(PAGE_TWEAKS_POPOVER_TYPE, NULL));
 }
 
 static void
@@ -326,13 +326,13 @@ page_tweaks_popover_init(PageTweaksPopover* win)
 static void
 on_erase_clicked(GtkButton* button, PageTweaksPopover* self)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     if(!win) return;
 
     EraseElementsBar* bar = main_window_get_erase_elements_bar(win);
     erase_elements_bar_start(bar);
 
-    adw_dialog_close(ADW_DIALOG(self));
+    orion_dialog_close(ORION_DIALOG(self));
 
     OrionWebviewTabView* view = main_window_get_webview_tab_view(win);
     if(!view) return;
@@ -344,7 +344,7 @@ on_erase_clicked(GtkButton* button, PageTweaksPopover* self)
 static void
 on_reset_clicked(GtkButton* button, PageTweaksPopover* self)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     if(!win) return;
     
     EraseElementsBar* bar = main_window_get_erase_elements_bar(win);
@@ -374,7 +374,7 @@ on_reset_clicked(GtkButton* button, PageTweaksPopover* self)
 static void
 on_light_mode_clicked(GtkButton* button, PageTweaksPopover* self)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     if(!win) return;
 
     OrionWebviewTabView* view = main_window_get_webview_tab_view(win);
@@ -395,7 +395,7 @@ on_light_mode_clicked(GtkButton* button, PageTweaksPopover* self)
 static void
 on_dark_mode_clicked(GtkButton* button, PageTweaksPopover* self)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     if(!win) return;
 
     OrionWebviewTabView* view = main_window_get_webview_tab_view(win);
@@ -451,7 +451,7 @@ increment_font_size(MainWindow* win, int64_t by)
 static void
 on_decrease_font_size_clicked(GtkButton* button, gpointer user_data)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(button)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(button)));
     if(!win) return;
 
     increment_font_size(win, -1);
@@ -460,7 +460,7 @@ on_decrease_font_size_clicked(GtkButton* button, gpointer user_data)
 static void
 on_increase_font_size_clicked(GtkButton* button, gpointer user_data)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(button)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(button)));
     if(!win) return;
 
     increment_font_size(win, 1);
@@ -473,7 +473,7 @@ on_font_drop_down_notify_selected(GtkDropDown* drop_down, GParamSpec* pspec, Pag
     if(!string_object) return;
     const gchar* string = gtk_string_object_get_string(string_object);
 
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     if(!win) return;
 
     OrionWebviewTabView* view = main_window_get_webview_tab_view(win);
@@ -515,7 +515,7 @@ on_font_drop_down_notify_selected(GtkDropDown* drop_down, GParamSpec* pspec, Pag
 static gboolean
 on_disable_sticky_switch_state_set(GtkSwitch* sw, GParamSpec* pspec, PageTweaksPopover* self)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     if(!win) return FALSE;
 
     OrionWebviewTabView* view = main_window_get_webview_tab_view(win);
@@ -561,7 +561,7 @@ notify_uri(gpointer data)
 {
     PageTweaksPopover* self = PAGE_TWEAKS_POPOVER(data);
 
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     if(!win) return;
 
     OrionWebviewTabView* view = main_window_get_webview_tab_view(win);
@@ -623,7 +623,7 @@ page_tweaks_popover_map(GtkWidget* widget)
         if(!self_strong) return;
         PageTweaksPopover* self = PAGE_TWEAKS_POPOVER(self_strong.get());
 
-        MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+        MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
         if(!win) return;
 
         OrionWebviewTabView* view = main_window_get_webview_tab_view(win);

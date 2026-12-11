@@ -1,4 +1,5 @@
 #include <gtk/gtk.h>
+#include "widget/orion_dialog.h"
 #include <gdk/gdk.h>
 #include <vector>
 #include <string>
@@ -30,7 +31,7 @@ on_row_left_clicked(GtkGestureClick* click, gint n_press, gdouble x, gdouble y, 
         SearchEnginesColumnviewItem* item = SEARCH_ENGINES_COLUMNVIEW_ITEM(user_data);
         orion::SearchEngineId id = search_engines_columnview_item_get_id(item);
 
-        GActionMap* map = G_ACTION_MAP(orion::gtk::get_parent_window(widget));
+        GActionMap* map = G_ACTION_MAP(orion_dialog_get_host_window(widget));
         g_action_activate(g_action_map_lookup_action(map, "edit-search-engine"), g_variant_new_int64(id.value));
     }
 }
@@ -244,7 +245,7 @@ void
 search_engines_column_view_map(GtkWidget* self, gpointer user_data)
 {
     orion::log_verbose("search_engines_column_view_map");
-    MainWindow* main_window = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(user_data)));
+    MainWindow* main_window = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(user_data)));
     orion::ProfileId profile_id = main_window_get_current_profile_id(main_window);
 
     GListStore* root = g_list_store_new(G_TYPE_OBJECT);

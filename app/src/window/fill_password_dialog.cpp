@@ -10,7 +10,7 @@
 
 struct _FillPasswordDialog
 {
-    AdwDialog parent;
+    OrionDialog parent;
 
     GtkEntry* search_entry;
     GtkColumnView* column_view;
@@ -20,15 +20,15 @@ struct _FillPasswordDialog
     gpointer cb_user_data;
 };
 
-G_DEFINE_TYPE(FillPasswordDialog, fill_password_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(FillPasswordDialog, fill_password_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 fill_password_dialog_new(FillPasswordDialogResultCb cb, gpointer user_data)
 {
     FillPasswordDialog* self = APP_FILL_PASSWORD_DIALOG(g_object_new(FILL_PASSWORD_DIALOG_TYPE, NULL));
     self->result_cb = cb;
     self->cb_user_data = user_data;
-    return ADW_DIALOG(self);
+    return ORION_DIALOG(self);
 }
 
 static void
@@ -53,13 +53,13 @@ on_fill_button_clicked(GtkButton* button, gpointer user_data)
             return;
         }
     }
-    adw_dialog_close(ADW_DIALOG(dialog));
+    orion_dialog_close(ORION_DIALOG(dialog));
 }
 
 static void
 on_cancel_button_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
@@ -137,7 +137,7 @@ transform_selected_to_sensitive(GBinding* binding, const GValue* from_value, GVa
 static void
 reload_items(FillPasswordDialog* dialog)
 {
-    MainWindow* main_win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(dialog)));
+    MainWindow* main_win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(dialog)));
     orion::ProfileId profile_id = main_window_get_current_profile_id(main_win);
 
     const char* search_str = gtk_editable_get_text(GTK_EDITABLE(dialog->search_entry));

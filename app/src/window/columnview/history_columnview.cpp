@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include <gtk/gtk.h>
+#include "widget/orion_dialog.h"
 #include <gdk/gdk.h>
 #include <vector>
 #include <string>
@@ -92,7 +93,7 @@ on_address_row_secondary_released(GtkGestureClick* click, gint n_press, gdouble 
 {
     GtkWidget* row = gtk_event_controller_get_widget(GTK_EVENT_CONTROLLER(click));
     
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(row));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(row));
     if(!win) return;
 	
     gpointer thing = g_object_ref(gtk_column_view_cell_get_item(GTK_COLUMN_VIEW_CELL(user_data)));
@@ -169,7 +170,7 @@ on_folder_row_secondary_released(GtkGestureClick* click, gint n_press, gdouble x
 	// Claiming is crucial, otherwise no more than a single right-click event will be triggered
 	gtk_gesture_set_state(GTK_GESTURE(click), GTK_EVENT_SEQUENCE_CLAIMED);
 
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(data->parent));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(data->parent));
     ContextMenuData context_menu_data;
     context_menu_data.user_data = data->user_data;
     main_window_set_context_menu_data(win, std::move(context_menu_data));
@@ -364,7 +365,7 @@ history_column_view_row_expanded_changed(GtkTreeListRow* row, GParamSpec* pspec,
         query.visited_after = orion::UnixTimeUtc64(g_date_time_to_unix(time));
         GDateTime* time_later = g_date_time_add_days(time, 1);
         query.visited_before = orion::UnixTimeUtc64(g_date_time_to_unix(time_later));
-        query.profile_id = main_window_get_current_profile_id(MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(data))));
+        query.profile_id = main_window_get_current_profile_id(MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(data))));
         query.search_filter = search_filter;
         g_date_time_unref(time_later);
 
@@ -508,7 +509,7 @@ history_factory_bind_b(GtkSignalListItemFactory* factory, gpointer listitem, gpo
         gtk_label_set_text(label, (history_columnview_item_get_website(HISTORY_COLUMNVIEW_ITEM(thing)))->str);
 
         orion::Uri uri = orion::Uri::parse_user_input(history_columnview_item_get_address(item)->str);
-        orion::gtk::load_gtk_image_favicon_from_uri(ORION_WINDOW(gtk_widget_get_root(GTK_WIDGET(user_data))), icon, uri.uri().c_str());
+        orion::gtk::load_gtk_image_favicon_from_uri(ORION_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(user_data))), icon, uri.uri().c_str());
     }
 }
 
@@ -616,7 +617,7 @@ history_column_view_map(GtkColumnView* history_column_view, BookmarksDialog* dia
     orion::gtk::WeakRefWrapper root_weak(root);
     orion::gtk::WeakRefWrapper model_weak(model);
 
-    MainWindow* main_win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(history_column_view)));
+    MainWindow* main_win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(history_column_view)));
     orion::ProfileId profile_id = main_window_get_current_profile_id(main_win);
 
     orion::GetNonemptyHistoryDaysQuery query{

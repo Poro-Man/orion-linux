@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include <gtk/gtk.h>
+#include "widget/orion_dialog.h"
 #include <gdk/gdk.h>
 #include <vector>
 #include <string>
@@ -236,7 +237,7 @@ on_cell_row_secondary_released(GtkGestureClick* click, gint n_press, gdouble x, 
 	// Claiming is crucial, otherwise no more than a single right-click event will be triggered
 	gtk_gesture_set_state(GTK_GESTURE(click), GTK_EVENT_SEQUENCE_CLAIMED);
 
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(data->parent));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(data->parent));
     ContextMenuData context_menu_data;
     context_menu_data.user_data = gtk_list_view_get_model(GTK_LIST_VIEW(data->user_data));
     main_window_set_context_menu_data(win, std::move(context_menu_data));
@@ -335,7 +336,7 @@ static void
 on_bookmark_button_clicked(GtkButton* button, gpointer user_data)
 {
     BookmarksColumnviewItem* item = BOOKMARKS_COLUMNVIEW_ITEM(user_data);
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(button)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(button)));
     std::string address = bookmarks_columnview_item_get_rightside_text(item)->str;
     main_window_load_bookmark(win, address);
 }
@@ -392,7 +393,7 @@ factory_bind(GtkSignalListItemFactory* factory, GObject* listitem, gpointer user
     orion::log_verbose("factory_bind");
     //gpointer user_data = static_cast<BookmarksBarAndData*>(userdata)->user_data;
     BookmarksBar* bookmarks_bar = static_cast<BookmarksBarAndData*>(userdata)->bookmarks_bar;
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(bookmarks_bar)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(bookmarks_bar)));
 	GtkWidget* button;
     BookmarksColumnviewItem* data_item = BOOKMARKS_COLUMNVIEW_ITEM(gtk_list_item_get_item(GTK_LIST_ITEM(listitem)));
     GtkPopoverMenu* context_menu;

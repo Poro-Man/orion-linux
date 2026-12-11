@@ -1,4 +1,5 @@
 #include <common/src/defer.h>
+#include "widget/orion_dialog.h"
 #include <core/settings.h>
 
 #include "global_core_api.h"
@@ -9,7 +10,7 @@
 void
 on_overflow_menu_listview_map(GtkListView* self, gpointer user_data)
 {
-    GtkRoot* root = gtk_widget_get_root(GTK_WIDGET(self));
+    GtkWindow* root = orion_dialog_get_host_window(GTK_WIDGET(self));
     if (!MAIN_IS_WINDOW(root)) {
         orion::log_warning("on_overflow_menu_listview_map: root is not a MainWindow");
         return;

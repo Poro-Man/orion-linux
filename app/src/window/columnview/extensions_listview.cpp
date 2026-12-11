@@ -1,4 +1,5 @@
 #include <gtk/gtk.h>
+#include "widget/orion_dialog.h"
 #include <gdk/gdk.h>
 #include <vector>
 #include <string>
@@ -179,7 +180,7 @@ on_extension_menu_button_console_action_activate(GAction* action, GVariant* para
         return;
     }
 
-    GtkRoot* root = gtk_widget_get_root(GTK_WIDGET(menu_button.get()));
+    GtkWindow* root = orion_dialog_get_host_window(GTK_WIDGET(menu_button.get()));
     if(!root || !MAIN_IS_WINDOW(root)) {
         return;
     }
@@ -321,7 +322,7 @@ extensions_list_view_handle_change(GListStore* store, const orion::ExtensionsCha
 detached_task
 on_extensions_list_view_map(GtkListView* view, gpointer user_data)
 {
-    orion::ProfileId profile_id = main_window_get_current_profile_id(MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(view))));
+    orion::ProfileId profile_id = main_window_get_current_profile_id(MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(view))));
     auto wrapped_ref = std::make_shared<orion::gtk::WeakRefWrapper>(view);
 
     orion::ObserverId* id = new orion::ObserverId;

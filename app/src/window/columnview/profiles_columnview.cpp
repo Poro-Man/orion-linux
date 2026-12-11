@@ -1,4 +1,5 @@
 #include <gtk/gtk.h>
+#include "widget/orion_dialog.h"
 #include <gdk/gdk.h>
 #include <vector>
 #include <string>
@@ -21,7 +22,7 @@ on_column_view_secondary_released(GtkGestureClick* click, gint n_press, gdouble 
     auto data = static_cast<orion::gtk::ReleasedCallbackData*>(user_data);
     ContextMenuData context_menu_data;
     context_menu_data.user_data = data->user_data;
-    main_window_set_context_menu_data(MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(data->child))), std::move(context_menu_data));
+    main_window_set_context_menu_data(MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(data->child))), std::move(context_menu_data));
     orion::gtk::button_released_handler(data->parent, click, x, y, data->popover_menu, GTK_WIDGET(data->child));
 }
 
@@ -304,7 +305,7 @@ profiles_factory_bind_a(GtkSignalListItemFactory* factory, GObject* listitem, gp
     gtk_label_set_label(profile, profiles_columnview_item_get_profile(item)->str);
     gtk_label_set_label(icon, profiles_columnview_item_get_icon(item)->str);
 
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(dialog)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(dialog)));
     orion::ProfileId current_profile_id = main_window_get_current_profile_id(win);
     orion::ProfileId item_profile_id = profiles_columnview_item_get_id(item);
 

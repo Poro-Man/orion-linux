@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include "action.h"
+#include "widget/orion_dialog.h"
 
 #include <iostream>
 #include <filesystem>
@@ -814,7 +815,7 @@ void
 popular_extensions(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-	adw_dialog_present(popular_extensions_dialog_new(), GTK_WIDGET(win));
+	orion_dialog_present(popular_extensions_dialog_new(), GTK_WIDGET(win));
 }
 
 void
@@ -850,7 +851,7 @@ void
 reset_orion(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-	adw_dialog_present(reset_orion_dialog_new(), GTK_WIDGET(win));
+	orion_dialog_present(reset_orion_dialog_new(), GTK_WIDGET(win));
 }
 
 void
@@ -882,8 +883,8 @@ quit_orion(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 
             if (reply.value) {
                 // show quit confirmation dialog
-                AdwDialog* dialog = quit_orion_dialog_new();
-                adw_dialog_present(dialog, GTK_WIDGET(main_window));
+                OrionDialog* dialog = quit_orion_dialog_new();
+                orion_dialog_present(dialog, GTK_WIDGET(main_window));
             } else {
                 // directly quit without confirmation
                 //orion_app_quit();
@@ -1207,7 +1208,7 @@ import_bookmarks_html_contents_ready_cb(GObject* source_object, GAsyncResult* re
     // Setup deferred dialog close in case of an error
     defer([dialog,&should_close_dialog]{
         if (should_close_dialog) {
-            adw_dialog_close(ADW_DIALOG(dialog));
+            orion_dialog_close(ORION_DIALOG(dialog));
         }
     });
 
@@ -1481,8 +1482,8 @@ import_passwords_csv_file(GSimpleAction* self, GVariant* parameter, gpointer use
 static void
 present_import_profile_data_dialog(MainWindow* main_window, const std::string& source_directory, orion::ProfileId profile_id)
 {
-    AdwDialog* dialog = import_profile_data_dialog_new_for_file_name(source_directory.c_str(), profile_id);
-    adw_dialog_present(dialog, GTK_WIDGET(main_window));
+    OrionDialog* dialog = import_profile_data_dialog_new_for_file_name(source_directory.c_str(), profile_id);
+    orion_dialog_present(dialog, GTK_WIDGET(main_window));
 }
 
 static void
@@ -1810,7 +1811,7 @@ manage_profiles(GSimpleAction* self, GVariant* parameter, gpointer user_data)
     MainWindow* win = MAIN_WINDOW(user_data);
     auto dialog = bookmarks_dialog_new();
     bookmarks_dialog_sidebar_select(BOOKMARKS_DIALOG(dialog), 5);
-    adw_dialog_present(dialog, GTK_WIDGET(win));
+    orion_dialog_present(dialog, GTK_WIDGET(win));
 }
 
 //-------------------------------------------------------------------------
@@ -2654,9 +2655,9 @@ void
 show_history(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-    AdwDialog* bookmarks_dialog = bookmarks_dialog_new();
+    OrionDialog* bookmarks_dialog = bookmarks_dialog_new();
 	bookmarks_dialog_sidebar_select(BOOKMARKS_DIALOG(bookmarks_dialog), 0);
-	adw_dialog_present(bookmarks_dialog, GTK_WIDGET(win));
+	orion_dialog_present(bookmarks_dialog, GTK_WIDGET(win));
 }
 
 void
@@ -2788,18 +2789,18 @@ void
 show_bookmarks(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-	AdwDialog* bookmarks_dialog = bookmarks_dialog_new();
+	OrionDialog* bookmarks_dialog = bookmarks_dialog_new();
 	bookmarks_dialog_sidebar_select(BOOKMARKS_DIALOG(bookmarks_dialog), 1);
-	adw_dialog_present(bookmarks_dialog, GTK_WIDGET(win));
+	orion_dialog_present(bookmarks_dialog, GTK_WIDGET(win));
 }
 
 void
 show_reading_list(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-    AdwDialog* dialog = bookmarks_dialog_new();
+    OrionDialog* dialog = bookmarks_dialog_new();
     bookmarks_dialog_sidebar_select(BOOKMARKS_DIALOG(dialog), 2);
-    adw_dialog_present(dialog, GTK_WIDGET(win));
+    orion_dialog_present(dialog, GTK_WIDGET(win));
 }
 
 void
@@ -2820,7 +2821,7 @@ add_bookmarks_for_tabs(GSimpleAction* self, GVariant* parameter, gpointer user_d
         // properly init add bookmarks dialog
         AddBookmarksForTabsDialog* dialog = ADD_BOOKMARKS_FOR_TABS_DIALOG(add_bookmarks_for_tabs_dialog_new());
         add_bookmarks_for_tabs_dialog_set_source_tab_ids(dialog, reply.ids);
-        adw_dialog_present(ADW_DIALOG(dialog), GTK_WIDGET(win));
+        orion_dialog_present(ORION_DIALOG(dialog), GTK_WIDGET(win));
     });
 }
 
@@ -2890,8 +2891,8 @@ void
 passwords(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-    AdwDialog* dialog = bookmarks_dialog_new();
-	adw_dialog_present(dialog, GTK_WIDGET(win));
+    OrionDialog* dialog = bookmarks_dialog_new();
+	orion_dialog_present(dialog, GTK_WIDGET(win));
 	bookmarks_dialog_sidebar_select(BOOKMARKS_DIALOG(dialog), 3);
 }
 
@@ -3121,8 +3122,8 @@ void
 manage_extensions(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-    AdwDialog* dialog = bookmarks_dialog_new();
-	adw_dialog_present(dialog, GTK_WIDGET(win));
+    OrionDialog* dialog = bookmarks_dialog_new();
+	orion_dialog_present(dialog, GTK_WIDGET(win));
 	bookmarks_dialog_sidebar_select(BOOKMARKS_DIALOG(dialog), 4);
 }
 
@@ -3725,7 +3726,7 @@ customize_menu(GSimpleAction* self, GVariant* parameter, gpointer user_data)
         auto win_strong = win_weak.lock();
         if (!win_strong) return;
         MainWindow* win = MAIN_WINDOW(win_strong.get());
-        adw_dialog_present(customize_toolbar_dialog_new(is_compact_tab_layout), GTK_WIDGET(win));
+        orion_dialog_present(customize_toolbar_dialog_new(is_compact_tab_layout), GTK_WIDGET(win));
     });
 }
 
@@ -3765,7 +3766,7 @@ bookmark_tab_internal(MainWindow* win, TabId tab_id, TabType type)
             MainWindow* win = MAIN_WINDOW(win_strong.get());
 
             if (type == TabType::normal) {
-                adw_dialog_present(add_bookmark_dialog_new_init_from_tab_dto(tab), GTK_WIDGET(win));
+                orion_dialog_present(add_bookmark_dialog_new_init_from_tab_dto(tab), GTK_WIDGET(win));
             } else if (type == TabType::tree) {
                 std::vector<TabId> tab_ids_to_bookmark;
                 tab_ids_to_bookmark.push_back(tab.id);
@@ -3778,7 +3779,7 @@ bookmark_tab_internal(MainWindow* win, TabId tab_id, TabType type)
                 AddBookmarksForTabsDialog* dialog = ADD_BOOKMARKS_FOR_TABS_DIALOG(add_bookmarks_for_tabs_dialog_new());
                 add_bookmarks_for_tabs_dialog_set_source_tab_ids(dialog, tab_ids_to_bookmark);
                 add_bookmarks_for_tabs_dialog_set_target_folder_name(dialog, folder_name.c_str());
-                adw_dialog_present(ADW_DIALOG(dialog), GTK_WIDGET(win));
+                orion_dialog_present(ORION_DIALOG(dialog), GTK_WIDGET(win));
             } else {
                 log_error("bookmark_tab_internal: unknown TabType %lld", static_cast<int64_t>(type));
             }
@@ -4646,7 +4647,7 @@ open_reading_list_bookmarks(GSimpleAction* self, GVariant* parameter, gpointer u
     MainWindow* win = MAIN_WINDOW(user_data);
     BookmarksDialog* dialog = BOOKMARKS_DIALOG(bookmarks_dialog_new());
     bookmarks_dialog_sidebar_select(dialog, 2);
-    adw_dialog_present(ADW_DIALOG(dialog), GTK_WIDGET(win));
+    orion_dialog_present(ORION_DIALOG(dialog), GTK_WIDGET(win));
 }
 
 void
@@ -5203,7 +5204,7 @@ bookmarks_add_bookmark(GSimpleAction* self, GVariant* parameter, gpointer user_d
             add_bookmark_dialog_set_bookmark_folder_id(dialog, bookmarks_columnview_item_get_id(item).folder_id);
         }
 
-        adw_dialog_present(ADW_DIALOG(dialog), GTK_WIDGET(win));
+        orion_dialog_present(ORION_DIALOG(dialog), GTK_WIDGET(win));
     }
     else if(GTK_IS_LIST_VIEW(widget))
     {
@@ -5212,7 +5213,7 @@ bookmarks_add_bookmark(GSimpleAction* self, GVariant* parameter, gpointer user_d
         {
             AddBookmarkDialog* dialog = ADD_BOOKMARK_DIALOG(add_bookmark_dialog_new_init_from_current_page(win));
             add_bookmark_dialog_set_bookmark_folder_id(dialog, *folder_id);
-            adw_dialog_present(ADW_DIALOG(dialog), GTK_WIDGET(win));
+            orion_dialog_present(ORION_DIALOG(dialog), GTK_WIDGET(win));
         }
     }
 }
@@ -6491,7 +6492,7 @@ bookmark_tabs(GSimpleAction* self, GVariant* parameter, gpointer user_data)
             AddBookmarksForTabsDialog* dialog = ADD_BOOKMARKS_FOR_TABS_DIALOG(add_bookmarks_for_tabs_dialog_new());
             add_bookmarks_for_tabs_dialog_set_source_tab_ids(dialog, reply.ids);
             add_bookmarks_for_tabs_dialog_set_target_folder_name(dialog, folder_name.c_str());
-            adw_dialog_present(ADW_DIALOG(dialog), GTK_WIDGET(win));
+            orion_dialog_present(ORION_DIALOG(dialog), GTK_WIDGET(win));
         });
     });
 }
@@ -6669,9 +6670,16 @@ profiles_button_style(GSimpleAction* action, GVariant* parameter, gpointer user_
 static bool
 try_close_bookmarks_dialog(MainWindow* win)
 {   
-    std::vector<GtkWidget*> dialogs = orion::gtk::get_descendants_by_name(
-        GTK_WIDGET(win), "bookmarks-dialog"
-    );
+    // Bookmarks is an OrionDialog: a separate window presented from `win`.
+    std::vector<GtkWidget*> dialogs;
+    GList* toplevels = gtk_window_list_toplevels();
+    for (GList* l = toplevels; l; l = l->next) {
+        if (ORION_IS_DIALOG(l->data) &&
+            orion_dialog_get_host_window(GTK_WIDGET(l->data)) == GTK_WINDOW(win)) {
+            dialogs.push_back(GTK_WIDGET(l->data));
+        }
+    }
+    g_list_free(toplevels);
 
     bool found = false;
 
@@ -6679,7 +6687,7 @@ try_close_bookmarks_dialog(MainWindow* win)
         if (!BOOKMARKS_IS_DIALOG(dialog)) {
             continue;
         }
-        adw_dialog_close(ADW_DIALOG(dialog));
+        orion_dialog_close(ORION_DIALOG(dialog));
         found = true;
     }
     return found;
@@ -6734,10 +6742,10 @@ edit_bookmark_folder(GSimpleAction* self, GVariant* parameter, gpointer user_dat
     }
     defer([thing]{ g_object_unref(thing); });
     BookmarksColumnviewItem* item = BOOKMARKS_COLUMNVIEW_ITEM(thing);
-    AdwDialog* dialog = bookmarks_dialog_new();
+    OrionDialog* dialog = bookmarks_dialog_new();
     bookmarks_dialog_sidebar_select(BOOKMARKS_DIALOG(dialog), 1);
     bookmarks_dialog_set_selected_bookmark_folder(BOOKMARKS_DIALOG(dialog), bookmarks_columnview_item_get_id(item).folder_id);
-    adw_dialog_present(dialog, GTK_WIDGET(win));
+    orion_dialog_present(dialog, GTK_WIDGET(win));
 }
 
 void
@@ -6752,7 +6760,7 @@ void
 add_bookmark(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-    adw_dialog_present(add_bookmark_dialog_new_init_from_current_page(win), GTK_WIDGET(win));
+    orion_dialog_present(add_bookmark_dialog_new_init_from_current_page(win), GTK_WIDGET(win));
 }
 
 void
@@ -6865,7 +6873,7 @@ edit_password(GSimpleAction* self, GVariant* parameter, gpointer user_data)
         edit_password_dialog_set_verification_key(dialog, item.verification_key.c_str());
         edit_password_dialog_set_verification_code(dialog, item.verification_code.c_str());
 
-        adw_dialog_present(ADW_DIALOG(dialog), GTK_WIDGET(win));
+        orion_dialog_present(ORION_DIALOG(dialog), GTK_WIDGET(win));
     });
 }
 
@@ -6888,7 +6896,7 @@ edit_search_engine(GSimpleAction* self, GVariant* parameter, gpointer user_data)
         MainWindow* win = MAIN_WINDOW(win_strong.get());
 
         AddSearchEngineDialog* dialog = ADD_SEARCH_ENGINE_DIALOG(add_search_engine_dialog_new(engine));
-        adw_dialog_present(ADW_DIALOG(dialog), GTK_WIDGET(win));
+        orion_dialog_present(ORION_DIALOG(dialog), GTK_WIDGET(win));
     });
 }
 
@@ -7403,7 +7411,7 @@ void
 show_page_tweaks(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-    adw_dialog_present(page_tweaks_popover_new(), GTK_WIDGET(win));
+    orion_dialog_present(page_tweaks_popover_new(), GTK_WIDGET(win));
 }
 
 void

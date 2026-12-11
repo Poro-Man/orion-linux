@@ -32,7 +32,7 @@ namespace {
 // TODO: rename this to SettingsForWebsiteDialog
 struct _SettingsForWebsitePopover
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
 	GtkPopover* compatibility_help_popover;
     CppWrapper wrapper;
@@ -61,7 +61,7 @@ struct _SettingsForWebsitePopover
     GtkSwitch* compatibility_mode_switch;
 };
 
-G_DEFINE_TYPE(SettingsForWebsitePopover, settings_for_website_popover, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(SettingsForWebsitePopover, settings_for_website_popover, ORION_TYPE_DIALOG)
 
 namespace {
     constexpr const char* programmatic_setting_change_key = "orion-programmatic-setting-change";
@@ -103,7 +103,7 @@ namespace {
     }
 }
 
-AdwDialog*
+OrionDialog*
 settings_for_website_popover_new(const std::string& website)
 {
     SettingsForWebsitePopover* dialog = SETTINGS_FOR_WEBSITE_POPOVER(
@@ -111,7 +111,7 @@ settings_for_website_popover_new(const std::string& website)
     );
     dialog->wrapper.website = website;
     gtk_label_set_text(dialog->website_label, orion::text::translatef(_("Settings for %1$s:"), website.c_str()).c_str());
-    return ADW_DIALOG(dialog);
+    return ORION_DIALOG(dialog);
 }
 
 static void
@@ -151,7 +151,7 @@ on_enum_drop_down_map(
 
     orion::gtk::WeakRefWrapper self_weak(self);
     orion::gtk::WeakRefWrapper dialog_weak(user_data);
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     if (!win) return;
     orion::ProfileId profile_id = main_window_get_current_profile_id(win);
     SettingsForWebsitePopover* dialog = SETTINGS_FOR_WEBSITE_POPOVER(user_data);
@@ -198,7 +198,7 @@ on_enum_drop_down_changed(
     if (should_ignore_setting_change(GTK_WIDGET(self))) return;
 
     Value value = static_cast<Value>(gtk_drop_down_get_selected(self) + 1);
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     if (!win) return;
     orion::ProfileId profile_id = main_window_get_current_profile_id(win);
     std::string website = dialog->wrapper.website;
@@ -319,7 +319,7 @@ template <typename E>
 static void
 on_enum_setting_map(GtkWidget* widget, SettingsForWebsitePopover* dialog, std::string key_name, E enabled_value)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(widget)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(widget)));
     if (!win) return;
     orion::ProfileId profile_id = main_window_get_current_profile_id(win);
     if (!SETTINGS_FOR_WEBSITE_IS_POPOVER(dialog)) return;
@@ -363,7 +363,7 @@ on_enum_setting_map(GtkWidget* widget, SettingsForWebsitePopover* dialog, std::s
 static void
 on_setting_map(GtkWidget* widget, SettingsForWebsitePopover* dialog, std::string key_name)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(widget)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(widget)));
     if (!win) return;
     orion::ProfileId profile_id = main_window_get_current_profile_id(win);
     if (!SETTINGS_FOR_WEBSITE_IS_POPOVER(dialog)) return;
@@ -419,7 +419,7 @@ on_setting_toggled_enum(GtkCheckButton* self, SettingsForWebsitePopover* dialog,
         is_active ? "true" : "false"
     );
 
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     if (!win) return;
     orion::ProfileId profile_id = main_window_get_current_profile_id(win);
     std::string website = dialog->wrapper.website;
@@ -466,7 +466,7 @@ on_setting_toggled_bool(GtkCheckButton* self, SettingsForWebsitePopover* dialog,
         is_active ? "true" : "false"
     );
 
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     if (!win) return;
     orion::ProfileId profile_id = main_window_get_current_profile_id(win);
     std::string website = dialog->wrapper.website;
@@ -665,7 +665,7 @@ on_enable_page_tweaks_button_toggled(GtkCheckButton* self, gpointer user_data)
 static void
 on_compatibility_mode_switch_map(GtkSwitch* self, gpointer user_data)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     if (!win) return;
     orion::ProfileId profile_id = main_window_get_current_profile_id(win);
     SettingsForWebsitePopover* dialog = SETTINGS_FOR_WEBSITE_POPOVER(user_data);
@@ -716,7 +716,7 @@ on_compatibility_mode_switch_state_set(GtkSwitch* self, gboolean state, gpointer
 {
     if (should_ignore_setting_change(GTK_WIDGET(self))) return FALSE;
 
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     if (!win) return FALSE;
     orion::ProfileId profile_id = main_window_get_current_profile_id(win);
     SettingsForWebsitePopover* dialog = SETTINGS_FOR_WEBSITE_POPOVER(user_data);
@@ -779,7 +779,7 @@ static void
 on_reset_button_clicked(GtkButton* button, gpointer user_data)
 {
     SettingsForWebsitePopover* self = SETTINGS_FOR_WEBSITE_POPOVER(user_data);
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(button)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(button)));
     if (!win) return;
     orion::ProfileId profile_id = main_window_get_current_profile_id(win);
     std::string website = self->wrapper.website;
@@ -845,7 +845,7 @@ on_dialog_clicked(GtkWidget* box, gint n_press, gdouble x, gdouble y, GtkEventCo
     }
     if(!gtk_widget_contains(box, box_point.x, box_point.y))
     {
-        adw_dialog_close(ADW_DIALOG(dialog));
+        orion_dialog_close(ORION_DIALOG(dialog));
         gtk_gesture_set_state(GTK_GESTURE(gesture), GTK_EVENT_SEQUENCE_CLAIMED);
     }
 }

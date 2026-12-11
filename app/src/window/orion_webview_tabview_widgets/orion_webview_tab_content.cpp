@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include <gtk/gtk.h>
+#include "widget/orion_dialog.h"
 #include <cstring>
 #include <cctype>
 
@@ -2176,7 +2177,7 @@ on_open_fill_password_dialog(GSimpleAction* action, GVariant* param, gpointer us
     };
 
     FillPasswordDialog* dialog = APP_FILL_PASSWORD_DIALOG(fill_password_dialog_new(result_cb, cb_data));
-    adw_dialog_present(ADW_DIALOG(dialog), GTK_WIDGET(data->win));
+    orion_dialog_present(ORION_DIALOG(dialog), GTK_WIDGET(data->win));
 }
 
 enum class AutofillType
@@ -3259,10 +3260,10 @@ handle_certificate_warning_received(OrionWebviewTabContent* self, JSCValue* val)
     if (0 == g_strcmp0("showCertificate", action_type)) {
         main_window_show_certificates_dialog(win);
     } else if (0 == g_strcmp0("skipCertificateWarning", action_type)) {
-        AdwDialog* dialog = visit_unsecure_website_dialog_new();
+        OrionDialog* dialog = visit_unsecure_website_dialog_new();
         g_signal_connect(dialog, "allow-once", G_CALLBACK(on_handle_certificate_warning_allow_once), self);
         g_signal_connect(dialog, "always-allow-for-this-site", G_CALLBACK(on_handle_certificate_warning_allow_always), self);
-        adw_dialog_present(ADW_DIALOG(dialog), GTK_WIDGET(win));
+        orion_dialog_present(ORION_DIALOG(dialog), GTK_WIDGET(win));
     } else {
         orion::log_warning("handle_certificate_warning_received: received unknown action type: %s", action_type);
     }

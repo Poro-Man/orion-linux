@@ -102,9 +102,9 @@ on_open_password_preferences_clicked(GtkButton* button, gpointer user_data)
     GtkWidget* parent = gtk_widget_get_parent(GTK_WIDGET(self));
     orion_dialog_close(self);
 
-    AdwDialog* bookmarks_dialog = bookmarks_dialog_new();
+    OrionDialog* bookmarks_dialog = bookmarks_dialog_new();
     bookmarks_dialog_sidebar_select(BOOKMARKS_DIALOG(bookmarks_dialog), 3); // Passwords page
-    adw_dialog_present(bookmarks_dialog, parent);
+    orion_dialog_present(bookmarks_dialog, parent);
 }
 
 static void

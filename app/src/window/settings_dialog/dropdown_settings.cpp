@@ -1,4 +1,5 @@
 #include <core/settings.h>
+#include "widget/orion_dialog.h"
 #include <core/settings_types.h>
 #include <common/src/defer.h>
 
@@ -13,7 +14,7 @@
 static orion::ProfileId
 widget_get_profile_id(GtkWidget* widget)
 {
-    return main_window_get_current_profile_id(MAIN_WINDOW(gtk_widget_get_root(widget)));
+    return main_window_get_current_profile_id(MAIN_WINDOW(orion_dialog_get_host_window(widget)));
 }
 
 #define on_drop_down_notify_selected_define(widget_name, enum_type, setting_type) \
@@ -109,7 +110,7 @@ canonical_path_download_location_handler(GtkDropDown* self, std::string_view pat
 void
 on_file_download_location_drop_down_map(GtkDropDown* self, gpointer user_data)
 {
-    GActionMap* action_map = G_ACTION_MAP(gtk_widget_get_root(GTK_WIDGET(user_data)));
+    GActionMap* action_map = G_ACTION_MAP(orion_dialog_get_host_window(GTK_WIDGET(user_data)));
     GAction* file_download_location_action = g_action_map_lookup_action(action_map, "file-download-location");
     GAction* file_download_custom_path_action = g_action_map_lookup_action(action_map, "file-download-custom-path");
     GVariant* file_download_location_state = g_action_get_state(file_download_location_action);
@@ -227,7 +228,7 @@ on_file_download_location_drop_down_notify_selected(GtkDropDown* self, GParamSpe
         defer([var]{ g_variant_unref(var); });
         gtk_widget_activate_action_variant(GTK_WIDGET(dialog_widget), "win.file-download-location", var);
 
-        GActionMap* win = G_ACTION_MAP(gtk_widget_get_root(dialog_widget));
+        GActionMap* win = G_ACTION_MAP(orion_dialog_get_host_window(dialog_widget));
         GAction* custom_path_setting_action = NULL;
         if(win)
         {

@@ -1,16 +1,16 @@
 #pragma once
 
 #include <gtk/gtk.h>
-#include <adwaita.h>
+#include "widget/orion_dialog.h"
 #include "app.h"
 #include <string>
 #include "util/click_util.h"
 
 #define BOOKMARKS_DIALOG_TYPE (bookmarks_dialog_get_type ())
 
-G_DECLARE_FINAL_TYPE(BookmarksDialog, bookmarks_dialog, BOOKMARKS, DIALOG, AdwDialog)
+G_DECLARE_FINAL_TYPE(BookmarksDialog, bookmarks_dialog, BOOKMARKS, DIALOG, OrionDialog)
 
-AdwDialog* bookmarks_dialog_new();
+OrionDialog* bookmarks_dialog_new();
 
 void bookmarks_dialog_sidebar_select(BookmarksDialog* win, int i);
 void bookmarks_dialog_add_dynamic_popover_menu(BookmarksDialog* self, GtkPopoverMenu* menu);

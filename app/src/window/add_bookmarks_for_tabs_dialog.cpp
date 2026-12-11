@@ -13,7 +13,7 @@
 
 struct _AddBookmarksForTabsDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
     std::optional<orion::BookmarkFolderId> folder_id;
     GtkDropDown* location_dropdown;
@@ -21,7 +21,7 @@ struct _AddBookmarksForTabsDialog
     std::vector<orion::TabId> source_tab_ids;
 };
 
-G_DEFINE_TYPE(AddBookmarksForTabsDialog, add_bookmarks_for_tabs_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(AddBookmarksForTabsDialog, add_bookmarks_for_tabs_dialog, ORION_TYPE_DIALOG)
 
 static void
 set_checkmark_icon(GtkDropDown* dropdown, GParamSpec* pspec, GtkListItem* listitem)
@@ -110,8 +110,9 @@ get_separator_visibility(GtkListHeader* header)
 static void
 on_dropdown_notify_selected_item(GtkDropDown* dropdown, GParamSpec* pspec, gpointer user_data)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(dropdown)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(dropdown)));
     orion::ProfileId profile_id = main_window_get_current_profile_id(win);
+    if (!gtk_drop_down_get_selected_item(dropdown)) return;  // model still empty
     gpointer thing = g_object_ref(gtk_drop_down_get_selected_item(dropdown));
     while(GTK_IS_TREE_LIST_ROW(thing))
     {
@@ -292,7 +293,7 @@ location_dropdown_tree_list_model_create_submodel(gpointer item, gpointer user_d
 static void
 reload_location_dropdown_options(GtkDropDown* self)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     GListStore* root = g_list_store_new(folder_get_type());
 
     auto wrapped_ref = std::make_shared<orion::gtk::WeakRefWrapper>(root);
@@ -348,7 +349,7 @@ on_add_bookmarks_for_tabs_dialog_map(AddBookmarksForTabsDialog* dialog, gpointer
 {
     if(!dialog->folder_id.has_value())
     {
-        MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(dialog)));
+        MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(dialog)));
         orion::ProfileId profile_id = main_window_get_current_profile_id(win);
         orion::gtk::WeakRefWrapper dialog_ref(dialog);
         global_core_api->get_setting(profile_id, orion::settings::dialogs::add_bookmark::is_reading_list,
@@ -410,16 +411,16 @@ add_bookmarks_for_tabs_dialog_set_source_tab_ids(AddBookmarksForTabsDialog* win,
     win->source_tab_ids = tab_ids;
 }
 
-AdwDialog*
+OrionDialog*
 add_bookmarks_for_tabs_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(ADD_BOOKMARKS_FOR_TABS_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(ADD_BOOKMARKS_FOR_TABS_DIALOG_TYPE, NULL));
 }
 
 static void
 on_cancel_clicked(GtkButton* self, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void
@@ -450,7 +451,7 @@ on_add_clicked(GtkButton* self, gpointer user_data)
         int64_t parent_folder_id_val;
         g_object_get(G_OBJECT(folder), "id", &parent_folder_id_val, NULL);
 
-        MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(user_data)));
+        MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(user_data)));
         orion::ProfileId profile_id = main_window_get_current_profile_id(win);
 
         orion::CreateBookmarkFolderQuery query{};
@@ -497,7 +498,7 @@ on_add_clicked(GtkButton* self, gpointer user_data)
     else if(folder_type == ADD_BOOKMARK_FOLDER_READING_LIST)
     {
         GDateTime* now = g_date_time_new_now_utc();
-        MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(user_data)));
+        MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(user_data)));
         orion::ProfileId profile_id = main_window_get_current_profile_id(win);
         OrionWebviewTabView* view = main_window_get_webview_tab_view(win);
         AdwTabView* tab_view = orion_webview_tab_view_get_actual_view(view);
@@ -509,7 +510,7 @@ on_add_clicked(GtkButton* self, gpointer user_data)
             orion::Uri uri = orion_webview_tab_container_get_uri(container);
             orion::CreateReadingListEntryQuery query{};
             
-            query.profile_id = main_window_get_current_profile_id(MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(user_data))));
+            query.profile_id = main_window_get_current_profile_id(MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(user_data))));
 
             global_core_api->create_reading_list_entry(query, [uri](orion::CreateReadingListEntryReply reply){
                 VERIFY_LOG(reply.err);
@@ -542,7 +543,7 @@ on_add_clicked(GtkButton* self, gpointer user_data)
     }
 
     g_value_unset(&val);
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 static void

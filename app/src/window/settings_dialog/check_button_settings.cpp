@@ -1,11 +1,12 @@
 #include <core/settings.h>
+#include "widget/orion_dialog.h"
 #include <common/src/defer.h>
 
 #include "check_button_settings.h"
 #include "app.h"
 #include "window/main_window/main_window.h"
 
-#define widget_get_profile_id(widget) main_window_get_current_profile_id(MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(widget))))
+#define widget_get_profile_id(widget) main_window_get_current_profile_id(MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(widget))))
 
 #define on_check_button_map_define(widget, setting) \
 void \

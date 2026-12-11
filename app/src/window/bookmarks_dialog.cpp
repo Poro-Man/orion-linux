@@ -36,7 +36,7 @@
 
 struct _BookmarksDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
 	GtkListBox* sidebar_list_box;
 
@@ -91,15 +91,15 @@ struct _BookmarksDialog
     GtkEntry* passwords_search_entry;
 };
 
-G_DEFINE_TYPE(BookmarksDialog, bookmarks_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(BookmarksDialog, bookmarks_dialog, ORION_TYPE_DIALOG)
 
 static void
 on_profiles_context_menu_icon_selection_box_map(ProfilesIconSelectionBox* self, gpointer user_data);
 
-AdwDialog*
+OrionDialog*
 bookmarks_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(BOOKMARKS_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(BOOKMARKS_DIALOG_TYPE, NULL));
 }
 
 void
@@ -182,7 +182,7 @@ on_uninstall_clicked(GtkButton* button, gpointer user_data)
 static void
 on_add_password_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_present(add_password_dialog_new(), GTK_WIDGET(user_data));
+    orion_dialog_present(add_password_dialog_new(), GTK_WIDGET(user_data));
 }
 
 static void
@@ -302,7 +302,7 @@ on_remove_password_clicked(GtkButton* button, gpointer user_data)
 static void
 on_passwords_export_clicked(GtkButton* button, gpointer user_data)
 {
-    GtkWindow* parent = orion::gtk::get_parent_window(GTK_WIDGET(button));
+    GtkWindow* parent = orion_dialog_get_host_window(GTK_WIDGET(button));
     GActionMap* map = G_ACTION_MAP(parent);
     g_action_activate(g_action_map_lookup_action(map, "export-passwords"), NULL);
 }
@@ -449,7 +449,7 @@ on_history_items_label_map(GtkLabel* label, gpointer user_data)
     auto wrapped_ref = std::make_shared<orion::gtk::WeakRefWrapper>(label);
 
     orion::GetNonemptyHistoryDaysQuery query{
-        .profile_id = main_window_get_current_profile_id(MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(label)))),
+        .profile_id = main_window_get_current_profile_id(MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(label)))),
         .search_filter = search_filter,
     };
 
@@ -509,7 +509,7 @@ on_bookmarks_items_label_map(GtkLabel* label, gpointer user_data)
     auto wrapped_ref = std::make_shared<orion::gtk::WeakRefWrapper>(label);
 
     orion::GetBookmarkIdsQuery query{};
-    query.profile_id = main_window_get_current_profile_id(MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(label))));
+    query.profile_id = main_window_get_current_profile_id(MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(label))));
     global_core_api->get_bookmark_ids(query,
         [wrapped_ref](orion::GetBookmarkIdsReply reply){
             VERIFY_LOG(reply.err);
@@ -557,7 +557,7 @@ on_reading_list_items_label_map(GtkLabel* label, gpointer user_data)
     orion::GetReadingListEntryIdsQuery query;
     query.added_after = orion::UnixTimeUtc64(std::numeric_limits<int64_t>::min());
     query.added_before = orion::UnixTimeUtc64Max;
-    query.profile_id = main_window_get_current_profile_id(MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(label))));
+    query.profile_id = main_window_get_current_profile_id(MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(label))));
     global_core_api->get_reading_list_entry_ids(query,
         [wrapped_ref](orion::GetReadingListEntryIdsReply reply){
             VERIFY_LOG(reply.err);
@@ -639,7 +639,7 @@ on_profiles_items_label_map(GtkLabel* label, gpointer user_data)
 static void
 on_profiles_context_menu_icon_selection_box_map(ProfilesIconSelectionBox* self, gpointer user_data)
 {
-    MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     ProfilesColumnviewItem* item = PROFILES_COLUMNVIEW_ITEM(main_window_get_context_menu_data(win)->user_data);
     profiles_icon_selection_bind_to_profile_id(self, profiles_columnview_item_get_id(item));
 }
@@ -863,7 +863,7 @@ static void
 bookmarks_dialog_root(GtkWidget* widget)
 {
     GTK_WIDGET_CLASS(bookmarks_dialog_parent_class)->root(widget);
-    [[maybe_unused]] MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(widget));
+    [[maybe_unused]] MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(widget));
     BookmarksDialog* self = BOOKMARKS_DIALOG(widget);
 
     // this needs to be able to get to the MainWindow by calling gtk_widget_get_root

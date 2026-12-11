@@ -15,25 +15,25 @@
 
 struct _ManageWebsiteDataDialog
 {
-	AdwDialog parent;
+	OrionDialog parent;
 
     GtkListView* view;
 
     GtkCustomFilter* search_filter;
 };
 
-G_DEFINE_TYPE(ManageWebsiteDataDialog, manage_website_data_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_TYPE(ManageWebsiteDataDialog, manage_website_data_dialog, ORION_TYPE_DIALOG)
 
-AdwDialog*
+OrionDialog*
 manage_website_data_dialog_new()
 {
-	return ADW_DIALOG(g_object_new(MANAGE_WEBSITE_DATA_DIALOG_TYPE, NULL));
+	return ORION_DIALOG(g_object_new(MANAGE_WEBSITE_DATA_DIALOG_TYPE, NULL));
 }
 
 static void
 on_done_clicked(GtkButton* button, gpointer user_data)
 {
-    adw_dialog_close(ADW_DIALOG(user_data));
+    orion_dialog_close(ORION_DIALOG(user_data));
 }
 
 namespace orion::gtk {
@@ -63,7 +63,7 @@ remove_website_data(ManageWebsiteDataDialog* self, GList* list)
     defer([self]{ g_object_unref(self); });
 
     defer([list]{ g_list_free_full(list, orion::gtk::webkit_website_data_unref_wrapper); });
-    OrionWindow* win = ORION_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+    OrionWindow* win = ORION_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
     if(!ORION_IS_WINDOW(win)) co_return;
     
 
@@ -199,7 +199,7 @@ manage_website_data_dialog_populate(ManageWebsiteDataDialog* self)
     //mgr's lifetime is also not preserved past the await, but moving this inside the separate scope would require further infrastructure in GlibResult
     WebKitWebsiteDataManager* mgr = NULL;
     {
-        OrionWindow* win = ORION_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
+        OrionWindow* win = ORION_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(self)));
         if(!ORION_IS_WINDOW(win)) co_return;
         
 
@@ -246,7 +246,7 @@ manage_website_data_dialog_populate(ManageWebsiteDataDialog* self)
 static GIcon*
 get_uri_favicon(GtkListItem* closure_object, const gchar* name, GtkImage* image)
 {
-    OrionWindow* win = ORION_WINDOW(gtk_widget_get_root(GTK_WIDGET(image)));
+    OrionWindow* win = ORION_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(image)));
     if(!ORION_IS_WINDOW(win)) return NULL;
 
     if(name)

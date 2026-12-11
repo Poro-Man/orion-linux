@@ -1,11 +1,11 @@
 #pragma once
 
 #include <gtk/gtk.h>
-#include <adwaita.h>
+#include "widget/orion_dialog.h"
 
 #define REMEMBER_PASSWORD_DIALOG_TYPE (remember_password_dialog_get_type ())
 
-G_DECLARE_FINAL_TYPE(RememberPasswordDialog, remember_password_dialog, REMEMBER_PASSWORD, DIALOG, AdwDialog)
+G_DECLARE_FINAL_TYPE(RememberPasswordDialog, remember_password_dialog, REMEMBER_PASSWORD, DIALOG, OrionDialog)
 
 struct RememberPasswordDialogArgs
 {
@@ -14,4 +14,4 @@ struct RememberPasswordDialogArgs
     std::string password;
 };
 
-AdwDialog* remember_password_dialog_new(const RememberPasswordDialogArgs& args);
+OrionDialog* remember_password_dialog_new(const RememberPasswordDialogArgs& args);

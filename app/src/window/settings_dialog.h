@@ -1,13 +1,13 @@
 #pragma once
 
 #include <gtk/gtk.h>
-#include <adwaita.h>
+#include "widget/orion_dialog.h"
 #include "app.h"
 #include "window/main_window/main_window.h"
 
 #define SETTINGS_DIALOG_TYPE (settings_dialog_get_type ())
 
-G_DECLARE_FINAL_TYPE(SettingsDialog, settings_dialog, SETTINGS, DIALOG, AdwDialog)
+G_DECLARE_FINAL_TYPE(SettingsDialog, settings_dialog, SETTINGS, DIALOG, OrionDialog)
 
 void settings_dialog_present_from_last_selected(MainWindow* parent_window);
 void settings_dialog_present_with_page_selected(MainWindow* parent_window, int page);

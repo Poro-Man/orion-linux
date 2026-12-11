@@ -1,11 +1,11 @@
 #pragma once
 
 #include <gtk/gtk.h>
-#include <adwaita.h>
+#include "widget/orion_dialog.h"
 #include "app.h"
 
 #define ADD_PASSWORD_DIALOG_TYPE (add_password_dialog_get_type())
 
-G_DECLARE_FINAL_TYPE(AddPasswordDialog, add_password_dialog, ADD_PASSWORD, DIALOG, AdwDialog)
+G_DECLARE_FINAL_TYPE(AddPasswordDialog, add_password_dialog, ADD_PASSWORD, DIALOG, OrionDialog)
 
-AdwDialog* add_password_dialog_new();
+OrionDialog* add_password_dialog_new();
