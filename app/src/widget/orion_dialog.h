@@ -54,7 +54,8 @@ void orion_dialog_set_content_height(OrionDialog* self, int height);
 
 // The browser window a widget belongs to: its toplevel, or, when that
 // toplevel is an OrionDialog, the window the dialog was presented from
-// (following nested dialogs). NULL if there is none.
+// (following nested dialogs). NULL if there is none, including for a
+// dialog that has not been presented yet.
 GtkWindow* orion_dialog_get_host_window(GtkWidget* widget);
 
 G_END_DECLS

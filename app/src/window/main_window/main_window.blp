@@ -32,7 +32,7 @@ template $MainWindow: Adw.ApplicationWindow {
 
           };
         
-          content: Adw.ToolbarView main_toolbar_view {
+          content: $OrionToolbarView main_toolbar_view {
             // If the toolbar is in auto-show mode, we want to display
             // it on top of the content (z-axis), not above it (y-axis).
             extend-content-to-top-edge: true;

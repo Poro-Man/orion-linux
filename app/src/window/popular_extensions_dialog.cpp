@@ -1,4 +1,5 @@
 #include <gtk/gtk.h>
+#include "widget/header_bar_util.h"
 
 #include <vector>
 #include <string>
@@ -345,6 +346,7 @@ popular_extensions_dialog_init(PopularExtensionsDialog* win)
 	g_type_ensure(APP_TYPE_URL_IMAGE_WIDGET);
 
 	gtk_widget_init_template(GTK_WIDGET(win));
+	orion::gtk::split_header_bar_decorations(GTK_WIDGET(win));
 
     if(!global_core_api->debug_mode()) {
         gtk_widget_set_visible(GTK_WIDGET(win->debug_sidebar_row), false);

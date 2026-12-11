@@ -6,9 +6,9 @@ template $SettingsForWebsitePopover: $OrionDialog {
   name: "settings-for-website-popover";
   title: _("Website Settings");
 
-  Adw.ToolbarView toolbar_view {
+  $OrionToolbarView toolbar_view {
     [top]
-    Adw.HeaderBar {}
+    Gtk.HeaderBar {}
 
     ScrolledWindow {
       margin-start: 8;

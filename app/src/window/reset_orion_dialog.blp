@@ -7,9 +7,9 @@ template $ResetOrionDialog: $OrionDialog {
   title: _("Reset Orion");
   name: "reset-orion-dialog";
 
-  Adw.ToolbarView {
+  $OrionToolbarView {
     [top]
-    Adw.HeaderBar {}
+    Gtk.HeaderBar {}
 
     Grid {
       margin-end: 20;

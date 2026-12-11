@@ -1,4 +1,5 @@
 #include <gdk/gdk.h>
+#include "widget/orion_toolbar_view.h"
 
 #include "../app.h"
 #include "edit_password_dialog.h"
@@ -27,7 +28,7 @@ struct _EditPasswordDialog
     GtkLabel* setup_info_label;
     GtkBox* verification_code_box1;
     GtkBox* verification_code_box2;
-    AdwToolbarView* toolbar_view;
+    OrionToolbarView* toolbar_view;
     GtkBox* delete_box;
 
     GtkBox* verification_key_box_header;

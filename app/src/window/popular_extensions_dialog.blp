@@ -10,10 +10,10 @@ template $PopularExtensionsDialog: $OrionDialog {
   Adw.NavigationSplitView {
     sidebar: Adw.NavigationPage navigation_sidebar{
       title:_("sidebar");
-      Adw.ToolbarView {
+      $OrionToolbarView {
         [top]
-        Adw.HeaderBar left_side_header_bar{
-          show-title:false;
+        Gtk.HeaderBar left_side_header_bar{
+          title-widget: Box {};
         } //TODO: fix header bars, what about closing button, keep normal location instead? where to put search?
 
         content: Box {
@@ -145,10 +145,10 @@ template $PopularExtensionsDialog: $OrionDialog {
 
     content: Adw.NavigationPage {
       title:_("content");
-      Adw.ToolbarView {
+      $OrionToolbarView {
         [top]
-        Adw.HeaderBar {
-          show-title:false;
+        Gtk.HeaderBar {
+          title-widget: Box {};
           [end] //TODO: maybe top left looks better?
           Button {
             Adw.ButtonContent {

@@ -9,9 +9,9 @@ template $PageTweaksPopover: $OrionDialog {
   name: "page-tweaks-popover";
   title: _("Page Tweaks");
 
-  Adw.ToolbarView {
+  $OrionToolbarView {
     [top]
-    Adw.HeaderBar {}
+    Gtk.HeaderBar {}
 
     Box {
       orientation:vertical;

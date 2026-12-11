@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include <gtk/gtk.h>
+#include "widget/header_bar_util.h"
 #include "widget/orion_alert_dialog.h"
 #include <gdk/gdk.h>
 #include <vector>
@@ -880,6 +881,7 @@ bookmarks_dialog_init(BookmarksDialog* self)
     std::construct_at(&self->history_entries_observer_ids);
 
 	gtk_widget_init_template(GTK_WIDGET(self));
+	orion::gtk::split_header_bar_decorations(GTK_WIDGET(self));
 	//orion::gtk::bookmarks_dialog::register_actions(win); //TODO: find out if this is completely unnecessary
 
 	g_signal_connect_object(self->sidebar_list_box, "row-selected", G_CALLBACK(change_tab), self->content_stack, G_CONNECT_DEFAULT);

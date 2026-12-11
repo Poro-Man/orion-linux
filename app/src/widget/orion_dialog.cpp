@@ -296,10 +296,11 @@ orion_dialog_get_host_window(GtkWidget* widget)
     if (!widget) return NULL;
     GtkRoot* root = gtk_widget_get_root(widget);
     GtkWindow* window = GTK_IS_WINDOW(root) ? GTK_WINDOW(root) : NULL;
+    // A dialog that has not been presented yet has no host: return NULL,
+    // as gtk_widget_get_root() did for a widget inside an unpresented
+    // AdwDialog (callers check for that).
     while (window && ORION_IS_DIALOG(window)) {
-        GtkWindow* parent = gtk_window_get_transient_for(window);
-        if (!parent) break;
-        window = parent;
+        window = gtk_window_get_transient_for(window);
     }
     return window;
 }

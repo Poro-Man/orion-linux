@@ -7,9 +7,9 @@ template $CustomizeThemePopover: $OrionDialog {
   hexpand:true;
   title: _("Customize Theme");
 
-  Adw.ToolbarView {
+  $OrionToolbarView {
     [top]
-    Adw.HeaderBar {}
+    Gtk.HeaderBar {}
 
     Box {
       margin-start:14;

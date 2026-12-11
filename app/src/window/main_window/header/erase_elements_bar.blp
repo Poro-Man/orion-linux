@@ -20,10 +20,10 @@ template $EraseElementsBar : Box {
         key-pressed => $on_text_view_popover_key_pressed();
       }
 
-      child: Adw.ToolbarView {
+      child: $OrionToolbarView {
         height-request: 350;
         width-request: 280;
-        bottom-bar-style: raised_border;
+        bottom-bar-style: "raised_border";
 
         content: ScrolledWindow {
           max-content-height: 350;

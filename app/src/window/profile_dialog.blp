@@ -7,9 +7,9 @@ template $ProfileDialog: $OrionDialog {
   name:"new-profile-dialog";
   title: _("New Profile");
 
-  Adw.ToolbarView {
+  $OrionToolbarView {
     [top]
-    Adw.HeaderBar {}
+    Gtk.HeaderBar {}
 
      Box {
       orientation: vertical;

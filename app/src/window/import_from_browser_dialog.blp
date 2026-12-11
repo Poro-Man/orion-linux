@@ -7,9 +7,9 @@ template $ImportFromBrowserDialog: $OrionDialog {
   name: "import-from-browser-dialog";
   title: _("Import from Mozilla Firefox"); // TODO: fill the name dynamically
 
-  Adw.ToolbarView {
+  $OrionToolbarView {
     [top]
-    Adw.HeaderBar {}
+    Gtk.HeaderBar {}
 
     Box {
       orientation: vertical;

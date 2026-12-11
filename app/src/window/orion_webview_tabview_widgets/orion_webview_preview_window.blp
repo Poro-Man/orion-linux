@@ -5,10 +5,10 @@ template $OrionWebviewPreviewWindow : Adw.ApplicationWindow {
   notify::default-width => $on_notify_default_width();
   notify::default-height => $on_notify_default_height();
 
-  Adw.ToolbarView toolbar_view {
+  $OrionToolbarView toolbar_view {
     [top]
     Adw.Bin {
-      Adw.HeaderBar header {
+      Gtk.HeaderBar header {
         decoration-layout: "";
         [start]
         Button {

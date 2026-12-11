@@ -1,5 +1,6 @@
 
 #include "app.h"
+#include "widget/orion_toolbar_view.h"
 
 #include <math.h>
 
@@ -27,9 +28,9 @@ struct _OrionWebviewPreviewWindow
 {
 	AdwApplicationWindow parent;
 
-    AdwToolbarView* toolbar_view;
+    OrionToolbarView* toolbar_view;
     GtkLabel* title_label;
-    AdwHeaderBar* header;
+    GtkHeaderBar* header;
 
     MainWindow* source_win;
     ProfileDataHolder* profile_data_holder;
@@ -226,7 +227,7 @@ orion_webview_preview_window_new(const std::string& uri, const GdkRectangle* poi
         else
         {
             self->webview = WEBKIT_WEB_VIEW(g_object_ref(webview.get()));
-            adw_toolbar_view_set_content(self->toolbar_view, GTK_WIDGET(self->webview));
+            orion_toolbar_view_set_content(self->toolbar_view, GTK_WIDGET(self->webview));
             orion_webkit_webview_set_page_tweaks_enabled(ORION_WEBKIT_WEBVIEW(self->webview), TRUE);
 
             GtkExpression* webview_expression = gtk_object_expression_new(G_OBJECT(self->webview));

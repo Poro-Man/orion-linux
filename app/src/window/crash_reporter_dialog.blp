@@ -7,9 +7,9 @@ template $CrashReporterDialog: $OrionDialog {
   title: _("Crash Reporter");
   name: "crash-reporter-dialog";
 
-  Adw.ToolbarView {
+  $OrionToolbarView {
     [top]
-    Adw.HeaderBar {}
+    Gtk.HeaderBar {}
     Box {
       orientation: vertical;
       margin-start: 16;

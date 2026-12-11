@@ -43,6 +43,8 @@
 
 #include "platform/libsecret/libsecret.h"
 #include "platform/theme/theme_service.h"
+#include "widget/orion_dialog.h"
+#include "widget/orion_toolbar_view.h"
 #include "content_block/filter_store.h"
 #include "content_block/embedded_filter_lists.h"
 #include "window/orion_webview_tabview_widgets/scripts/certificate_warning_scripts.h"
@@ -1578,6 +1580,11 @@ orion_app_startup(OrionApp* self)
     setup_accels(self);
 
     orion::theme::ThemeService::get().start();
+
+    // libadwaita-free widgets used by name in Blueprint layouts: register
+    // them before any layout is built.
+    g_type_ensure(ORION_TYPE_DIALOG);
+    g_type_ensure(ORION_TYPE_TOOLBAR_VIEW);
 
     orion_app_setup_profile_observer(self);
 

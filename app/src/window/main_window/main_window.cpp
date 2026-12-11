@@ -4,6 +4,7 @@
 #define ENABLE_KAGI_SERVICE 1
 
 #include <gtk/gtk.h>
+#include "widget/orion_toolbar_view.h"
 #include <gdk/gdk.h>
 #include <adwaita.h>
 #include "widget/orion_dialog.h"
@@ -228,7 +229,7 @@ struct _MainWindow
 
     GtkRevealer* main_ui_revealer;
     GtkRevealer* link_overlay_revealer;
-    AdwToolbarView* main_toolbar_view;
+    OrionToolbarView* main_toolbar_view;
 
     GtkLabel* link_label;
 
@@ -1410,7 +1411,7 @@ set_top_bar_visible(MainWindow* self, gboolean is_visible)
     gboolean is_borderless = main_window_get_is_borderless(self);
     gboolean extend_content = is_borderless && !always_show_toolbar_in_fullscreen;
 
-    adw_toolbar_view_set_extend_content_to_top_edge(self->main_toolbar_view, extend_content);
+    orion_toolbar_view_set_extend_content_to_top_edge(self->main_toolbar_view, extend_content);
 
     // Do not do this (it would disrespect the user's system-wide setting):
     // g_object_set(gtk_settings_get_default(), "gtk-enable-animations", TRUE, NULL);

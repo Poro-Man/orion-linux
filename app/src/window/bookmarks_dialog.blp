@@ -25,10 +25,10 @@ template $BookmarksDialog: $OrionDialog {
   Adw.NavigationSplitView {
     sidebar: Adw.NavigationPage navigationSidebar{
       title:_("sidebar");
-      Adw.ToolbarView {
+      $OrionToolbarView {
         [top]
-        Adw.HeaderBar leftSideHeaderBar{
-          show-title:false;
+        Gtk.HeaderBar leftSideHeaderBar{
+          title-widget: Box {};
         }
 
         content: ListBox sidebar_list_box {
@@ -136,10 +136,9 @@ template $BookmarksDialog: $OrionDialog {
       Stack content_stack {
         StackPage history_page {
           name:"history-page";
-          child: Adw.ToolbarView {
+          child: $OrionToolbarView {
             [top]
-            Adw.HeaderBar rightSideHeaderBarHistory {
-              show-title:true;
+            Gtk.HeaderBar rightSideHeaderBarHistory {
               title-widget: Box {
                 margin-top:10;
                 hexpand:true;
@@ -196,10 +195,9 @@ template $BookmarksDialog: $OrionDialog {
         }
         StackPage bookmarks_page {
           name:"bookmarks-page";
-          child: Adw.ToolbarView {
+          child: $OrionToolbarView {
             [top]
-            Adw.HeaderBar rightSideHeaderBarBookmarks {
-              show-title:true;
+            Gtk.HeaderBar rightSideHeaderBarBookmarks {
               title-widget: Box {
                 margin-top:10;
                 hexpand:true;
@@ -257,10 +255,9 @@ template $BookmarksDialog: $OrionDialog {
         }
         StackPage reading_list_page {
           name:"reading-list-page";
-          child: Adw.ToolbarView {
+          child: $OrionToolbarView {
             [top]
-            Adw.HeaderBar rightSideHeaderBarReading {
-              show-title:true;
+            Gtk.HeaderBar rightSideHeaderBarReading {
               title-widget: Box {
                 margin-top:10;
                 hexpand:true;
@@ -317,9 +314,9 @@ template $BookmarksDialog: $OrionDialog {
         }
         StackPage passwords_page {
           name:"passwords-page";
-          child: Adw.ToolbarView {
+          child: $OrionToolbarView {
             [top]
-            Adw.HeaderBar rightSideHeaderBarPasswords {
+            Gtk.HeaderBar rightSideHeaderBarPasswords {
               title-widget: Box passwords_headerbar_box {
                 margin-top:10;
                 hexpand:true;
@@ -411,9 +408,9 @@ template $BookmarksDialog: $OrionDialog {
         }
         StackPage loginPage { //TODO: link this to the password page in code
           name:"login-page";
-          child: Adw.ToolbarView {
+          child: $OrionToolbarView {
             [top]
-            Adw.HeaderBar rightSideHeaderBarLogin {
+            Gtk.HeaderBar rightSideHeaderBarLogin {
               title-widget: Box login_headerbar_box { //TODO: maybe instead transfer the headerbar from passwords in code, change to not sensitive
                 margin-top:10;
                 hexpand:true;
@@ -471,10 +468,9 @@ template $BookmarksDialog: $OrionDialog {
         }
         StackPage extensions_page {
           name:"extensions-page";
-          child: Adw.ToolbarView {
+          child: $OrionToolbarView {
             [top]
-            Adw.HeaderBar rightSideHeaderBarExtensions {
-              show-title:true;
+            Gtk.HeaderBar rightSideHeaderBarExtensions {
               title-widget: Box {
                 margin-top:10;
                 hexpand:true;
@@ -635,10 +631,9 @@ template $BookmarksDialog: $OrionDialog {
         }
         StackPage profiles_page {
           name:"profiles-page";
-          child: Adw.ToolbarView {
+          child: $OrionToolbarView {
             [top]
-            Adw.HeaderBar rightSideHeaderBarProfiles {
-              show-title:true;
+            Gtk.HeaderBar rightSideHeaderBarProfiles {
               title-widget: Box {
                 margin-top:10;
                 hexpand:true;
