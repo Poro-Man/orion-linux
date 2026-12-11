@@ -251,8 +251,15 @@ palette_to_css(const Palette& p)
         var("--orion-sidebar-fg", css(p.window_fg));
         var("--orion-button-bg", css(p.button_bg));
         var("--orion-button-fg", css(p.button_fg));
+        var("--orion-button-hover-bg", css(mix(p.button_bg, p.button_fg, 0.08)));
+        var("--orion-button-pressed-bg", css(mix(p.button_bg, p.button_fg, 0.16)));
+        var("--orion-toggle-active-bg", css(p.is_dark ? mix(p.view_bg, p.view_fg, 0.15) : p.view_bg));
+        var("--orion-toggle-active-fg", css(p.view_fg));
+        var("--orion-accent", css(p.accent_bg));
         var("--orion-accent-bg", css(p.accent_bg));
         var("--orion-accent-fg", css(p.accent_fg));
+        var("--orion-border", std::format("color-mix(in srgb, {} 15%, transparent)", css(p.window_fg)));
+        var("--orion-sidebar-border", std::format("color-mix(in srgb, {} 10%, transparent)", css(p.window_fg)));
         var("--orion-destructive", css(p.destructive));
 
         // libadwaita's variables, so Adw widgets follow the KDE scheme until
@@ -296,10 +303,19 @@ palette_to_css(const Palette& p)
         var("--orion-header-fg", "var(--headerbar-fg-color)");
         var("--orion-sidebar-bg", "var(--sidebar-bg-color)");
         var("--orion-sidebar-fg", "var(--sidebar-fg-color)");
-        var("--orion-button-bg", "color-mix(in srgb, var(--window-fg-color) 10%, transparent)");
+        // Close to libadwaita's own button colors (these were hand-copied
+        // into themes.css as --adw-button-* before).
+        var("--orion-button-bg", "color-mix(in srgb, var(--window-bg-color) 90%, var(--window-fg-color) 10%)");
         var("--orion-button-fg", "var(--window-fg-color)");
+        var("--orion-button-hover-bg", "color-mix(in srgb, var(--window-bg-color) 82%, var(--window-fg-color) 18%)");
+        var("--orion-button-pressed-bg", "color-mix(in srgb, var(--window-bg-color) 75%, var(--window-fg-color) 25%)");
+        var("--orion-toggle-active-bg", "var(--active-toggle-bg-color)");
+        var("--orion-toggle-active-fg", "var(--active-toggle-fg-color)");
+        var("--orion-accent", "var(--accent-color)");
         var("--orion-accent-bg", "var(--accent-bg-color)");
         var("--orion-accent-fg", "var(--accent-fg-color)");
+        var("--orion-border", "var(--border-color)");
+        var("--orion-sidebar-border", "var(--sidebar-border-color)");
         var("--orion-destructive", "var(--destructive-bg-color)");
 
         if (p.tint) {

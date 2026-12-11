@@ -4716,7 +4716,9 @@ main_window_class_init(MainWindowClass* klass)
 	// Load system-wide CSS file (applies to all windows, dialogs, popovers, etc.)
 	gtk_css_provider_load_from_resource(provider, GRESOURCE_PREFIX "/data/themes.css");
 	GdkDisplay* display = gdk_display_get_default();
-	gtk_style_context_add_provider_for_display(display, GTK_STYLE_PROVIDER(provider), GTK_STYLE_PROVIDER_PRIORITY_USER);
+	// APPLICATION, like ThemeService's palette: above GTK/libadwaita themes,
+	// below the user's ~/.config/gtk-4.0/gtk.css so personal tweaks still win.
+	gtk_style_context_add_provider_for_display(display, GTK_STYLE_PROVIDER(provider), GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
     g_object_unref(provider);
 
     gtk_widget_class_bind_template_child(widget_class, MainWindow, header_bar);

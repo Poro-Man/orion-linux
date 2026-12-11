@@ -3,29 +3,18 @@
   --margin-near: 6px;
   --small-button-icon-size: 12px;
   --address-entry-min-width: 300px;
-  --highlight-outline-color: color(from var(--accent-color) srgb r g b / 0.5);/*rgba(239, 134, 97, 0.7)*/
-  /* This should be very similar to default Adwaita's GtkButton not-hovered background color */
-  --adw-button-bg-color: color-mix(in srgb,
-    @window_bg_color 90%,
-    @window_fg_color 10%);
-  /* This should be very similar to default Adwaita's GtkButton on-hover background color */
-  --adw-button-bg-color-hover: color-mix(in srgb,
-    @window_bg_color 82%,
-    @window_fg_color 18%);
-  /* This color should be slightly darker compared to default Adwaita's GtkButton on-hover background color */
-  --adw-button-bg-color-hover-darker: color-mix(in srgb,
-    @window_bg_color 75%,
-    @window_fg_color 25%);
+  --highlight-outline-color: color(from var(--orion-accent) srgb r g b / 0.5);/*rgba(239, 134, 97, 0.7)*/
+  /* Button colors come from ThemeService: --orion-button-bg, -hover-bg, -pressed-bg. */
   /* This color could be used to highlight inactive tabs (make them more separate from the background) */
   --tab-background-color: color-mix(in srgb,
-    @window_bg_color 94%,
-    @window_fg_color 6%);
+    var(--orion-window-bg) 94%,
+    var(--orion-window-fg) 6%);
 }
 
 .finished-marker {
   padding: 4px;
   border-radius:4px;
-  background-color: var(--accent-color);
+  background-color: var(--orion-accent);
   box-shadow: 0px 0px 2px 2px whitesmoke;
 }
 
@@ -60,17 +49,17 @@ dimming {
 
 /* Used on Start Page when releasing Alpha/Beta versions */
 .pill-label {
-  background-color: var(--sidebar-bg-color);
+  background-color: var(--orion-sidebar-bg);
   border-radius: 8px;
   padding: 4px 8px;
 }
 
 .gray-background {
-  background-color: color(from var(--sidebar-bg-color) srgb calc(r*0.9) calc(g*0.9) calc(b*0.9) / alpha);
+  background-color: color(from var(--orion-sidebar-bg) srgb calc(r*0.9) calc(g*0.9) calc(b*0.9) / alpha);
 }
 
 .window-bg-color-background {
-  background-color: var(--window-bg-color);
+  background-color: var(--orion-window-bg);
 }
 
 .debug {
@@ -123,7 +112,7 @@ dimming {
   border-radius: 9px;
   background-color: color-mix(in srgb, currentColor 10%, transparent);
   padding: var(--group-padding);
-  /* border: 1px solid var(--border-color); */
+  /* border: 1px solid var(--orion-border); */
   border-spacing: 0;
 }
 
@@ -132,8 +121,8 @@ dimming {
 
   padding: 0 11px;
   border-radius: 0;
-  background-color: var(--active-toggle-bg-color);
-  color: var(--active-toggle-fg-color);
+  background-color: var(--orion-toggle-active-bg);
+  color: var(--orion-toggle-active-fg);
 
   box-shadow:
     0 1px 3px rgb(0 0 6 / 7%),
@@ -252,20 +241,20 @@ dimming {
 /* Dnd highlights */
 .dnd-highlight-top {
   background: linear-gradient(180deg, 
-        color(from var(--accent-color) srgb r g b / calc(alpha/1.5)) calc(15%), 
+        color(from var(--orion-accent) srgb r g b / calc(alpha/1.5)) calc(15%), 
         rgba(0,0,0,0) calc(15%));
 }
 
 .dnd-highlight-bottom {
   background: linear-gradient(180deg, 
         rgba(0,0,0,0) calc(85%),
-        color(from var(--accent-color) srgb r g b / calc(alpha/1.5)) calc(85%));
+        color(from var(--orion-accent) srgb r g b / calc(alpha/1.5)) calc(85%));
 }
 
 /* Always the same width regardless of the element's width */
 .dnd-highlight-left-static {
   background: linear-gradient(90deg, 
-        color(from var(--accent-color) srgb r g b / calc(alpha/1.5)) 4px,
+        color(from var(--orion-accent) srgb r g b / calc(alpha/1.5)) 4px,
         rgba(0,0,0,0) 4px);
 }
 
@@ -273,12 +262,12 @@ dimming {
 .dnd-highlight-right-static {
   background: linear-gradient(90deg, 
         rgba(0,0,0,0) calc(100% - 4px),
-        color(from var(--accent-color) srgb r g b / calc(alpha/1.5)) calc(100% - 4px));
+        color(from var(--orion-accent) srgb r g b / calc(alpha/1.5)) calc(100% - 4px));
 }
 
 .dnd-highlight-whole {
-  /*background-color: color(from var(--accent-color) srgb r g b / calc(alpha/3));*/
-  outline: 1px var(--accent-color);
+  /*background-color: color(from var(--orion-accent) srgb r g b / calc(alpha/3));*/
+  outline: 1px var(--orion-accent);
 }
 
 .tab-preview contents {
@@ -327,7 +316,7 @@ dimming {
   min-width: 0;
   min-height: 0;
   -gtk-icon-size: 10px;
-  background-color: var(--window-bg-color);
+  background-color: var(--orion-window-bg);
 }
 
 
@@ -364,17 +353,17 @@ dimming {
 }
 
 #tab-bar .unpinned-view row:hover .tab {
-  background-color: color-mix(in srgb, var(--sidebar-bg-color) 85%,
+  background-color: color-mix(in srgb, var(--orion-sidebar-bg) 85%,
       color-mix(in srgb, white 50%, black 50%) 15%);
 }
 
 #tab-bar .unpinned-view row:selected .tab {
-  background-color: color-mix(in srgb, var(--sidebar-bg-color) 75%,
+  background-color: color-mix(in srgb, var(--orion-sidebar-bg) 75%,
       color-mix(in srgb, white 50%, black 50%) 25%);
 }
 
 #tab-bar .unpinned-view row:selected:hover .tab {
-  background-color: color-mix(in srgb, var(--sidebar-bg-color) 80%,
+  background-color: color-mix(in srgb, var(--orion-sidebar-bg) 80%,
       color-mix(in srgb, white 50%, black 50%) 20%);
 }
 
@@ -382,7 +371,7 @@ dimming {
   /* This would not work with Compact Tab layout:*/
   /*margin: 3px 0;*/
   padding-left: 3px;
-  border-left: 1px solid lightgray;
+  border-left: 1px solid var(--orion-border);
 }
 
 #tab-bar .unpinned-view row:selected > box {
@@ -477,30 +466,30 @@ dimming {
 }
 
 #main-window #header-bar-box .popup-blocked-message {
-  background-color: @view_bg_color;
+  background-color: var(--orion-view-bg);
   border-radius: 8px;
   margin: 1px;
 }
 
 /* Menu Button must cannot be handled the same way as regular buttons */
 #main-window #header-bar .menu-button-bland-background {
-  background-color: var(--adw-button-bg-color);
+  background-color: var(--orion-button-bg);
 }
 
 #main-window #header-bar .bland-background {
-  background-color: var(--adw-button-bg-color);
+  background-color: var(--orion-button-bg);
 }
 
 #main-window #header-bar .bland-background:hover {
-  background-color: var(--adw-button-bg-color-hover);
+  background-color: var(--orion-button-hover-bg);
 }
 
 #main-window #header-bar .opaque-background {
-  background-color: var(--adw-button-bg-color-hover);
+  background-color: var(--orion-button-hover-bg);
 }
 
 #main-window #header-bar .opaque-background:hover {
-  background-color: var(--adw-button-bg-color-hover-darker);
+  background-color: var(--orion-button-pressed-bg);
 }
 
 #main-window #address-entry .normal-toolbar-entry {
@@ -522,12 +511,12 @@ dimming {
 }
 
 #tab-switcher gridview child {
-  background-color: rgba(224 224 224 / 1);
+  background-color: var(--orion-view-bg);
   border-radius: 8px;
 }
 
 #tab-switcher gridview child:selected {
-  background-color: rgba(192 192 192 / 1);
+  background-color: color-mix(in srgb, var(--orion-accent-bg) 25%, var(--orion-view-bg));
 }
 
 #tab-switcher gridview:not(:focus-within) child:selected {
@@ -548,7 +537,7 @@ dimming {
 
 /*
 #tab-switcher gridview child:selected {
-  background-color: color-mix(in srgb, var(--accent-bg-color), rgba(224 224 224 / 1));
+  background-color: color-mix(in srgb, var(--orion-accent-bg), rgba(224 224 224 / 1));
 }
 
 
@@ -579,7 +568,7 @@ dimming {
 }
 
 #bookmarks-dialog list row:selected {
-  background-color: color(from var(--accent-bg-color) srgb r g b / 0.25);
+  background-color: color(from var(--orion-accent-bg) srgb r g b / 0.25);
 }
 
 /*#bookmarks-dialog .column-view-row-style-A listview row:nth-child(even):not(:selected){
@@ -588,7 +577,7 @@ dimming {
 }*/
 
 #bookmarks-dialog columnview listview row:selected {
-  background-color: color(from var(--accent-bg-color) srgb r g b / 0.25);
+  background-color: color(from var(--orion-accent-bg) srgb r g b / 0.25);
 }
 
 #bookmarks-dialog columnview listview row {
@@ -652,7 +641,7 @@ dimming {
 }
 
 #popular-extensions-dialog list row:selected {
-  background-color: color(from var(--accent-color) srgb r g b / 0.35);
+  background-color: color(from var(--orion-accent) srgb r g b / 0.35);
   border-radius:10px;
 }
 
@@ -683,9 +672,9 @@ dimming {
 }
 
 #popular-extensions-dialog .columnview-item {
-  /*background-color: color(from var(--sidebar-bg-color) srgb calc(r * 2) calc(g * 2) calc(b * 2) / alpha);*/
+  /*background-color: color(from var(--orion-sidebar-bg) srgb calc(r * 2) calc(g * 2) calc(b * 2) / alpha);*/
   /*--inverted-bg-color: color(from @theme-bg-color srgb calc((-1 * r) + 1) calc((-1 * g) + 1) calc((-1 * b) + 1) / alpha);*/
-  background-color: var(--sidebar-bg-color);
+  background-color: var(--orion-sidebar-bg);
   border-radius:5px;
   box-shadow: 0 0 0 1px rgba(0,0,0,0.03), 0 1px 3px 1px rgba(0,0,0,0.07), 0 2px 6px 2px rgba(0,0,0,0.03); 
 }
@@ -709,16 +698,16 @@ dimming {
 }
 
 #search-recommendations .website-button:hover box image {
-  background-color:color(from var(--sidebar-border-color) srgb r g b / calc(alpha*2));
+  background-color:color(from var(--orion-sidebar-border) srgb r g b / calc(alpha*2));
 }
 
 
 #search-recommendations .website-button:active box image {
-  background-color:color(from var(--sidebar-border-color) srgb r g b / calc(alpha*3.5));
+  background-color:color(from var(--orion-sidebar-border) srgb r g b / calc(alpha*3.5));
 }
 
 #search-recommendations .website-button box image {
-  background-color: var(--sidebar-border-color);
+  background-color: var(--orion-sidebar-border);
   border-radius:15px;
 }
 
@@ -732,7 +721,7 @@ dimming {
 }
 
 #search-recommendations .box-with-bground {
-  background-color:var(--sidebar-bg-color);
+  background-color:var(--orion-sidebar-bg);
   border-radius:20px;
 }
 
@@ -815,7 +804,7 @@ dimming {
 }
 
 #search-completion listview row:hover {
-  background-color: color(from var(--accent-bg-color) srgb r g b / 0.25);
+  background-color: color(from var(--orion-accent-bg) srgb r g b / 0.25);
 }
 
 /* Orion Editable Cell entry */
@@ -944,11 +933,11 @@ dimming {
 }
 
 #settings-dialog .app-icon-button:hover {
-  border: 3px solid color(from var(--accent-bg-color) srgb r g b / calc(alpha * 0.5));
+  border: 3px solid color(from var(--orion-accent-bg) srgb r g b / calc(alpha * 0.5));
 }
 
 #settings-dialog .app-icon-button:checked {
-  border: 3px solid var(--accent-bg-color);
+  border: 3px solid var(--orion-accent-bg);
 }
 
 #settings-dialog .tab-style-toggle-button {
@@ -962,16 +951,16 @@ dimming {
 }
 
 #settings-dialog .tab-style-toggle-button:hover box image{
-  background-color: color(from var(--accent-color) srgb r g b / calc(0.7 * 0.6));
+  background-color: color(from var(--orion-accent) srgb r g b / calc(0.7 * 0.6));
 }
 
 #settings-dialog .tab-style-toggle-button:checked box image{
-  background-color: color(from var(--accent-color) srgb r g b / 0.7);
+  background-color: color(from var(--orion-accent) srgb r g b / 0.7);
 }
 
 #settings-dialog .sync-grid {
   background-color: inherit;
-  border: 2px solid var(--sidebar-border-color);
+  border: 2px solid var(--orion-sidebar-border);
   border-radius: 8px;
 }
 
@@ -980,7 +969,7 @@ dimming {
 }
 
 #settings-dialog .websites-settings-sidebar row:selected {
-  background-color: color(from var(--accent-bg-color) srgb r g b / 0.25);
+  background-color: color(from var(--orion-accent-bg) srgb r g b / 0.25);
   border-radius:8px;
 }
 
@@ -1001,7 +990,7 @@ dimming {
 }
 
 #settings-dialog .websites-settings-websites-list row:selected {
-  background-color: color(from var(--accent-bg-color) srgb r g b / 0.25);
+  background-color: color(from var(--orion-accent-bg) srgb r g b / 0.25);
   border-radius:10px;
 }
 
@@ -1068,7 +1057,7 @@ dimming {
 } 
 
 #start-page-settings-popover .selected-item{
-  border: 3px solid color(from var(--accent-color) srgb r g b / 1);
+  border: 3px solid color(from var(--orion-accent) srgb r g b / 1);
 } 
 
 #start-page-settings-popover .no-spaces{
@@ -1181,7 +1170,7 @@ dimming {
 /* Header Bar */
 
 .reader-mode-enabled {
-  color: var(--accent-color);
+  color: var(--orion-accent);
 }
 
 /*  Reader Mode Settings Popover */
