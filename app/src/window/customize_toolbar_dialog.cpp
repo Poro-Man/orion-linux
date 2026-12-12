@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include <gtk/gtk.h>
+#include "widget/orion_wrap_box.h"
 #include <glib/gi18n.h>
 #include <gdk/gdk.h>
 #include <common/src/log.h>
@@ -29,7 +30,7 @@ struct _CustomizeToolbarDialog
     GtkBox* toolbar_items_box;
     GtkListBox* default_toolbar_listbox;
     GtkBox* default_toolbar_box;
-    AdwWrapBox* available_toolbar_items_box;
+    OrionWrapBox* available_toolbar_items_box;
     bool is_compact_tab_layout = false;
     GtkDropDown* toolbar_item_style_dropdown;
 };
@@ -1546,7 +1547,7 @@ customize_toolbar_dialog_map(GtkWidget* widget, gpointer user_data)
 
                     sync_available_toolbar_item_disabled_state(widget, dto, reply.items);
 
-                    adw_wrap_box_append(dialog->available_toolbar_items_box, widget);
+                    orion_wrap_box_append(dialog->available_toolbar_items_box, widget);
                 }
 
                 // Fill current toolbar items box

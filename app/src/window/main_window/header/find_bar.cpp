@@ -1,4 +1,5 @@
 #include "find_bar.h"
+#include "widget/orion_bin.h"
 #include "util/action_util.h"
 #include "util/text_util.h"
 #include "window/main_window/main_window.h"
@@ -6,7 +7,7 @@
 
 struct _FindBar
 {
-    AdwBin parent_type;
+    OrionBin parent_type;
 
     GtkSearchEntry* find_bar_entry;
     GtkLabel* find_bar_count_label;
@@ -17,7 +18,7 @@ struct _FindBar
     guint find_total_matches;
 };
 
-G_DEFINE_TYPE(FindBar, find_bar, ADW_TYPE_BIN)
+G_DEFINE_TYPE(FindBar, find_bar, ORION_TYPE_BIN)
 
 static void
 find_bar_update_count_label(FindBar* self)

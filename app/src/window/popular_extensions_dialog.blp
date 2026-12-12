@@ -1,5 +1,4 @@
 using Gtk 4.0;
-using Adw 1;
 
 template $PopularExtensionsDialog: $OrionDialog {
   width-request:1000;
@@ -151,9 +150,11 @@ template $PopularExtensionsDialog: $OrionDialog {
           title-widget: Box {};
           [end] //TODO: maybe top left looks better?
           Button {
-            Adw.ButtonContent {
-              icon-name: "sliders-horizontal-symbolic";
-              label:_("Manage Extensions");
+            Box {
+              spacing: 6;
+              halign: center;
+              Image { icon-name: "sliders-horizontal-symbolic"; }
+              Label { label: _("Manage Extensions"); }
             }
             clicked => $on_manage_extensions_button_clicked();
           }

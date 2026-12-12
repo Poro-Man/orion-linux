@@ -1,4 +1,5 @@
 #include <gtk/gtk.h>
+#include "widget/orion_toggle_group.h"
 #include <adwaita.h>
 
 #include "app.h"
@@ -51,11 +52,11 @@ struct _ReaderModeSettingsPopover
 {
 	GtkPopover parent;
 
-    AdwToggleGroup* background_type_toggle_group;
+    OrionToggleGroup* background_type_toggle_group;
     GtkListView* font_list_view;
     GtkScale* paper_width_scale;
-    AdwToggleGroup* text_justify_toggle_group;
-    AdwToggleGroup* border_shadow_toggle_group;
+    OrionToggleGroup* text_justify_toggle_group;
+    OrionToggleGroup* border_shadow_toggle_group;
 
     CppWrapper cpp_data;
 };
@@ -121,12 +122,12 @@ font_row_bind(GtkSignalListItemFactory* factory, GObject* object, gpointer user_
 }
 
 static void
-on_background_type_toggle_group_changed(AdwToggleGroup* self, GParamSpec* pspec, ReaderModeSettingsPopover* popover)
+on_background_type_toggle_group_changed(OrionToggleGroup* self, GParamSpec* pspec, ReaderModeSettingsPopover* popover)
 {
     MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(popover)));
     if(!win) return;
 
-    guint pos = adw_toggle_group_get_active(self);
+    guint pos = orion_toggle_group_get_active(self);
     orion::settings::ReaderModeBackgroundType type{};
     if(pos == 0)
     {
@@ -183,12 +184,12 @@ on_paper_width_scale_value_changed(GtkAdjustment* adjustment, ReaderModeSettings
 }
 
 static void
-on_text_justify_toggle_group_changed(AdwToggleGroup* self, GParamSpec* pspec, ReaderModeSettingsPopover* popover)
+on_text_justify_toggle_group_changed(OrionToggleGroup* self, GParamSpec* pspec, ReaderModeSettingsPopover* popover)
 {
     MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(popover)));
     if(!win) return;
 
-    guint pos = adw_toggle_group_get_active(self);
+    guint pos = orion_toggle_group_get_active(self);
     orion::settings::TextAlignment alignment{};
     if(pos == 0)
     {
@@ -206,12 +207,12 @@ on_text_justify_toggle_group_changed(AdwToggleGroup* self, GParamSpec* pspec, Re
 }
 
 static void
-on_border_shadow_toggle_group_changed(AdwToggleGroup* self, GParamSpec* pspec, ReaderModeSettingsPopover* popover)
+on_border_shadow_toggle_group_changed(OrionToggleGroup* self, GParamSpec* pspec, ReaderModeSettingsPopover* popover)
 {
     MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(popover)));
     if(!win) return;
 
-    guint pos = adw_toggle_group_get_active(self);
+    guint pos = orion_toggle_group_get_active(self);
     orion::settings::ReaderModeBorderShadowEnabled enabled{};
     if(pos == 0)
     {
@@ -310,7 +311,7 @@ reader_mode_settings_popover_map(GtkWidget* widget)
                 break;
         }
         g_signal_handlers_block_by_func(self->background_type_toggle_group, (gpointer)on_background_type_toggle_group_changed, self);
-        adw_toggle_group_set_active(self->background_type_toggle_group, pos);
+        orion_toggle_group_set_active(self->background_type_toggle_group, pos);
         g_signal_handlers_unblock_by_func(self->background_type_toggle_group, (gpointer)on_background_type_toggle_group_changed, self);
     });
 
@@ -362,7 +363,7 @@ reader_mode_settings_popover_map(GtkWidget* widget)
         ReaderModeSettingsPopover* self = APP_READER_MODE_SETTINGS_POPOVER(self_strong.get());
 
         g_signal_handlers_block_by_func(self->text_justify_toggle_group, (gpointer)on_text_justify_toggle_group_changed, self);
-        adw_toggle_group_set_active(self->text_justify_toggle_group, reply.value == orion::settings::TextAlignment::justify ? 1 : 0);
+        orion_toggle_group_set_active(self->text_justify_toggle_group, reply.value == orion::settings::TextAlignment::justify ? 1 : 0);
         g_signal_handlers_unblock_by_func(self->text_justify_toggle_group, (gpointer)on_text_justify_toggle_group_changed, self);
     });
 
@@ -375,7 +376,7 @@ reader_mode_settings_popover_map(GtkWidget* widget)
         ReaderModeSettingsPopover* self = APP_READER_MODE_SETTINGS_POPOVER(self_strong.get());
 
         g_signal_handlers_block_by_func(self->border_shadow_toggle_group, (gpointer)on_border_shadow_toggle_group_changed, self);
-        adw_toggle_group_set_active(self->border_shadow_toggle_group, reply.value == orion::settings::ReaderModeBorderShadowEnabled::on ? 1 : 0);
+        orion_toggle_group_set_active(self->border_shadow_toggle_group, reply.value == orion::settings::ReaderModeBorderShadowEnabled::on ? 1 : 0);
         g_signal_handlers_unblock_by_func(self->border_shadow_toggle_group, (gpointer)on_border_shadow_toggle_group_changed, self);
     });
 }

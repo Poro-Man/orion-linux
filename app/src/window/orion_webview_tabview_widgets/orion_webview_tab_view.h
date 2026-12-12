@@ -1,6 +1,7 @@
 #pragma once
 
 #include <gtk/gtk.h>
+#include "widget/orion_bin.h"
 #include <adwaita.h>
 #include <functional>
 
@@ -10,8 +11,8 @@
 
 #define ORION_WEBVIEW_TAB_VIEW_TYPE (orion_webview_tab_view_get_type ())
 
-// We derive from AdwBin because AdwTabView is final and cannot be derived from.
-G_DECLARE_FINAL_TYPE(OrionWebviewTabView, orion_webview_tab_view, ORION, WEBVIEW_TAB_VIEW, AdwBin)
+// We derive from OrionBin because AdwTabView is final and cannot be derived from.
+G_DECLARE_FINAL_TYPE(OrionWebviewTabView, orion_webview_tab_view, ORION, WEBVIEW_TAB_VIEW, OrionBin)
 
 OrionWebviewTabView* orion_webview_tab_view_new();
 

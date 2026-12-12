@@ -1,13 +1,14 @@
 #include "reading_list_toggle_group.h"
+#include "widget/orion_toggle_group.h"
 
 struct _ReadingListToggleGroup {
     GtkBox parent;
-    AdwToggleGroup* toggle_group;
+    OrionToggleGroup* toggle_group;
 };
 
 G_DEFINE_TYPE(ReadingListToggleGroup, reading_list_toggle_group, GTK_TYPE_BOX)
 
-AdwToggleGroup*
+OrionToggleGroup*
 reading_list_toggle_group_get_unread_toggle_group(ReadingListToggleGroup *self)
 {
     return self->toggle_group;

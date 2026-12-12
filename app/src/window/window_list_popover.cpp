@@ -29,7 +29,7 @@ window_list_popover_new()
 }
 
 static void
-on_view_stack_notify_visible_child(AdwViewStack* view_stack, GParamSpec* pspec, gpointer user_data)
+on_view_stack_notify_visible_child(GtkStack* view_stack, GParamSpec* pspec, gpointer user_data)
 {
     //gtk_popover_popdown(GTK_POPOVER(user_data));
     //gtk_popover_popup(GTK_POPOVER(user_data));

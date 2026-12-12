@@ -1,7 +1,7 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $TabSwitcher : Adw.Bin {
+template $TabSwitcher : $OrionBin {
   name: "tab-switcher";
   ScrolledWindow {
     hscrollbar-policy: never;
@@ -23,8 +23,8 @@ template $TabSwitcher : Adw.Bin {
           child: Box {
             orientation: vertical;
             Overlay {
-              Adw.Clamp {
-                orientation: vertical;
+              $OrionClamp {
+                orientation: "vertical";
                 maximum-size: 150;
                 Picture tab_preview_picture {
                   content-fit: cover;

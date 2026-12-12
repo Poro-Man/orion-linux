@@ -1,5 +1,4 @@
 using Gtk 4.0;
-using Adw 1;
 
 template $CustomizeToolbarDialog: $OrionDialog {
   name: "customize-toolbar-dialog";
@@ -101,11 +100,11 @@ template $CustomizeToolbarDialog: $OrionDialog {
             actions: move;
           }
 
-          Adw.Clamp {
+          $OrionClamp {
             tightening-threshold: 1000;
             maximum-size: 1000;
 
-            Adw.WrapBox available_toolbar_items_box {
+            $OrionWrapBox available_toolbar_items_box {
               child-spacing: 16;
               line-spacing: 16;
               halign: start;

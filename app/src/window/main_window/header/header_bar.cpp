@@ -1,4 +1,5 @@
 #include <string>
+#include "widget/orion_bin.h"
 #include "widget/orion_split_view.h"
 
 #include <common/src/log.h>
@@ -227,7 +228,7 @@ enum {
 
 static GParamSpec* obj_properties[N_PROPS] = {NULL, };
 
-// Use GtkBox instead of AdwBin just because of an issue with
+// Use GtkBox instead of OrionBin just because of an issue with
 // disposing the template by calling gtk_widget_dispose_template
 G_DEFINE_TYPE(HeaderBar, header_bar, GTK_TYPE_BOX)
 
@@ -2753,7 +2754,7 @@ header_bar_dispose(GObject* gobject)
     orion::gtk::remove_all_children_from_box(self->available_box);
 
     // Note: gtk_widget_dispose_template can be called here because we derive HeaderBar from GtkBox.
-    // If we would derive from AdwBin instead, then gtk_widget_dispose_template would not work properly
+    // If we would derive from OrionBin instead, then gtk_widget_dispose_template would not work properly
     // because of gtk_widget_unparent internal call in Adwaita.
     // Nevertheless, calling this might cause a warning because of GtkWindowHandle special widget.
     gtk_widget_dispose_template(GTK_WIDGET(gobject), APP_HEADER_BAR_TYPE);

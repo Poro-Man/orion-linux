@@ -1,5 +1,4 @@
 using Gtk 4.0;
-using Adw 1;
 
 //TODO: fix the styles to actually look good
 
@@ -605,9 +604,10 @@ template $BookmarksDialog: $OrionDialog {
                   label:_("Add Extensions");
                   menu-model:add_extensions_menu;
                 }
-                Adw.SplitButton disable_uninstall_extensions_button {
-                  label:_("Disable All");
-                  menu-model:disable_extensions_menu;
+                Box disable_uninstall_extensions_button {
+                  styles ["linked"]
+                  Button { label: _("Disable All"); }
+                  MenuButton { menu-model: disable_extensions_menu; }
                 }
                 Button update_extensions_button {
                   label:_("Update");

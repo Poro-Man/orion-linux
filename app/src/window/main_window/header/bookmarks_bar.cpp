@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include "bookmarks_bar.h"
+#include "widget/orion_bin.h"
 #include "window/bookmarks_dialog.h"
 #include "window/columnview/bookmarks_bar_listview.h"
 #include "window/main_window/main_window.h"
@@ -28,7 +29,7 @@ namespace //force internal linkage to avoid potential ODR violations
 
 struct _BookmarksBar
 {
-    AdwBin parent_type;
+    OrionBin parent_type;
 
     GtkButton* bookmarks_bar_bookmarks_button;
     GtkListView* bookmarks_button_list_view;
@@ -46,7 +47,7 @@ struct _BookmarksBar
     BookmarksBarCppWrapper cpp_wrapper;
 };
 
-G_DEFINE_TYPE(BookmarksBar, bookmarks_bar, ADW_TYPE_BIN)
+G_DEFINE_TYPE(BookmarksBar, bookmarks_bar, ORION_TYPE_BIN)
 
 void
 bookmarks_bar_set_bookmarks_change_observer_id(BookmarksBar* self, orion::ObserverId id)

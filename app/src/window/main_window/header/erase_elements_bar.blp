@@ -1,5 +1,4 @@
 using Gtk 4.0;
-using Adw 1;
 
 template $EraseElementsBar : Box {
   name: "erase-elements-bar";
@@ -104,9 +103,11 @@ template $EraseElementsBar : Box {
       labelled-by: undo_button_content;
     }
     halign: center;
-    Adw.ButtonContent undo_button_content {
-      icon-name: "arrow-hook-left-horizontal2";
-      label: _("Undo");
+    Box undo_button_content {
+      spacing: 6;
+      halign: center;
+      Image { icon-name: "arrow-hook-left-horizontal2"; }
+      Label { label: _("Undo"); }
     }
     clicked => $undo() swapped;
     sensitive: false;

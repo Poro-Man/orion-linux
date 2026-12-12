@@ -1,5 +1,6 @@
 
 #include "app.h"
+#include "widget/orion_toggle_group.h"
 
 #include <gtk/gtk.h>
 #include <adwaita.h>
@@ -37,9 +38,9 @@ struct _ProgrammableButtonPopover
     GtkEntry* title_entry;
 
 #ifdef ENABLE_ADW_17_API
-    AdwToggleGroup* icon_toggle_group;
+    OrionToggleGroup* icon_toggle_group;
 #endif
-    AdwViewStack* view_stack;
+    GtkStack* view_stack;
 
     GtkDropDown* menu_item_dropdown;
 
@@ -124,7 +125,7 @@ on_save_clicked(GtkButton* button, ProgrammableButtonPopover* self)
 {
     defer([self]{ gtk_popover_popdown(GTK_POPOVER(self)); });
 
-    const char* visible_name = adw_view_stack_get_visible_child_name(self->view_stack);
+    const char* visible_name = gtk_stack_get_visible_child_name(self->view_stack);
     if(!visible_name) return;
 
     orion::UpdateProgrammableButtonQuery query{
@@ -211,13 +212,13 @@ on_save_clicked(GtkButton* button, ProgrammableButtonPopover* self)
 #ifdef ENABLE_ADW_17_API
     query.update_icon_string = true;
     
-    guint selected_pos = adw_toggle_group_get_active(self->icon_toggle_group);
-    AdwToggle* toggle = adw_toggle_group_get_toggle(self->icon_toggle_group, selected_pos);
-    if(const char* label = adw_toggle_get_label(toggle))
+    guint selected_pos = orion_toggle_group_get_active(self->icon_toggle_group);
+    OrionToggle* toggle = orion_toggle_group_get_toggle(self->icon_toggle_group, selected_pos);
+    if(const char* label = orion_toggle_get_label(toggle))
     {
         query.icon_string = std::string("emoji:") + label;
     }
-    else if(const char* icon_name = adw_toggle_get_icon_name(toggle))
+    else if(const char* icon_name = orion_toggle_get_icon_name(toggle))
     {
         query.icon_string = std::string("icon:") + icon_name;
     }
@@ -330,9 +331,9 @@ on_custom_icon_selection_changed(GtkSelectionModel* model, guint pos, guint n_it
     GtkStringObject* item = GTK_STRING_OBJECT(g_list_model_get_item(G_LIST_MODEL(model), selected));
     defer([item]{ g_object_unref(item); });
 
-    if(guint n_toggles = adw_toggle_group_get_n_toggles(self->icon_toggle_group))
+    if(guint n_toggles = orion_toggle_group_get_n_toggles(self->icon_toggle_group))
     {
-        adw_toggle_set_icon_name(adw_toggle_group_get_toggle(self->icon_toggle_group, n_toggles-1), gtk_string_object_get_string(item));
+        orion_toggle_set_icon_name(orion_toggle_group_get_toggle(self->icon_toggle_group, n_toggles-1), gtk_string_object_get_string(item));
     }
 }
 
@@ -347,17 +348,17 @@ programmable_button_popover_init(ProgrammableButtonPopover* win)
     std::vector<std::string> toggle_icon_names = get_toggle_group_icons();
     for(const std::string& toggle_icon_name : toggle_icon_names)
     {
-        AdwToggle* toggle = adw_toggle_new();
+        OrionToggle* toggle = orion_toggle_new();
         const char* string_start = toggle_icon_name.c_str();
         if(toggle_icon_name.starts_with(emoji_prefix))
         {
-            adw_toggle_set_label(toggle, string_start + emoji_prefix.length());
+            orion_toggle_set_label(toggle, string_start + emoji_prefix.length());
         }
         else if(toggle_icon_name.starts_with(icon_prefix))
         {
-            adw_toggle_set_icon_name(toggle, string_start + icon_prefix.length());
+            orion_toggle_set_icon_name(toggle, string_start + icon_prefix.length());
         }
-        adw_toggle_group_add(win->icon_toggle_group, toggle);
+        orion_toggle_group_add(win->icon_toggle_group, toggle);
     }
 #endif
 
@@ -449,11 +450,11 @@ programmable_button_popover_init_from_dto(ProgrammableButtonPopover* self, orion
     switch(dto.action_type)
     {
         case orion::ProgrammableButtonActionType::not_set:
-            adw_view_stack_set_visible_child_name(self->view_stack, "menu_action_page");
+            gtk_stack_set_visible_child_name(self->view_stack, "menu_action_page");
             break;
         case orion::ProgrammableButtonActionType::menu_action:
             {
-                adw_view_stack_set_visible_child_name(self->view_stack, "menu_action_page");
+                gtk_stack_set_visible_child_name(self->view_stack, "menu_action_page");
                 guint index = get_menu_item_dropdown_index_from_action(self, dto.action_string);
                 gtk_drop_down_set_selected(self->menu_item_dropdown, index);
                 //TODO: correctly init the entry, gonna be a pain
@@ -461,34 +462,34 @@ programmable_button_popover_init_from_dto(ProgrammableButtonPopover* self, orion
                 break;
             }
         case orion::ProgrammableButtonActionType::open_uri_in_current_tab:
-            adw_view_stack_set_visible_child_name(self->view_stack, "open_uri_page");
+            gtk_stack_set_visible_child_name(self->view_stack, "open_uri_page");
             gtk_editable_set_text(GTK_EDITABLE(self->target_url_entry), dto.action_string.c_str());
             gtk_drop_down_set_selected(self->open_in_dropdown, 0);
             break;
         case orion::ProgrammableButtonActionType::open_uri_in_new_tab:
-            adw_view_stack_set_visible_child_name(self->view_stack, "open_uri_page");
+            gtk_stack_set_visible_child_name(self->view_stack, "open_uri_page");
             gtk_editable_set_text(GTK_EDITABLE(self->target_url_entry), dto.action_string.c_str());
             gtk_drop_down_set_selected(self->open_in_dropdown, 1);
             break;
         case orion::ProgrammableButtonActionType::open_uri_in_link_preview:
-            adw_view_stack_set_visible_child_name(self->view_stack, "open_uri_page");
+            gtk_stack_set_visible_child_name(self->view_stack, "open_uri_page");
             gtk_editable_set_text(GTK_EDITABLE(self->target_url_entry), dto.action_string.c_str());
             gtk_drop_down_set_selected(self->open_in_dropdown, 2);
             break;
         case orion::ProgrammableButtonActionType::open_uri_in_background:
-            adw_view_stack_set_visible_child_name(self->view_stack, "open_uri_page");
+            gtk_stack_set_visible_child_name(self->view_stack, "open_uri_page");
             gtk_editable_set_text(GTK_EDITABLE(self->target_url_entry), dto.action_string.c_str());
             gtk_drop_down_set_selected(self->open_in_dropdown, 3);
             break;
         case orion::ProgrammableButtonActionType::run_javascript_code:
             gtk_check_button_set_active(self->show_output_in_sidebar_check_button, FALSE);
-            adw_view_stack_set_visible_child_name(self->view_stack, "run_code_page");
+            gtk_stack_set_visible_child_name(self->view_stack, "run_code_page");
             gtk_text_buffer_set_text(gtk_text_view_get_buffer(self->code_text_view), dto.action_string.c_str(), dto.action_string.length());
             gtk_drop_down_set_selected(self->code_language_dropdown, 0);
             break;
         case orion::ProgrammableButtonActionType::run_javascript_code_open_sidebar:
             gtk_check_button_set_active(self->show_output_in_sidebar_check_button, TRUE);
-            adw_view_stack_set_visible_child_name(self->view_stack, "run_code_page");
+            gtk_stack_set_visible_child_name(self->view_stack, "run_code_page");
             gtk_text_buffer_set_text(gtk_text_view_get_buffer(self->code_text_view), dto.action_string.c_str(), dto.action_string.length());
             gtk_drop_down_set_selected(self->code_language_dropdown, 0);
             break;
@@ -499,21 +500,21 @@ programmable_button_popover_init_from_dto(ProgrammableButtonPopover* self, orion
     auto it = std::find(possible_icon_names.cbegin(), possible_icon_names.cend(), dto.icon_string);
     if(!(it == possible_icon_names.cend()))
     {
-        adw_toggle_group_set_active(self->icon_toggle_group, std::distance(possible_icon_names.cbegin(), it));
+        orion_toggle_group_set_active(self->icon_toggle_group, std::distance(possible_icon_names.cbegin(), it));
     }
     else
     {
         if(dto.icon_string.starts_with("icon:"))
         {
-            guint last_toggle_index = adw_toggle_group_get_n_toggles(self->icon_toggle_group) - 1;
-            AdwToggle* last_toggle = adw_toggle_group_get_toggle(self->icon_toggle_group, last_toggle_index);
+            guint last_toggle_index = orion_toggle_group_get_n_toggles(self->icon_toggle_group) - 1;
+            OrionToggle* last_toggle = orion_toggle_group_get_toggle(self->icon_toggle_group, last_toggle_index);
 
 
-            adw_toggle_group_set_active(self->icon_toggle_group, last_toggle_index);
+            orion_toggle_group_set_active(self->icon_toggle_group, last_toggle_index);
             std::string_view icon_string = dto.icon_string;
             icon_string = icon_string.substr(5, icon_string.length()-1);
 
-            adw_toggle_set_icon_name(last_toggle, icon_string.data()); //guaranteed to be safely null terminated by originating from an std::string
+            orion_toggle_set_icon_name(last_toggle, icon_string.data()); //guaranteed to be safely null terminated by originating from an std::string
         }
         //TODO: FIXME: set the last icon toggle to the correct string
     }

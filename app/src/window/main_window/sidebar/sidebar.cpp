@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include "sidebar.h"
+#include "widget/orion_toggle_group.h"
 
 #include <vector>
 #include <map>
@@ -696,9 +697,9 @@ callback(GtkColumnView* bookmarks_columnview, gpointer user_data){
 */
 
 static void
-on_toggle_group_active_changed(AdwToggleGroup *group, GParamSpec *pspec, Sidebar *self)
+on_toggle_group_active_changed(OrionToggleGroup *group, GParamSpec *pspec, Sidebar *self)
 {
-    guint index = adw_toggle_group_get_active(group);
+    guint index = orion_toggle_group_get_active(group);
     if (index == GTK_INVALID_LIST_POSITION) {
         orion::log_debug("No toggle selected");
         return;
@@ -718,7 +719,7 @@ on_toggle_group_active_changed(AdwToggleGroup *group, GParamSpec *pspec, Sidebar
 
 bool
 get_sidebar_readinglist_show_read(Sidebar* self){
-    guint index = adw_toggle_group_get_active(ADW_TOGGLE_GROUP(reading_list_toggle_group_get_unread_toggle_group(self->reading_list_toggle_group)));
+    guint index = orion_toggle_group_get_active(ORION_TOGGLE_GROUP(reading_list_toggle_group_get_unread_toggle_group(self->reading_list_toggle_group)));
     if (index == GTK_INVALID_LIST_POSITION) {
         orion::log_debug("No toggle selected");
         return true;// What can we do D:

@@ -1,5 +1,4 @@
 using Gtk 4.0;
-using Adw 1;
 
 //TODO: fix the styles to actually look good
 
@@ -45,14 +44,14 @@ template $PrivacyPopover: Popover {
         icon-name:"shield-safe-symbolic";
       }
     }
-    Adw.ToggleGroup content_toggle_group {
+    $OrionToggleGroup content_toggle_group {
       hexpand:true;
       height-request:45;
       notify::active => $on_content_toggle_group_active_changed();
-      Adw.Toggle requests_toggle {
+      $OrionToggle requests_toggle {
         label:_("Blocked Requests: –"); // TODO: wire after implementation
       }
-      Adw.Toggle trackers_toggle {
+      $OrionToggle trackers_toggle {
         label:_("Blocked Trackers: 0"); // updated dynamically
       }
     }

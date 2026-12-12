@@ -1,5 +1,4 @@
 using Gtk 4.0;
-using Adw 1;
 
 //TODO: fix the styles to actually look good
 
@@ -24,7 +23,7 @@ template $ProgrammableButtonPopover: Popover {
       orientation:horizontal;
       halign:fill;
       spacing:10;
-      Adw.ToggleGroup icon_toggle_group {
+      $OrionToggleGroup icon_toggle_group {
         styles [
           "title-2",
         ]
@@ -32,35 +31,35 @@ template $ProgrammableButtonPopover: Popover {
         halign:fill;
         homogeneous:true;
         //toggles are newly set from code, to more easily look up indexes
-        // Adw.Toggle {
+        // $OrionToggle {
         //   label: "❖";
         //   name: "diagonal-square";
         // }
-        // Adw.Toggle {
+        // $OrionToggle {
         //   icon-name:"play-symbolic";
         //   name:"play-symbolic";
         // }
-        // Adw.Toggle {
+        // $OrionToggle {
         //   icon-name:"running-symbolic";
         //   name:"running-symbolic";
         // }
-        // Adw.Toggle {
+        // $OrionToggle {
         //   icon-name:"navigate-symbolic";
         //   name:"navigate-symbolic";
         // }
-        // Adw.Toggle {
+        // $OrionToggle {
         //   icon-name:"shoe-box-symbolic";
         //   name:"shoe-box-symbolic";
         // }
-        // Adw.Toggle {
+        // $OrionToggle {
         //   icon-name:"brain-symbolic";
         //   name:"brain-symbolic";
         // }
-        // Adw.Toggle {
+        // $OrionToggle {
         //   icon-name:"search-folder-symbolic";
         //   name:"search-folder-symbolic";
         // }
-        // Adw.Toggle {
+        // $OrionToggle {
         //   icon-name:"share-symbolic";
         //   name:"share-symbolic";
         // }
@@ -93,12 +92,11 @@ template $ProgrammableButtonPopover: Popover {
         };
       }
     }
-    Adw.InlineViewSwitcher {
+    StackSwitcher {
       stack:view_stack;
-      display-mode:labels;
     }
-    Adw.ViewStack view_stack{
-      Adw.ViewStackPage {
+    Stack view_stack {
+      StackPage {
         title: _("Menu Action");
         name: "menu_action_page";
         child: Box {
@@ -155,7 +153,7 @@ template $ProgrammableButtonPopover: Popover {
           }
         };
       }
-      Adw.ViewStackPage {
+      StackPage {
         title: _("Open URL");
         name: "open_uri_page";
         child: Box {
@@ -193,7 +191,7 @@ template $ProgrammableButtonPopover: Popover {
           }
         };
       }
-      Adw.ViewStackPage {
+      StackPage {
         title: _("Run Code");
         name: "run_code_page";
         child: Box {

@@ -1,4 +1,5 @@
 #include <gtk/gtk.h>
+#include "widget/orion_toggle_group.h"
 
 #include "app.h"
 #include "profiles_icon_selection_box.h"
@@ -9,7 +10,7 @@ struct _ProfilesIconSelectionBox
 {
 	GtkBox parent;
 
-    AdwToggleGroup* toggle_group;
+    OrionToggleGroup* toggle_group;
     GtkLabel* emoji_label;
     GtkEmojiChooser* emoji_chooser;
     GtkMenuButton* emoji_chooser_button;
@@ -27,7 +28,7 @@ profiles_icon_selection_match_circle_icon(ProfilesIconSelectionBox* self, const 
     for(int i = 0; i<8; i++)
     {
         //needs to disable use markup to get back the full source string
-        GtkLabel* label = GTK_LABEL(adw_toggle_get_child(adw_toggle_group_get_toggle(self->toggle_group, i)));
+        GtkLabel* label = GTK_LABEL(orion_toggle_get_child(orion_toggle_group_get_toggle(self->toggle_group, i)));
         const char* label_text = gtk_label_get_label(label);
         if(strcmp(icon, label_text) == 0)
         {
@@ -45,14 +46,14 @@ profiles_icon_selection_set_selection(ProfilesIconSelectionBox* self, const char
     if(orion::text::text_is_emoji(icon, pango_cairo_font_map_get_default()))
     {
         gtk_label_set_text(self->emoji_label, icon);
-        adw_toggle_group_set_active(self->toggle_group, 8);
+        orion_toggle_group_set_active(self->toggle_group, 8);
     }
     else
     {
         uint index = profiles_icon_selection_match_circle_icon(self, icon);
         if(index != UINT_MAX)
         {
-            adw_toggle_group_set_active(self->toggle_group, index);
+            orion_toggle_group_set_active(self->toggle_group, index);
         }
         else
         {
@@ -65,14 +66,14 @@ profiles_icon_selection_set_selection(ProfilesIconSelectionBox* self, const char
 const char*
 profiles_icon_selection_get_current_selection(ProfilesIconSelectionBox* self)
 {
-    guint active_index = adw_toggle_group_get_active(self->toggle_group);
+    guint active_index = orion_toggle_group_get_active(self->toggle_group);
     if(active_index == GTK_INVALID_LIST_POSITION)
     {
         return NULL;
     }
     else
     {
-        GtkLabel* label = GTK_LABEL(adw_toggle_get_child(adw_toggle_group_get_toggle(self->toggle_group, active_index)));
+        GtkLabel* label = GTK_LABEL(orion_toggle_get_child(orion_toggle_group_get_toggle(self->toggle_group, active_index)));
         return gtk_label_get_label(label);
     }
 }
@@ -88,14 +89,14 @@ update_profile_from_id(ProfilesIconSelectionBox* self)
 }
 
 static void
-on_toggle_group_notify_active(AdwToggleGroup* toggle_group, GParamSpec* pspec, gpointer user_data)
+on_toggle_group_notify_active(OrionToggleGroup* toggle_group, GParamSpec* pspec, gpointer user_data)
 {
     ProfilesIconSelectionBox* self = PROFILES_ICON_SELECTION_BOX(user_data);
     update_profile_from_id(self);
 }
 
 static void
-on_emoji_chooser_emoji_picked_bound(AdwToggleGroup* toggle_group, GParamSpec* pspec, gpointer user_data)
+on_emoji_chooser_emoji_picked_bound(OrionToggleGroup* toggle_group, GParamSpec* pspec, gpointer user_data)
 {
     ProfilesIconSelectionBox* self = PROFILES_ICON_SELECTION_BOX(user_data);
     update_profile_from_id(self);

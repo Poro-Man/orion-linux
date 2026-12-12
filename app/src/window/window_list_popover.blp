@@ -1,5 +1,4 @@
 using Gtk 4.0;
-using Adw 1;
 
 
 //TODO: change the view_stack to vhomogeneous: false and find a way for it not to break everything
@@ -63,24 +62,22 @@ template $WindowListPopover: $OrionDialog {
 
       orientation: vertical;
 
-      Adw.ViewSwitcher {
-        policy: wide;
+      StackSwitcher {
         stack: view_stack;
         // margin-start: 64;
         // margin-end: 64;
         hexpand: false;
       }
 
-      Adw.ViewStack view_stack {
+      Stack view_stack {
         vhomogeneous: true;
-        enable-transitions: false;
         height-request: 300;
-        Adw.ViewStackPage {
+        StackPage {
           icon-name: "window-symbolic";
           child: window_page;
         }
 
-        Adw.ViewStackPage {
+        StackPage {
           icon-name: "phonelink-symbolic";
           child: sync_page;
         }

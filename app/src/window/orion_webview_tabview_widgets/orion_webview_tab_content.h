@@ -1,6 +1,7 @@
 #pragma once
 
 #include <gtk/gtk.h>
+#include "widget/orion_bin.h"
 #include <adwaita.h>
 #include <unordered_set>
 #include "app.h"
@@ -10,7 +11,7 @@
 
 #define ORION_WEBVIEW_TAB_CONTENT_TYPE (orion_webview_tab_content_get_type ())
 
-G_DECLARE_FINAL_TYPE(OrionWebviewTabContent, orion_webview_tab_content, ORION, WEBVIEW_TAB_CONTENT, AdwBin)
+G_DECLARE_FINAL_TYPE(OrionWebviewTabContent, orion_webview_tab_content, ORION, WEBVIEW_TAB_CONTENT, OrionBin)
 
 enum class UpdateBackend { no, yes };
 

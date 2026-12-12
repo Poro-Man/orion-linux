@@ -480,7 +480,7 @@ template $HeaderBar : Box {
       // This bin is not strictly necessary and can be removed from the hierarchy (leaving available_box as
       // direct child of toolbar_box). It is kept here just to be able to conveniently move widgets from
       // start_box, middle_box, and end_box to available_box (when needed) without having to deal with indentation.
-      Adw.Bin {
+      $OrionBin {
         visible: false;
         name: "available-toolbar-items-container";
 

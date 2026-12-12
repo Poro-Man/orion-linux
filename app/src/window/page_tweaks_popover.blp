@@ -1,5 +1,4 @@
 using Gtk 4.0;
-using Adw 1;
 using Pango 1.0;
 
 //TODO: fix the styles to actually look good
@@ -187,9 +186,11 @@ template $PageTweaksPopover: $OrionDialog {
           orientation:horizontal;
           spacing:5;
           Button erase_button {
-            Adw.ButtonContent {
-              icon-name:"plus-large-symbolic";
-              label:_("Erase");
+            Box {
+              spacing: 6;
+              halign: center;
+              Image { icon-name: "plus-large-symbolic"; }
+              Label { label: _("Erase"); }
             }
             accessibility {
               label: _("Erase Element");

@@ -1,5 +1,4 @@
 using Gtk 4.0;
-using Adw 1;
 
 //TODO: fix the styles to actually look good
 
@@ -20,34 +19,34 @@ template $SaveWindowPopover: Popover {
       spacing:3;
       margin-start:3;
       margin-end:3;
-      Adw.ToggleGroup icon_toggle_group{
+      $OrionToggleGroup icon_toggle_group{
         hexpand:true;
         homogeneous:true;
-        Adw.Toggle {
+        $OrionToggle {
           icon-name:"window-flat-symbolic";
         }
-        Adw.Toggle {
+        $OrionToggle {
           icon-name:"hand-openyay-symbolic";
         }
-        Adw.Toggle {
+        $OrionToggle {
           icon-name:"bell-outline-symbolic";
         }
-        Adw.Toggle {
+        $OrionToggle {
           icon-name:"search-folder-symbolic"; //TODO: folder-visiting-symbolic is the best we're getting but it looks out of place
         }
-        Adw.Toggle {
+        $OrionToggle {
           icon-name:"flag-outline-thick-symbolic";
         }
-        Adw.Toggle {
+        $OrionToggle {
           icon-name:"heart-outline-thick-symbolic";
         }
-        Adw.Toggle {
+        $OrionToggle {
           icon-name:"diamond-outline-thick-symbolic"; //TODO: is this a good enough replacement?
         }
-        Adw.Toggle {
+        $OrionToggle {
           icon-name:"star-outline-thick-symbolic";
         }
-        Adw.Toggle emoji_toggle {
+        $OrionToggle emoji_toggle {
           label:"🚀";
         }
       }

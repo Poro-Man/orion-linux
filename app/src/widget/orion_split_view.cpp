@@ -376,6 +376,7 @@ struct _OrionOverlaySplitView
     double anim_from;
     gint64 anim_start_us;
     guint tick_id;
+    guint finish_timeout_id;  // ends the slide if no frames come (window not on screen)
 };
 
 G_DEFINE_FINAL_TYPE(OrionOverlaySplitView, orion_overlay_split_view, GTK_TYPE_WIDGET)
@@ -460,6 +461,31 @@ orion_overlay_split_view_size_allocate(GtkWidget* widget, int width, int height,
     }
 }
 
+static void
+osv_stop_animation(OrionOverlaySplitView* self)
+{
+    if (self->tick_id) {
+        gtk_widget_remove_tick_callback(GTK_WIDGET(self), self->tick_id);
+        self->tick_id = 0;
+    }
+    g_clear_handle_id(&self->finish_timeout_id, g_source_remove);
+}
+
+static gboolean
+osv_finish_timeout(gpointer user_data)
+{
+    OrionOverlaySplitView* self = ORION_OVERLAY_SPLIT_VIEW(user_data);
+    self->finish_timeout_id = 0;
+    if (self->tick_id) {
+        gtk_widget_remove_tick_callback(GTK_WIDGET(self), self->tick_id);
+        self->tick_id = 0;
+    }
+    self->progress = self->show_sidebar ? 1.0 : 0.0;
+    osv_update_sidebar_child_visible(self);
+    gtk_widget_queue_resize(GTK_WIDGET(self));
+    return G_SOURCE_REMOVE;
+}
+
 static gboolean
 osv_tick(GtkWidget* widget, GdkFrameClock* clock, gpointer)
 {
@@ -469,6 +495,7 @@ osv_tick(GtkWidget* widget, GdkFrameClock* clock, gpointer)
     if (t >= 1.0) {
         self->progress = target;
         self->tick_id = 0;
+        g_clear_handle_id(&self->finish_timeout_id, g_source_remove);
         osv_update_sidebar_child_visible(self);
         gtk_widget_queue_resize(widget);
         return G_SOURCE_REMOVE;
@@ -490,10 +517,7 @@ osv_animate_to_target(OrionOverlaySplitView* self)
     g_object_get(gtk_widget_get_settings(widget), "gtk-enable-animations", &animate, NULL);
     animate = animate && gtk_widget_get_mapped(widget) && self->sidebar;
 
-    if (self->tick_id) {
-        gtk_widget_remove_tick_callback(widget, self->tick_id);
-        self->tick_id = 0;
-    }
+    osv_stop_animation(self);
     if (!animate || self->progress == target) {
         self->progress = target;
         osv_update_sidebar_child_visible(self);
@@ -507,6 +531,7 @@ osv_animate_to_target(OrionOverlaySplitView* self)
     }
     osv_update_sidebar_child_visible(self);
     self->tick_id = gtk_widget_add_tick_callback(widget, osv_tick, NULL, NULL);
+    self->finish_timeout_id = g_timeout_add(slide_duration_us / 1000 + 100, osv_finish_timeout, self);
 }
 
 // When collapsed, a click outside the shown sidebar hides it.
@@ -570,10 +595,7 @@ static void
 orion_overlay_split_view_dispose(GObject* object)
 {
     OrionOverlaySplitView* self = ORION_OVERLAY_SPLIT_VIEW(object);
-    if (self->tick_id) {
-        gtk_widget_remove_tick_callback(GTK_WIDGET(self), self->tick_id);
-        self->tick_id = 0;
-    }
+    osv_stop_animation(self);
     g_clear_pointer(&self->sidebar, gtk_widget_unparent);
     g_clear_pointer(&self->content, gtk_widget_unparent);
     G_OBJECT_CLASS(orion_overlay_split_view_parent_class)->dispose(object);

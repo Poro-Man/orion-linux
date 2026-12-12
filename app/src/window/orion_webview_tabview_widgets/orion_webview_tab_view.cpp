@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include <gtk/gtk.h>
+#include "widget/orion_bin.h"
 #include <cstring>
 #include <list>
 
@@ -41,7 +42,7 @@ namespace {
 
 struct _OrionWebviewTabView
 {
-	AdwBin parent;
+	OrionBin parent;
 
     //the actual tab view, here as a child because tab view is not derivable
     AdwTabView* tab_view;
@@ -90,8 +91,8 @@ enum {
 
 static GParamSpec* obj_properties[N_PROPS];
 
-// We derive from AdwBin because AdwTabView is final and cannot be derived from.
-G_DEFINE_TYPE(OrionWebviewTabView, orion_webview_tab_view, ADW_TYPE_BIN)
+// We derive from OrionBin because AdwTabView is final and cannot be derived from.
+G_DEFINE_TYPE(OrionWebviewTabView, orion_webview_tab_view, ORION_TYPE_BIN)
 
 // Predeclarations of private methods
 static void
@@ -558,7 +559,7 @@ on_page_selected(AdwTabView* self, GParamSpec* pspec, gpointer user_data)
     }
 
     GtkWidget* child = adw_tab_page_get_child(page);
-    //orion_webview_tab_view_uri_changed(ORION_WEBVIEW_TAB_VIEW(user_data), ADW_BIN(page_content), orion_webview_tab_content_get_uri(page_content));
+    //orion_webview_tab_view_uri_changed(ORION_WEBVIEW_TAB_VIEW(user_data), ORION_BIN(page_content), orion_webview_tab_content_get_uri(page_content));
     OrionWebviewTabView* view = ORION_WEBVIEW_TAB_VIEW(user_data);
     auto& property_bindings = view->cpp_data.page_property_bindings;
     property_bindings.clear();
@@ -2050,7 +2051,7 @@ orion_webview_tab_view_init(OrionWebviewTabView* self)
     g_type_ensure(ORION_WEBVIEW_TAB_CONTENT_TYPE);
 
     self->tab_view = adw_tab_view_new();
-    adw_bin_set_child(ADW_BIN(self), GTK_WIDGET(self->tab_view));
+    orion_bin_set_child(ORION_BIN(self), GTK_WIDGET(self->tab_view));
     adw_tab_view_set_shortcuts(self->tab_view, ADW_TAB_VIEW_SHORTCUT_NONE);
 
     g_signal_connect_data(self->tab_view, "notify::selected-page", G_CALLBACK(on_page_selected), self, NULL, G_CONNECT_AFTER);  

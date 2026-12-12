@@ -57,7 +57,7 @@ template $TabBar : Box {
             position: bottom;
             Box {
               orientation: vertical;
-              Adw.Clamp {
+              $OrionClamp {
                 visible: bind $invert_bool(template.item as <Adw.TabPage>.selected) as <bool>;
                 Picture {
                   styles [
@@ -270,7 +270,7 @@ template $TabBar : Box {
               position: bottom;
               Box {
                 orientation: vertical;
-                Adw.Clamp {
+                $OrionClamp {
                   visible: bind $invert_bool(template.item as <Adw.TabPage>.selected) as <bool>;
                   Picture tab_preview_picture {
                     styles [

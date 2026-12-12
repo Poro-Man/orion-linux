@@ -1,4 +1,5 @@
 #include <gtk/gtk.h>
+#include "widget/orion_bin.h"
 
 #include "app.h"
 #include "extension_popover.h"
@@ -14,7 +15,7 @@
 struct _ExtensionPopover
 {
 	GtkPopover parent;
-    AdwBin* content_bin;
+    OrionBin* content_bin;
 #if defined(ENABLE_WEBKIT) && ENABLE_WEBKIT
     WebKitWebView* content_webview;
 #endif
@@ -49,7 +50,7 @@ extension_popover_attached(GtkWidget* widget)
         
         WebKitWebView* content_webview = WEBKIT_WEB_VIEW(web_view.release());
         self->content_webview = content_webview;
-        adw_bin_set_child(self->content_bin, GTK_WIDGET(self->content_webview));
+        orion_bin_set_child(self->content_bin, GTK_WIDGET(self->content_webview));
 #endif // defined(ENABLE_WEBKIT) && ENABLE_WEBKIT
     });
 }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <gtk/gtk.h>
+#include "widget/orion_bin.h"
 #include <adwaita.h>
 #include "util/click_util.h"
 #include <core/dto/settings_dto.h>
@@ -8,7 +9,7 @@
 
 #define APP_BOOKMARKS_BAR_TYPE (bookmarks_bar_get_type ())
 
-G_DECLARE_FINAL_TYPE(BookmarksBar, bookmarks_bar, APP, BOOKMARKS_BAR, AdwBin)
+G_DECLARE_FINAL_TYPE(BookmarksBar, bookmarks_bar, APP, BOOKMARKS_BAR, OrionBin)
 
 struct BookmarksFoldersStruct;
 

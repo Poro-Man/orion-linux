@@ -37,6 +37,10 @@ add_executable(${APPLICATION_COMMAND}
   src/widget/orion_toolbar_view.cpp
   src/widget/header_bar_util.cpp
   src/widget/orion_split_view.cpp
+  src/widget/orion_bin.cpp
+  src/widget/orion_clamp.cpp
+  src/widget/orion_wrap_box.cpp
+  src/widget/orion_toggle_group.cpp
   src/accel/accel.cpp
   src/util/action_util.cpp
   src/util/dialog_util.cpp
@@ -434,23 +438,15 @@ set(BLUEPRINT_FILES
     src/window/reader_mode_settings_popover.blp
 )
 
-if(LIBADWAITA1_VERSION VERSION_GREATER_EQUAL "1.7")
-   list(APPEND BLUEPRINT_FILES src/window/privacy_popover.blp)
-   list(APPEND BLUEPRINT_FILES src/window/save_window_popover.blp)
-   list(APPEND BLUEPRINT_FILES src/window/customize_toolbar_dialog.blp)
-   list(APPEND BLUEPRINT_FILES src/window/main_window/sidebar/reading_list_toggle_group.blp)
-   list(APPEND BLUEPRINT_FILES src/window/programmable_button_popover.blp)
-   list(APPEND BLUEPRINT_FILES src/window/profiles_icon_selection_box.blp)
-   add_compile_definitions(ENABLE_ADW_17_API)
-else()
-   # Older Adwaita version
-   list(APPEND BLUEPRINT_FILES src/window/privacy_popover.compat.blp)
-   list(APPEND BLUEPRINT_FILES src/window/save_window_popover.compat.blp)
-   list(APPEND BLUEPRINT_FILES src/window/customize_toolbar_dialog.compat.blp)
-   list(APPEND BLUEPRINT_FILES src/window/main_window/sidebar/reading_list_toggle_group.compat.blp)
-   list(APPEND BLUEPRINT_FILES src/window/programmable_button_popover.compat.blp)
-   list(APPEND BLUEPRINT_FILES src/window/profiles_icon_selection_box.compat.blp)
-endif()
+# These used libadwaita 1.7 widgets (toggle groups, wrap box); Orion now has
+# its own, so they no longer need older-libadwaita fallbacks.
+list(APPEND BLUEPRINT_FILES src/window/privacy_popover.blp)
+list(APPEND BLUEPRINT_FILES src/window/save_window_popover.blp)
+list(APPEND BLUEPRINT_FILES src/window/customize_toolbar_dialog.blp)
+list(APPEND BLUEPRINT_FILES src/window/main_window/sidebar/reading_list_toggle_group.blp)
+list(APPEND BLUEPRINT_FILES src/window/programmable_button_popover.blp)
+list(APPEND BLUEPRINT_FILES src/window/profiles_icon_selection_box.blp)
+add_compile_definitions(ENABLE_ADW_17_API)
 
 list(GET BLUEPRINT_FILES 0 MAIN_BLUEPRINT_FILE)
 

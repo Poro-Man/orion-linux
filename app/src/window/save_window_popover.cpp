@@ -1,4 +1,5 @@
 #include <gtk/gtk.h>
+#include "widget/orion_toggle_group.h"
 #include <adwaita.h>
 #include <iostream>
 #include <common/src/log.h>
@@ -18,8 +19,8 @@ struct _SaveWindowPopover
 
 	GtkMenuButton* emoji_chooser_button;
 #ifdef ENABLE_ADW_17_API
-	AdwToggleGroup* icon_toggle_group;
-    AdwToggle* emoji_toggle;
+	OrionToggleGroup* icon_toggle_group;
+    OrionToggle* emoji_toggle;
 #endif
     
 	GtkEntry* name_entry;
@@ -75,8 +76,8 @@ save_window_popover_find_symbolic_icon_index(SaveWindowPopover* self, const char
     for(guint i = 0; i<global_emoji_icon_toggle_index; i++)
     {
         //needs to disable use markup to get back the full source string
-        AdwToggle* toggle = adw_toggle_group_get_toggle(self->icon_toggle_group, i);
-        const char* toggle_icon_name = adw_toggle_get_icon_name(toggle);
+        OrionToggle* toggle = orion_toggle_group_get_toggle(self->icon_toggle_group, i);
+        const char* toggle_icon_name = orion_toggle_get_icon_name(toggle);
         if(strcmp(icon_name, toggle_icon_name) == 0) return i;
     }
     return UINT_MAX;
@@ -92,9 +93,9 @@ get_emoji_chooser_button_sensitivity(SaveWindowPopover* popover, guint index)
 }
 
 static void
-on_emoji_picked(AdwToggle* toggle, gchar* emoji, GtkEmojiChooser* emoji_chooser)
+on_emoji_picked(OrionToggle* toggle, gchar* emoji, GtkEmojiChooser* emoji_chooser)
 {
-    adw_toggle_set_label(toggle, emoji); //TODO: more functionality here
+    orion_toggle_set_label(toggle, emoji); //TODO: more functionality here
 }
 
 void
@@ -102,14 +103,14 @@ save_window_popover_set_icon_name(SaveWindowPopover* self, const char* icon_name
 {
     if (orion::text::text_is_emoji(icon_name, pango_cairo_font_map_get_default()))
     {
-        adw_toggle_set_label(self->emoji_toggle, icon_name);
-        adw_toggle_group_set_active(self->icon_toggle_group, global_emoji_icon_toggle_index);
+        orion_toggle_set_label(self->emoji_toggle, icon_name);
+        orion_toggle_group_set_active(self->icon_toggle_group, global_emoji_icon_toggle_index);
     }
     else
     {
         uint index = save_window_popover_find_symbolic_icon_index(self, icon_name);
         if (index != UINT_MAX) {
-            adw_toggle_group_set_active(self->icon_toggle_group, index);
+            orion_toggle_group_set_active(self->icon_toggle_group, index);
         } else {
             orion::log_error("save_window_popover_set_icon_name: could not match icon to any possible selection: icon_name='%s'", icon_name);
         }
@@ -119,18 +120,18 @@ save_window_popover_set_icon_name(SaveWindowPopover* self, const char* icon_name
 const char*
 save_window_popover_get_icon_name(SaveWindowPopover* self)
 {
-    guint active_index = adw_toggle_group_get_active(self->icon_toggle_group);
+    guint active_index = orion_toggle_group_get_active(self->icon_toggle_group);
     if (active_index == GTK_INVALID_LIST_POSITION) return NULL;
 
-    AdwToggle* toggle = adw_toggle_group_get_toggle(self->icon_toggle_group, active_index);
+    OrionToggle* toggle = orion_toggle_group_get_toggle(self->icon_toggle_group, active_index);
     
-    if (active_index == adw_toggle_group_get_n_toggles(self->icon_toggle_group)-1) {
+    if (active_index == orion_toggle_group_get_n_toggles(self->icon_toggle_group)-1) {
         // emoji
-        return adw_toggle_get_label(toggle);
+        return orion_toggle_get_label(toggle);
     }
     else
     {
-        return adw_toggle_get_icon_name(toggle);
+        return orion_toggle_get_icon_name(toggle);
     }
 }
 #endif // ENABLE_ADW_17_API

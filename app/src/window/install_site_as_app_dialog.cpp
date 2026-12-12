@@ -1,4 +1,5 @@
 #include <gdk/gdk.h>
+#include "widget/orion_toggle_group.h"
 
 #include "../app.h"
 #include "install_site_as_app_dialog.h"
@@ -51,19 +52,19 @@ install_site_as_app_dialog_init(InstallSiteAsAppDialog* self)
 	gtk_widget_init_template(GTK_WIDGET(self));
 
 #ifdef ENABLE_ADW_17_API
-    GtkWidget* toggle_group = adw_toggle_group_new();
+    GtkWidget* toggle_group = orion_toggle_group_new();
 
-    AdwToggle* toggle0 = adw_toggle_new();
-    adw_toggle_set_label(toggle0, _("Desktop"));
-    adw_toggle_group_add(ADW_TOGGLE_GROUP(toggle_group), toggle0);
+    OrionToggle* toggle0 = orion_toggle_new();
+    orion_toggle_set_label(toggle0, _("Desktop"));
+    orion_toggle_group_add(ORION_TOGGLE_GROUP(toggle_group), toggle0);
 
-    AdwToggle* toggle1 = adw_toggle_new();
-    adw_toggle_set_label(toggle1, _("Mobile"));
-    adw_toggle_group_add(ADW_TOGGLE_GROUP(toggle_group), toggle1);
+    OrionToggle* toggle1 = orion_toggle_new();
+    orion_toggle_set_label(toggle1, _("Mobile"));
+    orion_toggle_group_add(ORION_TOGGLE_GROUP(toggle_group), toggle1);
     
     gtk_grid_attach(self->grid, toggle_group, 0, 1, 1, 1);
 #else // ENABLE_ADW_17_API
-    GtkWidget* label = gtk_label_new(_("Here belongs an AdwToggleGroup, removed for compatibility reasons because your libadwaita is older than 1.7"));
+    GtkWidget* label = gtk_label_new(_("Here belongs an OrionToggleGroup, removed for compatibility reasons because your libadwaita is older than 1.7"));
     gtk_label_set_wrap(GTK_LABEL(label), TRUE);
     gtk_label_set_max_width_chars(GTK_LABEL(label), 20);
     gtk_grid_attach(self->grid, label, 0, 1, 1, 1);

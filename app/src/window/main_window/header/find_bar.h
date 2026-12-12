@@ -1,12 +1,13 @@
 #pragma once
 
 #include <gtk/gtk.h>
+#include "widget/orion_bin.h"
 #include <adwaita.h>
 #include <string>
 
 #define APP_FIND_BAR_TYPE (find_bar_get_type ())
 
-G_DECLARE_FINAL_TYPE(FindBar, find_bar, APP, FIND_BAR, AdwBin)
+G_DECLARE_FINAL_TYPE(FindBar, find_bar, APP, FIND_BAR, OrionBin)
 
 void find_bar_focus_entry(FindBar* self);
 void find_bar_refresh_search(FindBar* self);

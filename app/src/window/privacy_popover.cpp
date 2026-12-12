@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include <gtk/gtk.h>
+#include "widget/orion_toggle_group.h"
 
 #include "app.h"
 #include "privacy_popover.h"
@@ -29,9 +30,9 @@ struct _PrivacyPopover
 #ifdef ENABLE_ADW_17_API
     GtkImage* website_icon;
     GtkLabel* website_label;
-    AdwToggleGroup* content_toggle_group;
-    AdwToggle* requests_toggle;
-    AdwToggle* trackers_toggle;
+    OrionToggleGroup* content_toggle_group;
+    OrionToggle* requests_toggle;
+    OrionToggle* trackers_toggle;
     GtkListBox* content_list_box;
 
     std::vector<std::string> tracker_domains;
@@ -213,7 +214,7 @@ render_active_report(PrivacyPopover* self)
 {
     clear_content_list(self);
 
-    if (adw_toggle_group_get_active(self->content_toggle_group) != 1) {
+    if (orion_toggle_group_get_active(self->content_toggle_group) != 1) {
         append_content_list_label(self, _("Blocked request details are not available yet."));
         return;
     }
@@ -241,12 +242,12 @@ update_tracker_toggle_label(PrivacyPopover* self)
 {
     const int count = static_cast<int>(self->tracker_domains.size());
     std::string text = orion::text::translatef("Blocked Trackers: %1$d", count);
-    adw_toggle_set_label(self->trackers_toggle, text.c_str());
+    orion_toggle_set_label(self->trackers_toggle, text.c_str());
 }
 
 static void
 on_content_toggle_group_active_changed(
-    AdwToggleGroup*, GParamSpec*, PrivacyPopover* self)
+    OrionToggleGroup*, GParamSpec*, PrivacyPopover* self)
 {
     render_active_report(self);
 }
@@ -370,7 +371,7 @@ privacy_popover_new()
     
     // Select trackers toggle by default for the time being until
     // blocked requests toggle is implemeted
-    adw_toggle_group_set_active(self->content_toggle_group, 1);
+    orion_toggle_group_set_active(self->content_toggle_group, 1);
 
     return GTK_POPOVER(self);
 }
@@ -431,7 +432,7 @@ privacy_popover_refresh(PrivacyPopover* self, MainWindow* main_window)
     }
 
     self->tracker_summary_loading = true;
-    adw_toggle_set_label(self->trackers_toggle, _("Loading trackers…"));
+    orion_toggle_set_label(self->trackers_toggle, _("Loading trackers…"));
     render_active_report(self);
 
     auto* request = new TrackerSummaryRequest {

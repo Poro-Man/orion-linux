@@ -1,14 +1,13 @@
 using Gtk 4.0;
-using Adw 1;
 
 template $ReadingListToggleGroup: Box {
-  Adw.ToggleGroup toggle_group{
+  $OrionToggleGroup toggle_group{
     hexpand:true;
     homogeneous:true;
-    Adw.Toggle {
+    $OrionToggle {
       label: _("All");
     }
-    Adw.Toggle {
+    $OrionToggle {
       label: _("Unread");
     }
   }

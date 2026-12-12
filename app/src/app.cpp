@@ -46,6 +46,10 @@
 #include "widget/orion_dialog.h"
 #include "widget/orion_toolbar_view.h"
 #include "widget/orion_split_view.h"
+#include "widget/orion_bin.h"
+#include "widget/orion_clamp.h"
+#include "widget/orion_wrap_box.h"
+#include "widget/orion_toggle_group.h"
 #include "content_block/filter_store.h"
 #include "content_block/embedded_filter_lists.h"
 #include "window/orion_webview_tabview_widgets/scripts/certificate_warning_scripts.h"
@@ -1589,6 +1593,11 @@ orion_app_startup(OrionApp* self)
     g_type_ensure(ORION_TYPE_NAVIGATION_PAGE);
     g_type_ensure(ORION_TYPE_NAVIGATION_SPLIT_VIEW);
     g_type_ensure(ORION_TYPE_OVERLAY_SPLIT_VIEW);
+    g_type_ensure(ORION_TYPE_BIN);
+    g_type_ensure(ORION_TYPE_CLAMP);
+    g_type_ensure(ORION_TYPE_WRAP_BOX);
+    g_type_ensure(ORION_TYPE_TOGGLE);
+    g_type_ensure(ORION_TYPE_TOGGLE_GROUP);
 
     orion_app_setup_profile_observer(self);
 

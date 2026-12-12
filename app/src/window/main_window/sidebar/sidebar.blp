@@ -82,11 +82,10 @@ template $Sidebar: Box {
               vscrollbar-policy: never;
               propagate-natural-width: true;
               /*
-              Adw.ViewSwitcher {
+              StackSwitcher {
                 stack: tabs_view_stack;
                 hexpand: false;
                 halign: center;
-                policy: wide;
                 styles ["view-switcher"]
               }*/
               ListView windows_list_view {
@@ -227,7 +226,7 @@ template $Sidebar: Box {
                       position: bottom;
                       Box {
                         orientation: vertical;
-                        Adw.Clamp {
+                        $OrionClamp {
                           visible: bind $invert_bool(template.item as <Adw.TabPage>.selected) as <bool>;
                           Picture {
                             styles [
@@ -406,7 +405,7 @@ template $Sidebar: Box {
                         position: right;
                         Box {
                           orientation: vertical;
-                          Adw.Clamp {
+                          $OrionClamp {
                             visible: bind $invert_bool(template.item as <Adw.TabPage>.selected) as <bool>;
                             Picture {
                               styles [

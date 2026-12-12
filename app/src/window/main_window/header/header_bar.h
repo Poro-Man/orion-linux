@@ -1,13 +1,14 @@
 #pragma once
 
 #include <gtk/gtk.h>
+#include "widget/orion_bin.h"
 #include <adwaita.h>
 
 #include "window/main_window/header/tab_bar.h"
 
 #define APP_HEADER_BAR_TYPE (header_bar_get_type ())
 
-// Use GtkBox instead of AdwBin just because of an issue with
+// Use GtkBox instead of OrionBin just because of an issue with
 // disposing the template by calling gtk_widget_dispose_template
 G_DECLARE_FINAL_TYPE(HeaderBar, header_bar, APP, HEADER_BAR, GtkBox)
 

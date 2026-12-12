@@ -1,7 +1,6 @@
 
 
 using Gtk 4.0;
-using Adw 1;
 
 //TODO: fix the styles to actually look good
 
@@ -57,32 +56,32 @@ template $ReaderModeSettingsPopover: Popover {
     }
 
     Box {
-      Adw.ToggleGroup background_type_toggle_group {
+      $OrionToggleGroup background_type_toggle_group {
         styles [
           "background-toggles"
         ]
-        Adw.Toggle {
+        $OrionToggle {
           child: Box{
             styles ["white"]
             halign: center;
             valign: center;
           };
         }
-        Adw.Toggle {
+        $OrionToggle {
           child: Box{
             styles ["sepia"]
             halign: center;
             valign: center;
           };
         }
-        Adw.Toggle {
+        $OrionToggle {
           child: Box{
             styles ["gray"]
             halign: center;
             valign: center;
           };
         }
-        Adw.Toggle {
+        $OrionToggle {
           child: Box{
             styles ["night"]
             halign: center;
@@ -135,11 +134,11 @@ template $ReaderModeSettingsPopover: Popover {
       hexpand:true;
     }
 
-    Adw.ToggleGroup text_justify_toggle_group {
-      Adw.Toggle {
+    $OrionToggleGroup text_justify_toggle_group {
+      $OrionToggle {
         icon-name: "text-justify-left";
       }
-      Adw.Toggle {
+      $OrionToggle {
         icon-name: "text-justify-fill";
       }
       notify::active => $on_text_justify_toggle_group_changed();
@@ -150,11 +149,11 @@ template $ReaderModeSettingsPopover: Popover {
       hexpand:true;
     }
 
-    Adw.ToggleGroup border_shadow_toggle_group {
-      Adw.Toggle { //off
+    $OrionToggleGroup border_shadow_toggle_group {
+      $OrionToggle { //off
         icon-name: "box-outline";
       }
-      Adw.Toggle { //on
+      $OrionToggle { //on
         icon-name: "box-outline-filled";
       }
       notify::active => $on_border_shadow_toggle_group_changed();

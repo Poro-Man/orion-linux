@@ -1,5 +1,4 @@
 using Gtk 4.0;
-using Adw 1;
 
 template $ExtensionPopover: Popover {
   width-request: 500;
@@ -8,7 +7,7 @@ template $ExtensionPopover: Popover {
   Box {
     orientation: vertical;
 
-    Adw.Bin content_bin {
+    $OrionBin content_bin {
       hexpand: true;
       vexpand: true;
     }

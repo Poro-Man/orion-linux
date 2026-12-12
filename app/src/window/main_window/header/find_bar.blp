@@ -1,5 +1,4 @@
 using Gtk 4.0;
-using Adw 1;
 
 menu find_bar_option_menu {
   section {
@@ -29,7 +28,7 @@ menu find_bar_option_menu {
   }
 }
 
-template $FindBar: Adw.Bin {
+template $FindBar: $OrionBin {
   name: "find-bar";
   visible: false;
 

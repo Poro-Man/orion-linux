@@ -1,4 +1,5 @@
 #include "tab_switcher.h"
+#include "widget/orion_bin.h"
 
 #include <common/src/log.h>
 #include <core/core_api.h>
@@ -47,7 +48,7 @@ namespace {
 
 struct _TabSwitcher
 {
-    AdwBin parent_type;
+    OrionBin parent_type;
 
     TabSwitcherCppWrapper cpp_wrapper;
 
@@ -58,7 +59,7 @@ struct _TabSwitcher
     bool right_ctrl_pressed;
 };
 
-G_DEFINE_TYPE(TabSwitcher, tab_switcher, ADW_TYPE_BIN)
+G_DEFINE_TYPE(TabSwitcher, tab_switcher, ORION_TYPE_BIN)
 
 static void
 on_pages_items_changed(GListModel* pages, guint pos, guint removed, guint added, gpointer user_data)

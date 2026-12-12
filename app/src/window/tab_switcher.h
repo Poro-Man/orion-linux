@@ -1,11 +1,12 @@
 #pragma once
 
 #include <gtk/gtk.h>
+#include "widget/orion_bin.h"
 #include <adwaita.h>
 
 #define APP_TAB_SWITCHER_TYPE (tab_switcher_get_type ())
 
-G_DECLARE_FINAL_TYPE(TabSwitcher, tab_switcher, APP, TAB_SWITCHER, AdwBin)
+G_DECLARE_FINAL_TYPE(TabSwitcher, tab_switcher, APP, TAB_SWITCHER, OrionBin)
 
 void tab_switcher_set_tab_view(TabSwitcher* self, AdwTabView* tab_view);
 

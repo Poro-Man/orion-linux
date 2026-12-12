@@ -1,4 +1,5 @@
 #include "url_image.h"
+#include "widget/orion_bin.h"
 #include "util/ref_util.h"
 #include "common/src/memory.h"
 #include <libsoup/soup.h>
@@ -88,12 +89,12 @@ void load_image_from_url(GtkImage* image, const char* url)
 }
 
 struct _UrlImage {
-    AdwBin parent_instance;
+    OrionBin parent_instance;
     char  *url;
     GtkImage *image;
 };
 
-G_DEFINE_TYPE (UrlImage, url_image, ADW_TYPE_BIN)
+G_DEFINE_TYPE (UrlImage, url_image, ORION_TYPE_BIN)
 
 enum {
     PROP_0,
@@ -189,5 +190,5 @@ static void
 url_image_init(UrlImage* self)
 {
     self->image = GTK_IMAGE (gtk_image_new ());
-    adw_bin_set_child (ADW_BIN (self), GTK_WIDGET (self->image));
+    orion_bin_set_child (ORION_BIN (self), GTK_WIDGET (self->image));
 }

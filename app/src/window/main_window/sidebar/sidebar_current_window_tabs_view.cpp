@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include "sidebar_current_window_tabs_view.h"
+#include "widget/orion_clamp.h"
 #include "window/main_window/main_window.h"
 #include "data_item/window_item.h"
 #include "window/window_list_box.h"
@@ -648,7 +649,7 @@ on_tab_event_controller_motion_enter(GtkListItem* item)
                         GtkWidget* inner_box = gtk_popover_get_child(popover);
                         g_return_if_fail(GTK_IS_BOX(inner_box));
                         GtkWidget* clamp = gtk_widget_get_first_child(inner_box);
-                        g_return_if_fail(ADW_IS_CLAMP(clamp));
+                        g_return_if_fail(ORION_IS_CLAMP(clamp));
                         GtkPicture* picture = GTK_PICTURE(gtk_widget_get_first_child(clamp));
                         g_return_if_fail(GTK_IS_PICTURE(picture));
                         if(!(image_data.size()))
