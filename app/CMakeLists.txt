@@ -41,6 +41,8 @@ add_executable(${APPLICATION_COMMAND}
   src/widget/orion_clamp.cpp
   src/widget/orion_wrap_box.cpp
   src/widget/orion_toggle_group.cpp
+  src/widget/orion_tab_view.cpp
+  src/widget/orion_tab_overview.cpp
   src/accel/accel.cpp
   src/util/action_util.cpp
   src/util/dialog_util.cpp

@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include "action.h"
+#include "widget/orion_tab_overview.h"
 #include "widget/orion_split_view.h"
 #include "widget/orion_alert_dialog.h"
 #include "widget/orion_dialog.h"
@@ -530,13 +531,13 @@ suspend_tabs_internal(MainWindow* win, const std::vector<TabId>& tab_ids)
                 });
             }
 
-            AdwTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
+            OrionTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
         
-            int len = adw_tab_view_get_n_pages(view);
+            int len = orion_tab_view_get_n_pages(view);
             for(int i = 0; i<len; i++)
             {
-                AdwTabPage* page = adw_tab_view_get_nth_page(view, i);
-                OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+                OrionTabPage* page = orion_tab_view_get_nth_page(view, i);
+                OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
                 TabId tab_id = orion_webview_tab_container_get_id(container);
                 if(suspended_ids.find(tab_id) != suspended_ids.end())
                 {
@@ -1119,10 +1120,10 @@ void
 close_current_tab(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-    AdwTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
-    AdwTabPage* page = adw_tab_view_get_selected_page(view);
+    OrionTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
+    OrionTabPage* page = orion_tab_view_get_selected_page(view);
     if(!page) return;
-    adw_tab_view_close_page(view, page);
+    orion_tab_view_close_page(view, page);
 }
 
 void
@@ -2556,7 +2557,7 @@ stop(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 
     main_window_stop_loading_current_tab(win);
 
-    // When AdwTabOverview is open and user presses Escape, we want to close it
+    // When OrionTabOverview is open and user presses Escape, we want to close it
     main_window_hide_tab_overview(win);
     // forced to put this here because the global accel consumes all Escape keypresses seemingly
     // seems like gtk_application_set_accels_for_action just puts a capture phase GtkShortcutController on every GtkApplicationWindow
@@ -2716,13 +2717,13 @@ home(GSimpleAction* self, GVariant* parameter, gpointer user_data)
             MainWindow* win = MAIN_WINDOW(win_strong.get());
 
             OrionWebviewTabView* tab_view = main_window_get_webview_tab_view(win);
-            AdwTabView* adw_tab_view = orion_webview_tab_view_get_actual_view(tab_view);
-            AdwTabPage* page = adw_tab_view_get_selected_page(adw_tab_view);
+            OrionTabView* adw_tab_view = orion_webview_tab_view_get_actual_view(tab_view);
+            OrionTabPage* page = orion_tab_view_get_selected_page(adw_tab_view);
             if (!page) {
                 log_warning("home: no selected tab page");
                 return;
             }
-            OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+            OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
             OrionWebviewTabContent* content = orion_webview_tab_container_get_content(container);
             if(content)
             {
@@ -3359,13 +3360,13 @@ void
 pin_current_tab(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-    AdwTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
-    AdwTabPage* page = adw_tab_view_get_selected_page(view);
-    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+    OrionTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
+    OrionTabPage* page = orion_tab_view_get_selected_page(view);
+    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
     orion::UpdateTabQuery query{};
     query.id = orion_webview_tab_container_get_id(container);
     query.window_id = main_window_get_window_id(win);
-    query.is_pinned = !adw_tab_page_get_pinned(page);
+    query.is_pinned = !orion_tab_page_get_pinned(page);
     query.update_is_pinned = true;
     global_core_api->update_tab(query, [](orion::Error err){VERIFY_LOG(err);});
 }
@@ -4199,9 +4200,9 @@ void
 duplicate_current_tab(GSimpleAction* self, GVariant* parameter, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-    AdwTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
-    AdwTabPage* page = adw_tab_view_get_selected_page(view);
-    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+    OrionTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
+    OrionTabPage* page = orion_tab_view_get_selected_page(view);
+    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
     orion::TabId tab_id = orion_webview_tab_container_get_id(container);
 
     orion::DuplicateTabQuery query{};
@@ -4356,9 +4357,9 @@ close_tab(GSimpleAction* self, GVariant* parameter, gpointer user_data)
     // the same last-tab logic runs (new tab or close window). Otherwise
     // fall back to backend deletion.
     OrionWebviewTabView* view = main_window_get_webview_tab_view(win);
-    AdwTabPage* page = orion_webview_tab_view_get_page_with_tab_id(view, id);
+    OrionTabPage* page = orion_webview_tab_view_get_page_with_tab_id(view, id);
     if (page) {
-        adw_tab_view_close_page(orion_webview_tab_view_get_actual_view(view), page);
+        orion_tab_view_close_page(orion_webview_tab_view_get_actual_view(view), page);
         return;
     }
     ProfileId profile_id = main_window_get_current_profile_id(win);
@@ -4372,9 +4373,9 @@ close_tab_tree(GSimpleAction* self, GVariant* parameter, gpointer user_data)
     MainWindow* win = MAIN_WINDOW(user_data);
     TabId id{g_variant_get_int64(parameter)};
     OrionWebviewTabView* view = main_window_get_webview_tab_view(win);
-    AdwTabPage* page = orion_webview_tab_view_get_page_with_tab_id(view, id);
+    OrionTabPage* page = orion_webview_tab_view_get_page_with_tab_id(view, id);
     if (page) {
-        adw_tab_view_close_page(orion_webview_tab_view_get_actual_view(view), page);
+        orion_tab_view_close_page(orion_webview_tab_view_get_actual_view(view), page);
         return;
     }
     ProfileId profile_id = main_window_get_current_profile_id(win);
@@ -4440,12 +4441,12 @@ mute_other_tabs_internal(MainWindow* win, TabId tab_id)
     OtherTabsAudioState audio_state = main_window_get_other_tabs_audio_state(win, tab_id);
     gboolean should_mute = audio_state.any_playing_unmuted || !audio_state.any_playing;
 
-    AdwTabView* tab_view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
-    int n_pages = adw_tab_view_get_n_pages(tab_view);
+    OrionTabView* tab_view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
+    int n_pages = orion_tab_view_get_n_pages(tab_view);
     for(int i = 0; i < n_pages; i++)
     {
-        AdwTabPage* page = adw_tab_view_get_nth_page(tab_view, i);
-        OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+        OrionTabPage* page = orion_tab_view_get_nth_page(tab_view, i);
+        OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
         // only touch tabs that are actually producing audio, so silent tabs never
         // pick up a stray muted state (which would otherwise surface their audio icon)
         if(orion_webview_tab_container_get_id(container).value != tab_id.value
@@ -7445,8 +7446,8 @@ run_javascript_code(GSimpleAction* self, GVariant* parameter, gpointer user_data
     MainWindow* win = MAIN_WINDOW(user_data);
 
     OrionWebviewTabView* view = main_window_get_webview_tab_view(win);
-    AdwTabPage* page = orion_webview_tab_view_get_selected_page(view);
-    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+    OrionTabPage* page = orion_webview_tab_view_get_selected_page(view);
+    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
     OrionWebviewTabContent* content = orion_webview_tab_container_get_content(container);
     if(!content) return;
 

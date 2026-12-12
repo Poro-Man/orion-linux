@@ -50,6 +50,7 @@
 #include "widget/orion_clamp.h"
 #include "widget/orion_wrap_box.h"
 #include "widget/orion_toggle_group.h"
+#include "widget/orion_tab_overview.h"
 #include "content_block/filter_store.h"
 #include "content_block/embedded_filter_lists.h"
 #include "window/orion_webview_tabview_widgets/scripts/certificate_warning_scripts.h"
@@ -1598,6 +1599,9 @@ orion_app_startup(OrionApp* self)
     g_type_ensure(ORION_TYPE_WRAP_BOX);
     g_type_ensure(ORION_TYPE_TOGGLE);
     g_type_ensure(ORION_TYPE_TOGGLE_GROUP);
+    g_type_ensure(ORION_TYPE_TAB_PAGE);
+    g_type_ensure(ORION_TYPE_TAB_VIEW);
+    g_type_ensure(ORION_TYPE_TAB_OVERVIEW);
 
     orion_app_setup_profile_observer(self);
 

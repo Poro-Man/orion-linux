@@ -2,6 +2,7 @@
 #define ENABLE_TAB_DEBUG_INFO !NDEBUG && 0
 
 #include <cmath>
+#include "widget/orion_tab_view.h"
 
 #include <common/src/defer.h>
 #include <core/settings.h>
@@ -61,7 +62,7 @@ G_DEFINE_TYPE(TabBar, tab_bar, GTK_TYPE_BOX)
 static void tab_bar_update_tab_width(TabBar* tab_bar);
 
 static void
-on_filter_item_notify_pinned(AdwTabPage* page, GParamSpec* pspec, gpointer user_data)
+on_filter_item_notify_pinned(OrionTabPage* page, GParamSpec* pspec, gpointer user_data)
 {
     GtkFilter* filter = GTK_FILTER(user_data);
     gtk_filter_changed(filter, GTK_FILTER_CHANGE_DIFFERENT);
@@ -72,7 +73,7 @@ pinned_filter_func(gpointer item, gpointer user_data)
 {
     g_signal_handlers_disconnect_by_data(item, user_data);
     g_signal_connect_object(item, "notify::pinned", G_CALLBACK(on_filter_item_notify_pinned), user_data, G_CONNECT_DEFAULT);
-    return adw_tab_page_get_pinned(ADW_TAB_PAGE(item));
+    return orion_tab_page_get_pinned(ORION_TAB_PAGE(item));
 }
 
 static gboolean
@@ -80,7 +81,7 @@ unpinned_filter_func(gpointer item, gpointer user_data)
 {
     g_signal_handlers_disconnect_by_data(item, user_data);
     g_signal_connect_object(item, "notify::pinned", G_CALLBACK(on_filter_item_notify_pinned), user_data, G_CONNECT_DEFAULT);
-    return !adw_tab_page_get_pinned(ADW_TAB_PAGE(item));
+    return !orion_tab_page_get_pinned(ORION_TAB_PAGE(item));
 }
 
 static void
@@ -172,9 +173,9 @@ tab_bar_set_tab_view(TabBar* self, OrionWebviewTabView* tab_view)
         tab_bar_unbind_tab_view(self);
         //TODO: unbind old
         self->tab_view = tab_view;
-        AdwTabView* view = orion_webview_tab_view_get_actual_view(tab_view);
+        OrionTabView* view = orion_webview_tab_view_get_actual_view(tab_view);
 
-        OrionFilterSelectionModel* pinned_model = orion_filter_selection_model_new(GTK_SELECTION_MODEL(adw_tab_view_get_pages(view)));
+        OrionFilterSelectionModel* pinned_model = orion_filter_selection_model_new(GTK_SELECTION_MODEL(orion_tab_view_get_pages(view)));
         GtkCustomFilter* pinned_filter = gtk_custom_filter_new(NULL, NULL, NULL);
         defer([pinned_filter]{ g_object_unref(pinned_filter); });
         gtk_custom_filter_set_filter_func(pinned_filter, pinned_filter_func, pinned_filter, NULL);
@@ -182,7 +183,7 @@ tab_bar_set_tab_view(TabBar* self, OrionWebviewTabView* tab_view)
         gtk_list_view_set_model(self->pinned_view, GTK_SELECTION_MODEL(pinned_model));
 
         
-        OrionFilterSelectionModel* unpinned_model = orion_filter_selection_model_new(GTK_SELECTION_MODEL(adw_tab_view_get_pages(view)));
+        OrionFilterSelectionModel* unpinned_model = orion_filter_selection_model_new(GTK_SELECTION_MODEL(orion_tab_view_get_pages(view)));
         GtkCustomFilter* unpinned_filter = gtk_custom_filter_new(NULL, NULL, NULL);
         defer([unpinned_filter]{ g_object_unref(unpinned_filter); });
         gtk_custom_filter_set_filter_func(unpinned_filter, unpinned_filter_func, unpinned_filter, NULL);
@@ -336,8 +337,8 @@ int64_target_from_id(GtkListItem* item, int64_t id)
 static gchar*
 tab_debug_info(GtkListItem* item, double seq_num)
 {
-    AdwTabPage* adw_tab_page = ADW_TAB_PAGE(gtk_list_item_get_item(item));
-    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(adw_tab_page));
+    OrionTabPage* adw_tab_page = ORION_TAB_PAGE(gtk_list_item_get_item(item));
+    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(adw_tab_page));
     orion::TabId tab_id = orion_webview_tab_container_get_id(container);
     std::string id_str = "[" + std::to_string(tab_id.value) + "; " + std::to_string(seq_num) + "]";
     return g_strdup(id_str.c_str());
@@ -362,8 +363,8 @@ on_tab_middle_released(GtkGestureClick* self, gint n_press, gdouble x, gdouble y
     MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(row));
     if(!win) return;
     GtkListItem* item = GTK_LIST_ITEM(user_data);
-    AdwTabPage* page = ADW_TAB_PAGE(gtk_list_item_get_item(item));
-    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+    OrionTabPage* page = ORION_TAB_PAGE(gtk_list_item_get_item(item));
+    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
 
     GAction* close_tab_action = g_action_map_lookup_action(G_ACTION_MAP(win), "close-tab");
     g_return_if_fail(close_tab_action);
@@ -394,8 +395,8 @@ static void
 on_tab_audio_button_clicked(GtkButton* button, gpointer user_data)
 {
     GtkListItem* item = GTK_LIST_ITEM(user_data);
-    AdwTabPage* page = ADW_TAB_PAGE(gtk_list_item_get_item(item));
-    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+    OrionTabPage* page = ORION_TAB_PAGE(gtk_list_item_get_item(item));
+    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
     orion_webview_tab_container_set_is_muted(container, !orion_webview_tab_container_get_is_muted(container));
 }
 
@@ -406,8 +407,8 @@ on_tab_secondary_released(GtkGestureClick* self, gint n_press, gdouble x, gdoubl
     MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(row));
     if(!win) return;
     GtkListItem* item = GTK_LIST_ITEM(user_data);
-    AdwTabPage* page = ADW_TAB_PAGE(gtk_list_item_get_item(item));
-    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+    OrionTabPage* page = ORION_TAB_PAGE(gtk_list_item_get_item(item));
+    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
 
 
     orion::GetOtherTabIdsQuery other_tab_ids_query{};
@@ -429,10 +430,10 @@ on_tab_secondary_released(GtkGestureClick* self, gint n_press, gdouble x, gdoubl
 
         auto tab_page_strong = tab_page_weak.lock();
         if (!tab_page_strong) return;
-        AdwTabPage* tab_page = ADW_TAB_PAGE(tab_page_strong.get());
+        OrionTabPage* tab_page = ORION_TAB_PAGE(tab_page_strong.get());
 
         OrionWebviewTabView* orion_webview_tab_view = main_window_get_webview_tab_view(win);
-        AdwTabView* tab_view = orion_webview_tab_view_get_actual_view(orion_webview_tab_view);
+        OrionTabView* tab_view = orion_webview_tab_view_get_actual_view(orion_webview_tab_view);
 
         // create menu on the heap and do not unref it until inside the async callback
         GMenu* menu = g_menu_new();
@@ -501,8 +502,8 @@ on_preview_picture_map(GtkPicture* picture, GtkListItem* item)
         MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(gtk_list_item_get_child(item)));
         orion::ProfileId profile_id = main_window_get_current_profile_id(win);
 
-        AdwTabPage* page = ADW_TAB_PAGE(gtk_list_item_get_item(item));
-        OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+        OrionTabPage* page = ORION_TAB_PAGE(gtk_list_item_get_item(item));
+        OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
         orion::TabId id = orion_webview_tab_container_get_id(container);
 
         orion::gtk::WeakRefWrapper picture_weak(picture);

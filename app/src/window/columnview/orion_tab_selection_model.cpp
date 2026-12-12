@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include <gtk/gtk.h>
+#include "widget/orion_tab_view.h"
 #include <gdk/gdk.h>
 
 #include "window/orion_webview_tabview_widgets/orion_webview_tab_container.h"
@@ -55,9 +56,9 @@ orion_tab_selection_model_get_actual_pos(OrionTabSelectionModel* model, guint po
         //NOTE: pos gets incremented for every collapsed item found before our intended item
         for(uint i = 0; i<=pos; i++)
         {
-            AdwTabPage* parent_page = ADW_TAB_PAGE(g_list_model_get_item(model->model, i));
+            OrionTabPage* parent_page = ORION_TAB_PAGE(g_list_model_get_item(model->model, i));
             defer([parent_page]{ g_object_unref(parent_page); });
-            OrionWebviewTabContainer* parent_container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(parent_page));
+            OrionWebviewTabContainer* parent_container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(parent_page));
 
             if(!orion_webview_tab_container_get_group_expanded(parent_container))
             {
@@ -65,9 +66,9 @@ orion_tab_selection_model_get_actual_pos(OrionTabSelectionModel* model, guint po
                 uint x = i+1;
                 for(; x<=pos; x++)
                 {
-                    AdwTabPage* page = ADW_TAB_PAGE(g_list_model_get_item(model->model, x));
+                    OrionTabPage* page = ORION_TAB_PAGE(g_list_model_get_item(model->model, x));
                     defer([page]{ g_object_unref(page); });
-                    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+                    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
                     orion::TabId parent_id = orion_webview_tab_container_get_parent_id(container);
                     auto it = std::find(parents.crbegin(), parents.crend(), parent_id);
                     if(it!=parents.crend())
@@ -107,16 +108,16 @@ orion_tab_selection_model_get_item_expandable(OrionTabSelectionModel* model, uin
         return false;
     }
 
-    AdwTabPage* page = ADW_TAB_PAGE(g_list_model_get_item(model->model, real_pos));
+    OrionTabPage* page = ORION_TAB_PAGE(g_list_model_get_item(model->model, real_pos));
     if(!page) return false;
     defer([page]{ g_object_unref(page); });
-    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
 
     
-    AdwTabPage* page_after = ADW_TAB_PAGE(g_list_model_get_item(model->model, real_pos+1));
+    OrionTabPage* page_after = ORION_TAB_PAGE(g_list_model_get_item(model->model, real_pos+1));
     if(!page_after) return false;
     defer([page_after]{ g_object_unref(page_after); });
-    OrionWebviewTabContainer* container_after = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page_after));
+    OrionWebviewTabContainer* container_after = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page_after));
     
     return orion_webview_tab_container_get_parent_id(container_after) == orion_webview_tab_container_get_id(container);
 }
@@ -127,10 +128,10 @@ orion_tab_selection_model_emit_items_changed(OrionTabSelectionModel* model, guin
 {
     for(uint i = 0; i<added; i++)
     {
-        AdwTabPage* page = ADW_TAB_PAGE(g_list_model_get_item(G_LIST_MODEL(model), pos+i));
+        OrionTabPage* page = ORION_TAB_PAGE(g_list_model_get_item(G_LIST_MODEL(model), pos+i));
         if(!page) return;
         defer([page]{g_object_unref(page);});
-        OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+        OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
         orion_webview_tab_container_set_nested_tabs_expandable(container, orion_tab_selection_model_get_item_expandable(model, pos+i));
 
         
@@ -152,9 +153,9 @@ orion_tab_selection_model_get_wrapped_pos_from_actual(OrionTabSelectionModel* mo
         if(pos>=len) return UINT_MAX;
         for(uint i = 0; i<pos; i++)
         {
-            AdwTabPage* page = ADW_TAB_PAGE(g_list_model_get_item(model->model, i));
+            OrionTabPage* page = ORION_TAB_PAGE(g_list_model_get_item(model->model, i));
             defer([page]{ g_object_unref(page); });
-            OrionWebviewTabContainer* parent_container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+            OrionWebviewTabContainer* parent_container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
             if(!orion_webview_tab_container_get_group_expanded(parent_container))
             {
 
@@ -162,9 +163,9 @@ orion_tab_selection_model_get_wrapped_pos_from_actual(OrionTabSelectionModel* mo
                 uint x = i+1;
                 for(; x<pos; x++)
                 {
-                    AdwTabPage* page = ADW_TAB_PAGE(g_list_model_get_item(model->model, x));
+                    OrionTabPage* page = ORION_TAB_PAGE(g_list_model_get_item(model->model, x));
                     defer([page]{ g_object_unref(page);});
-                    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+                    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
 
                     orion::TabId parent_id = orion_webview_tab_container_get_parent_id(container);
                     auto it = std::find(parents.crbegin(), parents.crend(), parent_id);
@@ -221,9 +222,9 @@ orion_tab_selection_model_on_items_changed(GListModel* model, guint position, gu
     uint real_len = g_list_model_get_n_items(wrapping_model->model);
     for(uint i = wrapped_pos; i<real_len; i++)
     {
-        AdwTabPage* page = ADW_TAB_PAGE(g_list_model_get_item(wrapping_model->model, i));
+        OrionTabPage* page = ORION_TAB_PAGE(g_list_model_get_item(wrapping_model->model, i));
         defer([page]{g_object_unref(page);});
-        GtkWidget* content = adw_tab_page_get_child(page);
+        GtkWidget* content = orion_tab_page_get_child(page);
 
         g_signal_handlers_disconnect_by_data(content, user_data);
         g_signal_connect_object(content, "notify::parent-id", G_CALLBACK(orion_tab_selection_model_on_item_notify_parent_id), user_data, G_CONNECT_DEFAULT);
@@ -251,9 +252,9 @@ orion_tab_selection_model_set_model(OrionTabSelectionModel* selection_model, GLi
     selection_model->old_len = g_list_model_get_n_items(G_LIST_MODEL(selection_model));
     for(uint i = 0; i<selection_model->old_len; i++)
     {
-        AdwTabPage* page = ADW_TAB_PAGE(g_list_model_get_item(G_LIST_MODEL(model), i));
+        OrionTabPage* page = ORION_TAB_PAGE(g_list_model_get_item(G_LIST_MODEL(model), i));
         defer([page]{g_object_unref(page);});
-        OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+        OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
         orion_webview_tab_container_set_nested_tabs_expandable(container, orion_tab_selection_model_get_item_expandable(selection_model, i));
         g_signal_connect_object(container, "notify::parent-id", G_CALLBACK(orion_tab_selection_model_on_item_notify_parent_id), selection_model, G_CONNECT_DEFAULT);
     }
@@ -279,10 +280,10 @@ void
 orion_tab_selection_model_set_item_expanded(OrionTabSelectionModel* model, uint pos, bool item_expanded)
 {
     uint real_pos = orion_tab_selection_model_get_actual_pos(model, pos);
-    AdwTabPage* parent_page = ADW_TAB_PAGE(g_list_model_get_item(model->model, real_pos));
+    OrionTabPage* parent_page = ORION_TAB_PAGE(g_list_model_get_item(model->model, real_pos));
     defer([parent_page]{ g_object_unref(parent_page); });
 
-    OrionWebviewTabContainer* parent_container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(parent_page));
+    OrionWebviewTabContainer* parent_container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(parent_page));
     if(orion_webview_tab_container_set_group_expanded(parent_container, item_expanded))
     {
         std::vector<std::pair<orion::TabId, bool>> parents = {{orion_webview_tab_container_get_id(parent_container),
@@ -291,9 +292,9 @@ orion_tab_selection_model_set_item_expanded(OrionTabSelectionModel* model, uint 
         uint len = g_list_model_get_n_items(model->model);
         for(uint x = real_pos+1; x<len; x++)
         {
-            AdwTabPage* page = ADW_TAB_PAGE(g_list_model_get_item(model->model, x));
+            OrionTabPage* page = ORION_TAB_PAGE(g_list_model_get_item(model->model, x));
             defer([page]{ g_object_unref(page);});
-            OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+            OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
 
             orion::TabId parent_id = orion_webview_tab_container_get_parent_id(container);
             auto it = std::find_if(parents.crbegin(), parents.crend(), [parent_id](std::pair<orion::TabId, bool> data)
@@ -350,9 +351,9 @@ orion_tab_selection_model_get_item_indent(OrionTabSelectionModel* model, uint po
     }
     else
     {
-        AdwTabPage* page = ADW_TAB_PAGE(g_list_model_get_item(model->model, real_pos));
+        OrionTabPage* page = ORION_TAB_PAGE(g_list_model_get_item(model->model, real_pos));
         defer([page]{ g_object_unref(page); });
-        OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+        OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
 
         //TODO: find all parents
         orion::TabId parent_id = orion_webview_tab_container_get_parent_id(container);
@@ -361,9 +362,9 @@ orion_tab_selection_model_get_item_indent(OrionTabSelectionModel* model, uint po
         uint ret_val = 0;
         while(parent_id!=orion::TabId(0) && i != 0)
         {
-            AdwTabPage* page = ADW_TAB_PAGE(g_list_model_get_item(model->model, i));
+            OrionTabPage* page = ORION_TAB_PAGE(g_list_model_get_item(model->model, i));
             defer([page]{ g_object_unref(page); });
-            OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+            OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
             if(orion_webview_tab_container_get_id(container)==parent_id)
             {
                 ret_val++;
@@ -372,9 +373,9 @@ orion_tab_selection_model_get_item_indent(OrionTabSelectionModel* model, uint po
             i--;
         }
 
-        AdwTabPage* first_page = ADW_TAB_PAGE(g_list_model_get_item(model->model, 0));
+        OrionTabPage* first_page = ORION_TAB_PAGE(g_list_model_get_item(model->model, 0));
         defer([first_page]{ g_object_unref(first_page); });
-        OrionWebviewTabContainer* first_container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(first_page));
+        OrionWebviewTabContainer* first_container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(first_page));
 
         if(orion_webview_tab_container_get_id(first_container)==parent_id)
         {
@@ -499,9 +500,9 @@ orion_tab_selection_model_get_n_items(GListModel* model)
 
         for(uint i = 0; i<len; i++)
         {
-            AdwTabPage* parent_page = ADW_TAB_PAGE(g_list_model_get_item(ORION_TAB_SELECTION_MODEL(model)->model, i));
+            OrionTabPage* parent_page = ORION_TAB_PAGE(g_list_model_get_item(ORION_TAB_SELECTION_MODEL(model)->model, i));
             defer([parent_page]{ g_object_unref(parent_page); });
-            OrionWebviewTabContainer* parent_container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(parent_page));
+            OrionWebviewTabContainer* parent_container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(parent_page));
 
             if(!orion_webview_tab_container_get_group_expanded(parent_container))
             {
@@ -509,9 +510,9 @@ orion_tab_selection_model_get_n_items(GListModel* model)
                 uint x = i+1;
                 for(; x<len; x++)
                 {
-                    AdwTabPage* page = ADW_TAB_PAGE(g_list_model_get_item(ORION_TAB_SELECTION_MODEL(model)->model, x));
+                    OrionTabPage* page = ORION_TAB_PAGE(g_list_model_get_item(ORION_TAB_SELECTION_MODEL(model)->model, x));
                     defer([page]{ g_object_unref(page); });
-                    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+                    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
                     orion::TabId parent_id = orion_webview_tab_container_get_parent_id(container);
                     auto it = std::find(parents.crbegin(), parents.crend(), parent_id);
                     if(it!=parents.crend())

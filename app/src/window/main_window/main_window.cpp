@@ -4,6 +4,7 @@
 #define ENABLE_KAGI_SERVICE 1
 
 #include <gtk/gtk.h>
+#include "widget/orion_tab_overview.h"
 #include "widget/orion_split_view.h"
 #include "widget/orion_toolbar_view.h"
 #include <gdk/gdk.h>
@@ -215,9 +216,9 @@ struct _MainWindow
     TabSwitcher* tab_switcher;
 
 	GtkScrolledWindow* page_content_window;
-	AdwTabPage* page_content_tabpage;
+	OrionTabPage* page_content_tabpage;
 	OrionWebviewTabView* page_content_tabview;
-    AdwTabOverview* tab_overview;
+    OrionTabOverview* tab_overview;
 
     GtkWidget* last_right_clicked_widget;
     const char* profile_name;
@@ -619,13 +620,13 @@ main_window_new_from_backend(
 orion::TabId
 main_window_get_current_tab_id(MainWindow* win)
 {
-    AdwTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
-    AdwTabPage* page = adw_tab_view_get_selected_page(view);
+    OrionTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
+    OrionTabPage* page = orion_tab_view_get_selected_page(view);
     if (!page) {
         orion::log_warning("main_window_get_current_tab_id: no selected page");
         return orion::TabId(0);
     }
-    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
     return orion_webview_tab_container_get_id(container);
 }
 
@@ -3156,14 +3157,14 @@ on_sidebar_button_clicked(gpointer user_data)
     main_window_set_show_sidebar_setting(win, FALSE);
 }
 
-static AdwTabPage*
-on_create_tab(AdwTabOverview* self, gpointer user_data)
+static OrionTabPage*
+on_create_tab(OrionTabOverview* self, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
 
     orion_webview_tab_view_new_tab(win->page_content_tabview);
 
-    // Note that this callback must not return void but has to return AdwTabPage* (as per documentation) and it must
+    // Note that this callback must not return void but has to return OrionTabPage* (as per documentation) and it must
     // return a valid Adwaita page (we must not return NULL). Otherwise, Adwaita critical error is triggered and
     // a crash in flatpak app may happen. But we create our tabs asynchronously so we cannot return the actual
     // new tab page here synchronously. As a workaround, we return the currently selected page, which should always
@@ -3207,7 +3208,7 @@ on_main_window_drop_controller_motion_enter(GtkDropControllerMotion* self, gdoub
 }
 
 static void
-on_main_window_drop_controller_motion_leave(AdwTabOverview* self, gpointer user_data)
+on_main_window_drop_controller_motion_leave(OrionTabOverview* self, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
     if(win->dnd_hover_timeout_handler)
@@ -3221,21 +3222,21 @@ static gboolean
 on_main_window_drop_target_accept(GtkDropTarget* target, GdkDrop* drop, gpointer user_data)
 {
     GdkContentFormats* formats = gdk_drop_get_formats(drop);
-    return gdk_content_formats_contain_gtype(formats, ADW_TYPE_TAB_PAGE);
+    return gdk_content_formats_contain_gtype(formats, ORION_TYPE_TAB_PAGE);
 }
 
 static gboolean
 on_main_window_drop_target_drop(GtkDropTarget* target, const GValue* value, gdouble x, gdouble y, gpointer user_data)
 {
     MainWindow* win = MAIN_WINDOW(user_data);
-    AdwTabPage* page = ADW_TAB_PAGE(g_value_get_object(value));
-    GtkWidget* child = adw_tab_page_get_child(page);
+    OrionTabPage* page = ORION_TAB_PAGE(g_value_get_object(value));
+    GtkWidget* child = orion_tab_page_get_child(page);
     OrionWebviewTabView* original_view = ORION_WEBVIEW_TAB_VIEW(gtk_widget_get_ancestor(child, ORION_WEBVIEW_TAB_VIEW_TYPE));
-    AdwTabView* original_tabview = orion_webview_tab_view_get_actual_view(original_view);
+    OrionTabView* original_tabview = orion_webview_tab_view_get_actual_view(original_view);
     if(original_view != win->page_content_tabview)
     {
-        AdwTabView* this_view = orion_webview_tab_view_get_actual_view(win->page_content_tabview);
-        int pos = adw_tab_view_get_n_pages(this_view);
+        OrionTabView* this_view = orion_webview_tab_view_get_actual_view(win->page_content_tabview);
+        int pos = orion_tab_view_get_n_pages(this_view);
 
         GAction* setting = g_action_map_lookup_action(G_ACTION_MAP(win), "show-nested-tabs");
         GVariant* state = g_action_get_state(setting);
@@ -3352,9 +3353,9 @@ main_window_get_orion_webview_tab_container_by_tab_id(MainWindow* win, orion::Ta
 {
     OrionWebviewTabView* tab_view = main_window_get_webview_tab_view(win);
     if (!tab_view) return NULL;
-    AdwTabPage* page = orion_webview_tab_view_get_page_with_tab_id(tab_view, tab_id);
+    OrionTabPage* page = orion_webview_tab_view_get_page_with_tab_id(tab_view, tab_id);
     if (!page) return NULL;
-    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
     return container;
 }
 
@@ -3362,12 +3363,12 @@ OtherTabsAudioState
 main_window_get_other_tabs_audio_state(MainWindow* win, orion::TabId current_tab_id)
 {
     OtherTabsAudioState state{};
-    AdwTabView* tab_view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
-    int n_pages = adw_tab_view_get_n_pages(tab_view);
+    OrionTabView* tab_view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
+    int n_pages = orion_tab_view_get_n_pages(tab_view);
     for(int i = 0; i < n_pages; i++)
     {
-        AdwTabPage* page = adw_tab_view_get_nth_page(tab_view, i);
-        OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+        OrionTabPage* page = orion_tab_view_get_nth_page(tab_view, i);
+        OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
         if(orion_webview_tab_container_get_id(container).value == current_tab_id.value) continue;
         if(orion_webview_tab_container_get_is_playing_audio(container))
         {
@@ -3638,47 +3639,47 @@ on_maximized_changed(GObject* object, GParamSpec* pspec, gpointer user_data)
 void
 main_window_switch_to_previous_tab(MainWindow* win)
 {
-    AdwTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
-    int len = adw_tab_view_get_n_pages(view);
-    AdwTabPage* page = adw_tab_view_get_selected_page(view);
-    if(adw_tab_view_get_page_position(view, page) == 0)
+    OrionTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
+    int len = orion_tab_view_get_n_pages(view);
+    OrionTabPage* page = orion_tab_view_get_selected_page(view);
+    if(orion_tab_view_get_page_position(view, page) == 0)
     {
-        adw_tab_view_set_selected_page(view, adw_tab_view_get_nth_page(view, len-1));
+        orion_tab_view_set_selected_page(view, orion_tab_view_get_nth_page(view, len-1));
     }
     else
     {
-        adw_tab_view_select_previous_page(view);
+        orion_tab_view_select_previous_page(view);
     }
 }
 
 void
 main_window_switch_to_next_tab(MainWindow* win)
 {
-    AdwTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
-    int len = adw_tab_view_get_n_pages(view);
-    AdwTabPage* page = adw_tab_view_get_selected_page(view);
-    if(adw_tab_view_get_page_position(view, page) == len-1)
+    OrionTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
+    int len = orion_tab_view_get_n_pages(view);
+    OrionTabPage* page = orion_tab_view_get_selected_page(view);
+    if(orion_tab_view_get_page_position(view, page) == len-1)
     {
-        adw_tab_view_set_selected_page(view, adw_tab_view_get_nth_page(view, 0));
+        orion_tab_view_set_selected_page(view, orion_tab_view_get_nth_page(view, 0));
     }
     else
     {
-        adw_tab_view_select_next_page(view);
+        orion_tab_view_select_next_page(view);
     }
 }
 
 void
 main_window_switch_to_tab(MainWindow* win, orion::TabDto tab)
 {
-    AdwTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
-    int64_t n_pages = adw_tab_view_get_n_pages(view);
+    OrionTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
+    int64_t n_pages = orion_tab_view_get_n_pages(view);
     if (tab.index < 0 || tab.index >= n_pages) {
         orion::log_warning("main_window_switch_to_tab: invalid tab index %d (n_pages=%lld) in tab id %lld",
             tab.index, n_pages, tab.id.value
         );
         return;
     }
-    adw_tab_view_set_selected_page(view, adw_tab_view_get_nth_page(view, (int)tab.index));
+    orion_tab_view_set_selected_page(view, orion_tab_view_get_nth_page(view, (int)tab.index));
 }
 
 void
@@ -3733,17 +3734,17 @@ main_window_show_tab_switcher(MainWindow* win)
 // we temporarily unpin all pinned pages, call adw_tab_bar_set_view(), and then re-pin
 // the pinned pages back.
 // static void
-// fixed_adw_tab_bar_set_view(AdwTabBar* tab_bar, AdwTabView* tab_view)
+// fixed_adw_tab_bar_set_view(AdwTabBar* tab_bar, OrionTabView* tab_view)
 // {
 //     // temporarily unpin all pinned pages
-//     int n_pages = adw_tab_view_get_n_pages(tab_view);
-//     std::vector<AdwTabPage*> pinned_pages;
+//     int n_pages = orion_tab_view_get_n_pages(tab_view);
+//     std::vector<OrionTabPage*> pinned_pages;
 //     for (int i = 0; i < n_pages; i++) {
-//         AdwTabPage* page = adw_tab_view_get_nth_page(tab_view, i);
-//         if (adw_tab_page_get_pinned(page)) {
+//         OrionTabPage* page = orion_tab_view_get_nth_page(tab_view, i);
+//         if (orion_tab_page_get_pinned(page)) {
 //             pinned_pages.push_back(page);
 //         }
-//         adw_tab_view_set_page_pinned(tab_view, adw_tab_view_get_nth_page(tab_view, i), FALSE);
+//         orion_tab_view_set_page_pinned(tab_view, orion_tab_view_get_nth_page(tab_view, i), FALSE);
 //     }
 
 //     // this is where the bug happens if there are pinned pages
@@ -3751,7 +3752,7 @@ main_window_show_tab_switcher(MainWindow* win)
 
 //     // re-pin the pinned pages
 //     for (auto page : pinned_pages) {
-//         adw_tab_view_set_page_pinned(tab_view, page, TRUE);
+//         orion_tab_view_set_page_pinned(tab_view, page, TRUE);
 //     }
 // }
 
@@ -3789,12 +3790,12 @@ main_window_set_actual_tab_view(MainWindow* self, OrionWebviewTabView* tab_view)
         g_signal_handlers_disconnect_by_func(self->page_content_tabview, (gpointer)notify_uri, self);
     }
     self->page_content_tabview = tab_view;
-    AdwTabView* actual_tab_view = orion_webview_tab_view_get_actual_view(self->page_content_tabview);
+    OrionTabView* actual_tab_view = orion_webview_tab_view_get_actual_view(self->page_content_tabview);
     TabBar* tab_bar = APP_TAB_BAR(header_bar_get_compact_page_content_tabbar(self->header_bar));
 
     tab_bar_set_tab_view(tab_bar, self->page_content_tabview);
     tab_bar_set_tab_view(self->tab_bar, self->page_content_tabview);
-    adw_tab_overview_set_view(self->tab_overview, actual_tab_view);
+    orion_tab_overview_set_view(self->tab_overview, actual_tab_view);
     tab_switcher_set_tab_view(self->tab_switcher, actual_tab_view);
     sidebar_setup_tabs_lists(self->sidebar, self->page_content_tabview);
 
@@ -3977,13 +3978,13 @@ main_window_reload_tab_by_tab_id(MainWindow* win, orion::TabId id)
         if (!win_strong) return;
         MainWindow* win = MAIN_WINDOW(win_strong.get());
 
-        AdwTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
+        OrionTabView* view = orion_webview_tab_view_get_actual_view(main_window_get_webview_tab_view(win));
     
-        int len = adw_tab_view_get_n_pages(view);
+        int len = orion_tab_view_get_n_pages(view);
         for(int i = 0; i<len; i++)
         {
-            AdwTabPage* page = adw_tab_view_get_nth_page(view, i);
-            OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+            OrionTabPage* page = orion_tab_view_get_nth_page(view, i);
+            OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
             if(orion_webview_tab_container_get_id(container) == id)
             {
                 OrionWebviewTabContent* content = orion_webview_tab_container_get_content(container);
@@ -4364,14 +4365,14 @@ main_window_constructed(GObject* object)
 
 	gtk_widget_init_template(GTK_WIDGET(self));
 
-    GType types[1] = {ADW_TYPE_TAB_PAGE};
+    GType types[1] = {ORION_TYPE_TAB_PAGE};
     gtk_drop_target_set_gtypes(self->drop_target, types, 1);
 
     // GListModel* controllers = gtk_widget_observe_controllers(GTK_WIDGET(self->tab_bar_box));
     // defer([controllers]{g_object_unref(controllers);});
     // GtkDropTarget* drop_target = GTK_DROP_TARGET(g_list_model_get_item(controllers, 0));
     // defer([drop_target]{g_object_unref(drop_target);});
-    // GType types[] = {ADW_TYPE_TAB_PAGE};
+    // GType types[] = {ORION_TYPE_TAB_PAGE};
     // gtk_drop_target_set_gtypes(drop_target, types, 1);
 
 

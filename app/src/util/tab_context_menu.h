@@ -1,6 +1,7 @@
 #pragma once
 
 #include <gtk/gtk.h>
+#include "widget/orion_tab_view.h"
 #include <core/dto/window_dto.h>
 
 #include "window/main_window/main_window.h"
@@ -16,7 +17,7 @@ enum class CreateTabContextMenuType
 };
 
 void fill_tab_context_menu(
-    GMenu* menu, MainWindow* win, AdwTabView* tab_view, AdwTabPage* page,
+    GMenu* menu, MainWindow* win, OrionTabView* tab_view, OrionTabPage* page,
     orion::GetOtherTabIdsReply other_tab_ids_reply, CreateTabContextMenuType type, Cb<Error> done_cb = nullptr
 );
 

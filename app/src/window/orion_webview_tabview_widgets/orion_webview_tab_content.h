@@ -29,7 +29,11 @@ void orion_webview_tab_content_go_forward(OrionWebviewTabContent* content);
 void orion_webview_tab_content_reload(OrionWebviewTabContent* content);
 void orion_webview_tab_content_show_web_inspector(OrionWebviewTabContent* content);
 void orion_webview_tab_content_toggle_web_inspector(OrionWebviewTabContent* content);
-void orion_webview_tab_content_close(OrionWebviewTabContent* content, std::function<void(orion::Error)> done_cb = nullptr);
+// Closes the tab. The profile and window come from the caller: the content is
+// not always inside a window (a shared tab is only placed in a window once
+// that window has been active).
+void orion_webview_tab_content_close(OrionWebviewTabContent* content, orion::ProfileId profile_id,
+    orion::WindowId window_id, std::function<void(orion::Error)> done_cb = nullptr);
 
 void orion_webview_tab_content_load_uri(OrionWebviewTabContent* content, orion::Uri uri);
 

@@ -1,6 +1,7 @@
 #define ENABLE_VERBOSE_LOGS 0
 
 #include "util/tab_context_menu.h"
+#include "widget/orion_tab_view.h"
 #include "util/ref_util.h"
 #include "util/menu_util.h"
 #include "util/text_util.h"
@@ -36,7 +37,7 @@ append_move_tab_submenu(MainWindow* win, TabId tab_id, GMenu* menu, TabType tab_
     WindowId current_window_id = main_window_get_window_id(win);
 
     // Hack to avoid submenu name collisions in GMenu - this is needed specifically
-    // because of AdwTabView menu model handling. This has to be a static variable
+    // because of OrionTabView menu model handling. This has to be a static variable
     // to avoid collisions.
     static int submenu_counter = 0;
     submenu_counter++;
@@ -172,14 +173,14 @@ append_move_tab_submenu(MainWindow* win, TabId tab_id, GMenu* menu, TabType tab_
 }
 
 void
-fill_tab_context_menu(GMenu* menu, MainWindow* win, AdwTabView* tab_view, AdwTabPage* page,
+fill_tab_context_menu(GMenu* menu, MainWindow* win, OrionTabView* tab_view, OrionTabPage* page,
     GetOtherTabIdsReply other_tab_ids_reply, CreateTabContextMenuType type, Cb<Error> done_cb)
 {
-    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
     TabId tab_id = orion_webview_tab_container_get_id(container);
     std::string tab_uri = orion_webview_tab_container_get_uri(container).uri();
-    gboolean is_pinned = adw_tab_page_get_pinned(page); // gets pinned state from UI (not from backend) for simplicity
-    int position = adw_tab_view_get_page_position(tab_view, page);
+    gboolean is_pinned = orion_tab_page_get_pinned(page); // gets pinned state from UI (not from backend) for simplicity
+    int position = orion_tab_view_get_page_position(tab_view, page);
     ProfileId profile_id = main_window_get_current_profile_id(win);
     WindowId window_id = main_window_get_window_id(win);
 

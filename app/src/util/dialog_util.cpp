@@ -1,4 +1,5 @@
 #include "dialog_util.h"
+#include "widget/orion_tab_view.h"
 #include <algorithm>
 #include <common/src/log.h>
 #include <string>
@@ -94,74 +95,6 @@ get_children_count(GtkWidget* parent)
     }
 
     return count;
-}
-
-// Note that unfortunately AdwTab widgets do not have to be ordered in the widget tree in
-// the same order as adw_tab_view_get_nth_page() order - when the user reorders tabs
-// by dragging them, AdwTab widgets in the tree may stay at the same position.
-int
-get_adw_tab_index(GtkWidget* adw_tab, GtkWidget* root)
-{
-    std::vector<GtkWidget*> adw_tabs = get_descendants_by_name(root, "AdwTab");
-
-    // order vector by x position
-    std::sort(adw_tabs.begin(), adw_tabs.end(), [root](GtkWidget* a, GtkWidget* b) {
-        graphene_rect_t a_bounds{}, b_bounds{};
-
-        if (!gtk_widget_compute_bounds(a, root, &a_bounds)) {
-            log_error("get_adw_tab_index: failed to compute bounds for tab");
-            return false;
-        }
-
-        if (!gtk_widget_compute_bounds(b, root, &b_bounds)) {
-            log_error("get_adw_tab_index: failed to compute bounds for tab");
-            return false;
-        }
-
-        if (a_bounds.origin.x == b_bounds.origin.x) {
-            //log_warning("get_adw_tab_index: two tabs have the same x position");
-            return false;
-        }
-        return a_bounds.origin.x < b_bounds.origin.x;
-    });
-
-    for (size_t i = 0; i < adw_tabs.size(); i++) {
-        if (adw_tabs[i] == adw_tab) {
-            return static_cast<int>(i);
-        }
-    }
-    return -1; // not found
-}
-
-// Uses a trick to find the AdwTabPage corresponding to the given AdwTab widget - we
-// temporarily set a unique tooltip on each AdwTabPage (one by one) and then we check
-// which AdwTab has that tooltip. Then we restore the original tooltip.
-AdwTabPage*
-get_adw_tab_page_by_adw_tab(GtkWidget* adw_tab, AdwTabBar* tab_bar)
-{
-    AdwTabView* tab_view = adw_tab_bar_get_view(tab_bar);
-    int n_pages = adw_tab_view_get_n_pages(tab_view);
-    std::vector<GtkWidget*> adw_tabs = get_descendants_by_name(GTK_WIDGET(tab_bar), "AdwTab");
-
-    for (int i = 0; i < n_pages; i++) {
-        AdwTabPage* page = adw_tab_view_get_nth_page(tab_view, i);
-        std::string original_tooltip = std::string(adw_tab_page_get_tooltip(page));
-        std::string uuid = orion::generate_uuid_v4(); // arbitrary unique identifier
-        adw_tab_page_set_tooltip(page, uuid.c_str());
-        
-        for (auto tab : adw_tabs) {
-            log_nop("AdwTab: addr=%p tooltip=%s", tab, gtk_widget_get_tooltip_text(tab));
-        }
-
-        if (strcmp(gtk_widget_get_tooltip_text(adw_tab), uuid.c_str()) == 0) {
-            adw_tab_page_set_tooltip(page, original_tooltip.c_str()); // restore original tooltip
-            return page;
-        }
-
-        adw_tab_page_set_tooltip(page, original_tooltip.c_str()); // restore original tooltip
-    }
-
-    return NULL; // page not found
 }
 
 bool

@@ -1,4 +1,5 @@
 #include <gdk/gdk.h>
+#include "widget/orion_tab_view.h"
 #include <core/settings.h>
 #include <common/src/defer.h>
 
@@ -501,12 +502,12 @@ on_add_clicked(GtkButton* self, gpointer user_data)
         MainWindow* win = MAIN_WINDOW(orion_dialog_get_host_window(GTK_WIDGET(user_data)));
         orion::ProfileId profile_id = main_window_get_current_profile_id(win);
         OrionWebviewTabView* view = main_window_get_webview_tab_view(win);
-        AdwTabView* tab_view = orion_webview_tab_view_get_actual_view(view);
-        int n_pages = adw_tab_view_get_n_pages(tab_view);
+        OrionTabView* tab_view = orion_webview_tab_view_get_actual_view(view);
+        int n_pages = orion_tab_view_get_n_pages(tab_view);
         for(int i = 0; i<n_pages; i++)
         {
-            AdwTabPage* page = adw_tab_view_get_nth_page(tab_view, i);
-            OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+            OrionTabPage* page = orion_tab_view_get_nth_page(tab_view, i);
+            OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
             orion::Uri uri = orion_webview_tab_container_get_uri(container);
             orion::CreateReadingListEntryQuery query{};
             

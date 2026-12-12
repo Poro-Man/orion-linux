@@ -1,4 +1,5 @@
 #include <string>
+#include "widget/orion_tab_view.h"
 #include "widget/orion_bin.h"
 #include "widget/orion_split_view.h"
 
@@ -1015,8 +1016,8 @@ on_tab_audio_button_clicked(GtkButton* button, HeaderBar* self)
 
     OrionWebviewTabView* view = main_window_get_webview_tab_view(win);
     if(!view) return;
-    AdwTabPage* current_page = orion_webview_tab_view_get_selected_page(view);
-    OrionWebviewTabContainer* current_container = current_page ? ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(current_page)) : NULL;
+    OrionTabPage* current_page = orion_webview_tab_view_get_selected_page(view);
+    OrionWebviewTabContainer* current_container = current_page ? ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(current_page)) : NULL;
 
     // if the current tab is audible, toggle just that tab; otherwise toggle every other playing tab
     // (mirrors the "Mute Tab" / "Mute Other Tabs" actions from the Window menu)

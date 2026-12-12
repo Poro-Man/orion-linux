@@ -40,7 +40,7 @@ template $TabSwitcher : $OrionBin {
                 pixel-size: 16;
                 margin-bottom: 4;
                 margin-end: 4;
-                gicon: bind template.item as <Adw.TabPage>.icon;
+                gicon: bind template.item as <$OrionTabPage>.icon;
               }
             }
             Separator {
@@ -57,7 +57,7 @@ template $TabSwitcher : $OrionBin {
               margin-start: 8;
               margin-end : 8;
               ellipsize: end;
-              label: bind template.item as <Adw.TabPage>.title as <string>;
+              label: bind template.item as <$OrionTabPage>.title as <string>;
             }
             Label {
               halign: start;
@@ -65,7 +65,7 @@ template $TabSwitcher : $OrionBin {
               margin-bottom: 8;
               margin-end:8;
               ellipsize: end;
-              label: bind $get_uri_authority(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.uri) as <string>;
+              label: bind $get_uri_authority(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.uri) as <string>;
             }
           };
         }

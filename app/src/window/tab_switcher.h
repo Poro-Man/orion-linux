@@ -1,6 +1,7 @@
 #pragma once
 
 #include <gtk/gtk.h>
+#include "widget/orion_tab_view.h"
 #include "widget/orion_bin.h"
 #include <adwaita.h>
 
@@ -8,7 +9,7 @@
 
 G_DECLARE_FINAL_TYPE(TabSwitcher, tab_switcher, APP, TAB_SWITCHER, OrionBin)
 
-void tab_switcher_set_tab_view(TabSwitcher* self, AdwTabView* tab_view);
+void tab_switcher_set_tab_view(TabSwitcher* self, OrionTabView* tab_view);
 
 void tab_switcher_increment_ctrl_count(TabSwitcher* self, bool is_left_control);
 void tab_switcher_decrement_ctrl_count(TabSwitcher* self, bool is_left_control);

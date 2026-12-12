@@ -1,6 +1,7 @@
 #pragma once
 
 #include <gtk/gtk.h>
+#include "widget/orion_tab_view.h"
 #include "widget/orion_bin.h"
 #include <adwaita.h>
 #include <functional>
@@ -11,15 +12,15 @@
 
 #define ORION_WEBVIEW_TAB_VIEW_TYPE (orion_webview_tab_view_get_type ())
 
-// We derive from OrionBin because AdwTabView is final and cannot be derived from.
+// We derive from OrionBin because OrionTabView is final and cannot be derived from.
 G_DECLARE_FINAL_TYPE(OrionWebviewTabView, orion_webview_tab_view, ORION, WEBVIEW_TAB_VIEW, OrionBin)
 
 OrionWebviewTabView* orion_webview_tab_view_new();
 
-AdwTabPage* orion_webview_tab_view_get_selected_page(OrionWebviewTabView* view);
-AdwTabPage* orion_webview_tab_view_get_page(OrionWebviewTabView* view, GtkWidget* content);
+OrionTabPage* orion_webview_tab_view_get_selected_page(OrionWebviewTabView* view);
+OrionTabPage* orion_webview_tab_view_get_page(OrionWebviewTabView* view, GtkWidget* content);
 int orion_webview_tab_view_get_n_pages(OrionWebviewTabView* view);
-AdwTabView* orion_webview_tab_view_get_actual_view(OrionWebviewTabView* view);
+OrionTabView* orion_webview_tab_view_get_actual_view(OrionWebviewTabView* view);
 
 void orion_webview_tab_view_set_back_button(OrionWebviewTabView* view, GtkButton* button);
 void orion_webview_tab_view_set_forward_button(OrionWebviewTabView* view, GtkButton* button);
@@ -33,10 +34,10 @@ void orion_webview_tab_view_exit_reader_mode(OrionWebviewTabView* view);
 
 const char* orion_webview_tab_view_get_title(OrionWebviewTabView* view);
 
-void orion_webview_tab_view_set_selected_page(OrionWebviewTabView* view, AdwTabPage* page);
+void orion_webview_tab_view_set_selected_page(OrionWebviewTabView* view, OrionTabPage* page);
 
 // Returns NULL if page with the given tab_id is not found
-AdwTabPage* orion_webview_tab_view_get_page_with_tab_id(OrionWebviewTabView* view, orion::TabId tab_id);
+OrionTabPage* orion_webview_tab_view_get_page_with_tab_id(OrionWebviewTabView* view, orion::TabId tab_id);
 
 void orion_webview_tab_view_navigation_notify(OrionWebviewTabView* view);
 gboolean orion_webview_tab_view_can_go_back(OrionWebviewTabView* view);
@@ -48,7 +49,7 @@ void orion_webview_tab_view_go_back_forward_relative_index(OrionWebviewTabView* 
 //expects pos to be the correct pos the page is being transferred to when group_with_existing is false
 //otherwise expects pos to be the position of the parent page we are dropping into the group of
 void orion_webview_tab_view_transfer_page(
-    OrionWebviewTabView* view, AdwTabPage* page, int pos, AdwTabView* original_view,
+    OrionWebviewTabView* view, OrionTabPage* page, int pos, OrionTabView* original_view,
     bool transfer_with_children, bool group_with_existing
 );
 void orion_webview_tab_view_dispose_of_pinned(OrionWebviewTabView* view);

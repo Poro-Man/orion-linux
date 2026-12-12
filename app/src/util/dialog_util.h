@@ -43,13 +43,6 @@ gboolean is_widget_at_position(GtkWidget* widget, double x, double y, GtkWidget*
 
 int get_children_count(GtkWidget* parent);
 
-// Returns the (horizontal) index of the given AdwTab in the AdwTabBar based on x coordinates.
-// Returns -1 if the tab is not found in the tab bar.
-int get_adw_tab_index(GtkWidget* adw_tab, GtkWidget* root);
-
-// Returns NULL if no matching page is found.
-AdwTabPage* get_adw_tab_page_by_adw_tab(GtkWidget* adw_tab, AdwTabBar* tab_bar);
-
 bool is_widget_safe_for_popover_parent(GtkWidget* widget);
 
 // Wrapper for g_clear_pointer with gtk_widget_unparent as the destroy function

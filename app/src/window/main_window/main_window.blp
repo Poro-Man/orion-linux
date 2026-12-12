@@ -13,7 +13,7 @@ template $MainWindow: Adw.ApplicationWindow {
   // (see https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.7/class.TabOverview.html), 
   // otherwise the tab overview button will not work
 
-  content: Adw.TabOverview tab_overview {
+  content: $OrionTabOverview tab_overview {
     enable-new-tab: true;
     create-tab => $on_create_tab();
 

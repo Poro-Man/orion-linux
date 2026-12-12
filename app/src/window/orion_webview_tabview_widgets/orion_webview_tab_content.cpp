@@ -1296,12 +1296,9 @@ orion_webview_tab_content_reload(OrionWebviewTabContent* content)
 }
 
 void
-orion_webview_tab_content_close(OrionWebviewTabContent* content, std::function<void(orion::Error)> done_cb)
+orion_webview_tab_content_close(OrionWebviewTabContent* content, orion::ProfileId profile_id,
+    orion::WindowId window_id, std::function<void(orion::Error)> done_cb)
 {
-    MainWindow* main_window = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(content)));
-    g_assert(main_window);
-    orion::ProfileId profile_id = main_window_get_current_profile_id(main_window);
-    orion::WindowId window_id = main_window_get_window_id(main_window);
     orion::gtk::main_window::close_tab_tracking_recent(content->id, profile_id, window_id, std::move(done_cb));
 }
 

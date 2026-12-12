@@ -22,21 +22,21 @@ template $TabBar : Box {
         child: Box {
           Overlay {
             Image {
-              gicon: bind template.item as <Adw.TabPage>.icon as <Gio.Icon>;
-              visible: bind ($invert_bool(template.item as <Adw.TabPage>.loading)) as <bool>;
+              gicon: bind template.item as <$OrionTabPage>.icon as <Gio.Icon>;
+              visible: bind ($invert_bool(template.item as <$OrionTabPage>.loading)) as <bool>;
               pixel-size: 16;
             }
             [overlay]
             Spinner {
-              visible: bind template.item as <Adw.TabPage>.loading as <bool>;
-              spinning: bind template.item as <Adw.TabPage>.loading as <bool>;
+              visible: bind template.item as <$OrionTabPage>.loading as <bool>;
+              spinning: bind template.item as <$OrionTabPage>.loading as <bool>;
             }
             [overlay]
             Button {
               styles ["pinned-tab-audio-button"]
-              icon-name: bind $audio_indicator_icon_name(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <string>;
-              visible: bind $is_audio_indicator_visible(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.is-playing-audio, template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <bool>;
-              tooltip-text: bind $audio_indicator_tooltip(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <string>;
+              icon-name: bind $audio_indicator_icon_name(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <string>;
+              visible: bind $is_audio_indicator_visible(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.is-playing-audio, template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <bool>;
+              tooltip-text: bind $audio_indicator_tooltip(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <string>;
               halign: end;
               valign: end;
               clicked => $on_tab_audio_button_clicked();
@@ -58,7 +58,7 @@ template $TabBar : Box {
             Box {
               orientation: vertical;
               $OrionClamp {
-                visible: bind $invert_bool(template.item as <Adw.TabPage>.selected) as <bool>;
+                visible: bind $invert_bool(template.item as <$OrionTabPage>.selected) as <bool>;
                 Picture {
                   styles [
                     "gray-background",
@@ -70,7 +70,7 @@ template $TabBar : Box {
                 maximum-size: 250;
               }
               Separator {
-                visible: bind $invert_bool(template.item as <Adw.TabPage>.selected) as <bool>;
+                visible: bind $invert_bool(template.item as <$OrionTabPage>.selected) as <bool>;
                 hexpand: true;
                 orientation: horizontal;
               }
@@ -83,7 +83,7 @@ template $TabBar : Box {
                 margin-start: 8;
                 margin-end : 8;
                 ellipsize: end;
-                label: bind template.item as <Adw.TabPage>.title as <string>;
+                label: bind template.item as <$OrionTabPage>.title as <string>;
               }
               Label {
                 halign: start;
@@ -91,7 +91,7 @@ template $TabBar : Box {
                 margin-bottom: 8;
                 margin-end:8;
                 ellipsize: end;
-                label: bind $get_uri_authority(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.uri) as <string>;
+                label: bind $get_uri_authority(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.uri) as <string>;
               }
             }
           }
@@ -112,7 +112,7 @@ template $TabBar : Box {
             drop => $on_pinned_tab_drop_target_drop();
             motion => $on_tab_drop_target_motion(); // use same handler as for unpinned tabs
             leave => $on_tab_drop_target_leave(); // use same handler as for unpinned tabs
-            formats: "AdwTabPage";
+            formats: "OrionTabPage";
             actions: move;
           }
           unmap => $gtk_popover_popdown(tab_preview);
@@ -160,27 +160,27 @@ template $TabBar : Box {
                 Image {
                   halign:center;
                   hexpand:bind ($invert_bool($get_tab_bar(row.root) as <$TabBar>.show-titles)) as <bool>;
-                  gicon: bind template.item as <Adw.TabPage>.icon as <Gio.Icon>;
-                  visible: bind ($invert_bool(template.item as <Adw.TabPage>.loading)) as <bool>;
+                  gicon: bind template.item as <$OrionTabPage>.icon as <Gio.Icon>;
+                  visible: bind ($invert_bool(template.item as <$OrionTabPage>.loading)) as <bool>;
                   opacity: bind $bool_to_opacity($get_tab_bar(row.root) as <$TabBar>.show-favicons) as <float>;
                   pixel-size: 16;
                 }
                 $ForcedSizeContainer {
                   pixel-size: 16;
-                  visible: bind template.item as <Adw.TabPage>.loading as <bool>;
+                  visible: bind template.item as <$OrionTabPage>.loading as <bool>;
                   Spinner {
                     //funny issue, we just have to trust that this will match a regular icon size of 16px that we expect from the image as well,
                     //different option is to forcibly scale this to 16:16 using a custom made container that will always request 
                     //that size despite the internal widget measuring larger, potentailly rescaling the internal widget
                     halign:center;
-                    visible: bind template.item as <Adw.TabPage>.loading as <bool>;
-                    spinning: bind template.item as <Adw.TabPage>.loading as <bool>;
+                    visible: bind template.item as <$OrionTabPage>.loading as <bool>;
+                    spinning: bind template.item as <$OrionTabPage>.loading as <bool>;
                   }
                 }
                 Label {
                   hexpand:true;
                   halign:center;
-                  label: bind template.item as <Adw.TabPage>.title;
+                  label: bind template.item as <$OrionTabPage>.title;
                   ellipsize: end;
                   visible: bind $get_tab_bar(row.root) as <$TabBar>.show-titles;
                   //opacity: bind $bool_to_opacity($get_tab_bar(row.root) as <$TabBar>.show-titles) as <float>;
@@ -188,19 +188,19 @@ template $TabBar : Box {
                 // This label is just for debugging purposes, it is not visible in release build
                 Label {
                   visible: bind $get_is_tab_debug_info_visible() as <bool>;
-                  label: bind $tab_debug_info(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.seq-num) as <string>;
+                  label: bind $tab_debug_info(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.seq-num) as <string>;
                 }
                 // Label {
                 //   halign:end;
-                //   label: bind $id_to_string(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.id) as <string>;
+                //   label: bind $id_to_string(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.id) as <string>;
                 // }
                 // Label {
                 //   halign:end;
-                //   label: bind $double_to_string(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.seq_num) as <string>;
+                //   label: bind $double_to_string(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.seq_num) as <string>;
                 // }
                 // Label {
                 //   halign:end;
-                //   label: bind $id_to_string(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.parent-id) as <string>;
+                //   label: bind $id_to_string(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.parent-id) as <string>;
                 // }
               }
               Button {
@@ -208,9 +208,9 @@ template $TabBar : Box {
                   "flat",
                   "tab-audio-button",
                 ]
-                icon-name: bind $audio_indicator_icon_name(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <string>;
-                visible: bind $is_audio_indicator_visible(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.is-playing-audio, template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <bool>;
-                tooltip-text: bind $audio_indicator_tooltip(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <string>;
+                icon-name: bind $audio_indicator_icon_name(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <string>;
+                visible: bind $is_audio_indicator_visible(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.is-playing-audio, template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <bool>;
+                tooltip-text: bind $audio_indicator_tooltip(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <string>;
                 halign: end;
                 valign: center;
                 clicked => $on_tab_audio_button_clicked();
@@ -227,7 +227,7 @@ template $TabBar : Box {
                 //visible: bind template.selected;
                 visible: true;
                 action-name: "win.close-tab";
-                action-target: bind $int64_target_from_id(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.id) as <GLib.Variant>;
+                action-target: bind $int64_target_from_id(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.id) as <GLib.Variant>;
               }
             }
             GestureClick {
@@ -257,7 +257,7 @@ template $TabBar : Box {
               drop => $on_unpinned_tab_drop_target_drop();
               motion => $on_tab_drop_target_motion();
               leave => $on_tab_drop_target_leave();
-              formats: "AdwTabPage";
+              formats: "OrionTabPage";
               actions: move;
             }
             Popover tab_preview {
@@ -271,7 +271,7 @@ template $TabBar : Box {
               Box {
                 orientation: vertical;
                 $OrionClamp {
-                  visible: bind $invert_bool(template.item as <Adw.TabPage>.selected) as <bool>;
+                  visible: bind $invert_bool(template.item as <$OrionTabPage>.selected) as <bool>;
                   Picture tab_preview_picture {
                     styles [
                       "gray-background",
@@ -283,7 +283,7 @@ template $TabBar : Box {
                   maximum-size: 250;
                 }
                 Separator {
-                  visible: bind $invert_bool(template.item as <Adw.TabPage>.selected) as <bool>;
+                  visible: bind $invert_bool(template.item as <$OrionTabPage>.selected) as <bool>;
                   hexpand: true;
                   orientation: horizontal;
                 }
@@ -296,7 +296,7 @@ template $TabBar : Box {
                   margin-start: 8;
                   margin-end : 8;
                   ellipsize: end;
-                  label: bind template.item as <Adw.TabPage>.title as <string>;
+                  label: bind template.item as <$OrionTabPage>.title as <string>;
                 }
                 Label {
                   halign: start;
@@ -304,7 +304,7 @@ template $TabBar : Box {
                   margin-bottom: 8;
                   margin-end:8;
                   ellipsize: end;
-                  label: bind $get_uri_authority(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.uri) as <string>;
+                  label: bind $get_uri_authority(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.uri) as <string>;
                 }
               }
             }

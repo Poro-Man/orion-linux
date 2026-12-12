@@ -186,7 +186,7 @@ template $Sidebar: Box {
                       drop => $on_pinned_tab_drop_target_drop();
                       motion => $on_tab_drop_target_motion(); // use same handler as for unpinned tabs
                       leave => $on_tab_drop_target_leave(); // use same handler as for unpinned tabs
-                      formats: "AdwTabPage";
+                      formats: "OrionTabPage";
                       actions: move;
                     }
                     hexpand:false;
@@ -195,15 +195,15 @@ template $Sidebar: Box {
                     margin-start: 0; // fixes alignment issue of icon image
                     Overlay {
                       Image {
-                        gicon: bind (template.item as <Adw.TabPage>).icon as <Gio.Icon>;
+                        gicon: bind (template.item as <$OrionTabPage>).icon as <Gio.Icon>;
                         pixel-size: 16;
                       }
                       [overlay]
                       Button {
                         styles ["pinned-tab-audio-button"]
-                        icon-name: bind $audio_indicator_icon_name(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <string>;
-                        visible: bind $is_audio_indicator_visible(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.is-playing-audio, template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <bool>;
-                        tooltip-text: bind $audio_indicator_tooltip(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <string>;
+                        icon-name: bind $audio_indicator_icon_name(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <string>;
+                        visible: bind $is_audio_indicator_visible(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.is-playing-audio, template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <bool>;
+                        tooltip-text: bind $audio_indicator_tooltip(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <string>;
                         halign: end;
                         valign: end;
                         clicked => $on_sidebar_tab_audio_button_clicked();
@@ -227,7 +227,7 @@ template $Sidebar: Box {
                       Box {
                         orientation: vertical;
                         $OrionClamp {
-                          visible: bind $invert_bool(template.item as <Adw.TabPage>.selected) as <bool>;
+                          visible: bind $invert_bool(template.item as <$OrionTabPage>.selected) as <bool>;
                           Picture {
                             styles [
                               "gray-background",
@@ -238,7 +238,7 @@ template $Sidebar: Box {
                           maximum-size: 250;
                         }
                         Separator {
-                          visible: bind $invert_bool(template.item as <Adw.TabPage>.selected) as <bool>;
+                          visible: bind $invert_bool(template.item as <$OrionTabPage>.selected) as <bool>;
                           hexpand: true;
                           orientation: horizontal;
                         }
@@ -251,7 +251,7 @@ template $Sidebar: Box {
                           margin-start: 8;
                           margin-end : 8;
                           ellipsize: end;
-                          label: bind template.item as <Adw.TabPage>.title as <string>;
+                          label: bind template.item as <$OrionTabPage>.title as <string>;
                         }
                         Label {
                           halign: start;
@@ -259,7 +259,7 @@ template $Sidebar: Box {
                           margin-bottom: 8;
                           margin-end:8;
                           ellipsize: end;
-                          label: bind $get_uri_authority(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.uri) as <string>;
+                          label: bind $get_uri_authority(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.uri) as <string>;
                         }
                       }
                     }
@@ -305,24 +305,24 @@ template $Sidebar: Box {
                         drop => $on_unpinned_tab_drop_target_drop();
                         motion => $on_tab_drop_target_motion();
                         leave => $on_tab_drop_target_leave();
-                        formats: "AdwTabPage";
+                        formats: "OrionTabPage";
                         actions: move;
                       }
                       hexpand:true;
                       spacing: 6;
                       Expander {
-                        margin-start: bind ($indent_to_margin(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.indent)) as <int>;
+                        margin-start: bind ($indent_to_margin(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.indent)) as <int>;
                         expanded: bind ($get_tab_expander_expanded(template.item)) as <bool>;
                         //visible: bind ($get_tab_expander_visible(template.child as <Widget>.root as <$MainWindow>.profile-id as <int>)) as <bool>;
-                        opacity: bind ($bool_to_float(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.nested-tabs-expandable)) as <float>;
-                        sensitive: bind template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.nested-tabs-expandable;
+                        opacity: bind ($bool_to_float(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.nested-tabs-expandable)) as <float>;
+                        sensitive: bind template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.nested-tabs-expandable;
                         notify::expanded => $on_tab_expander_notify_expanded();
                         notify::root => $on_tab_expander_notify_root();
                         resize-toplevel: false;
                         valign:center;
                       }
                       Image {
-                        gicon: bind (template.item as <Adw.TabPage>).icon as <Gio.Icon>;
+                        gicon: bind (template.item as <$OrionTabPage>).icon as <Gio.Icon>;
                         pixel-size: 16;
                         //visible: bind ($get_tab_icon_visible(template.item)) as <bool>;
                         notify::root => $on_tab_favicon_notify_root();
@@ -338,38 +338,38 @@ template $Sidebar: Box {
                       }
                       //debug labels
                       Label {
-                        label: bind ($double_to_string(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.seq-num)) as <string>;
+                        label: bind ($double_to_string(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.seq-num)) as <string>;
                         visible: false;
                       }
                       Label {
-                        label: bind ($int64_to_string(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.id)) as <string>;
+                        label: bind ($int64_to_string(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.id)) as <string>;
                         visible: false;
                       }
                       /*
                       Label {
-                        label: bind ($bool_to_string(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.nested-tabs-expandable)) as <string>;
+                        label: bind ($bool_to_string(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.nested-tabs-expandable)) as <string>;
                       }
                       */
                       // Label {
                       //   halign:end;
-                      //   label: bind $id_to_string(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.id) as <string>;
+                      //   label: bind $id_to_string(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.id) as <string>;
                       // }
                       // Label {
                       //   halign:end;
-                      //   label: bind $seq_num_to_string(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.seq_num) as <string>;
+                      //   label: bind $seq_num_to_string(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.seq_num) as <string>;
                       // }
                       // Label {
                       //   halign:end;
-                      //   label: bind $id_to_string(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.parent-id) as <string>;
+                      //   label: bind $id_to_string(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.parent-id) as <string>;
                       // }
                       Button {
                         styles ["small-padding", "hover-only"]
                         vexpand: false;
                         valign: center;
-                        visible: bind $is_audio_indicator_visible(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.is-playing-audio, template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <bool>;
-                        tooltip-text: bind $audio_indicator_tooltip(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <string>;
+                        visible: bind $is_audio_indicator_visible(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.is-playing-audio, template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <bool>;
+                        tooltip-text: bind $audio_indicator_tooltip(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <string>;
                         Image {
-                          icon-name: bind $audio_indicator_icon_name(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <string>;
+                          icon-name: bind $audio_indicator_icon_name(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.is-muted) as <string>;
                           pixel-size: 10;
                         }
                         clicked => $on_sidebar_tab_audio_button_clicked();
@@ -406,7 +406,7 @@ template $Sidebar: Box {
                         Box {
                           orientation: vertical;
                           $OrionClamp {
-                            visible: bind $invert_bool(template.item as <Adw.TabPage>.selected) as <bool>;
+                            visible: bind $invert_bool(template.item as <$OrionTabPage>.selected) as <bool>;
                             Picture {
                               styles [
                                 "gray-background",
@@ -417,7 +417,7 @@ template $Sidebar: Box {
                             maximum-size: 250;
                           }
                           Separator {
-                            visible: bind $invert_bool(template.item as <Adw.TabPage>.selected) as <bool>;
+                            visible: bind $invert_bool(template.item as <$OrionTabPage>.selected) as <bool>;
                             hexpand: true;
                             orientation: horizontal;
                           }
@@ -430,7 +430,7 @@ template $Sidebar: Box {
                             margin-top: 8;
                             margin-end:8;
                             ellipsize: end;
-                            label: bind template.item as <Adw.TabPage>.title as <string>;
+                            label: bind template.item as <$OrionTabPage>.title as <string>;
                           }
                           Label {
                             halign: start;
@@ -438,7 +438,7 @@ template $Sidebar: Box {
                             margin-bottom: 8;
                             margin-end:8;
                             ellipsize: end;
-                            label: bind $get_uri_authority(template.item as <Adw.TabPage>.child as <$OrionWebviewTabContainer>.uri) as <string>;
+                            label: bind $get_uri_authority(template.item as <$OrionTabPage>.child as <$OrionWebviewTabContainer>.uri) as <string>;
                           }
                         }
                       }
@@ -462,7 +462,7 @@ template $Sidebar: Box {
               drop => $on_tabs_list_view_drop_target_drop();
               motion => $on_tabs_list_view_drop_target_motion();
               leave => $on_tabs_list_view_drop_target_leave();
-              formats: "AdwTabPage";
+              formats: "OrionTabPage";
               actions: move;
               propagation-phase: bubble;
             }

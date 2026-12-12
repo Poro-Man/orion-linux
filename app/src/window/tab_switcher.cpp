@@ -1,4 +1,5 @@
 #include "tab_switcher.h"
+#include "widget/orion_tab_view.h"
 #include "widget/orion_bin.h"
 
 #include <common/src/log.h>
@@ -99,7 +100,7 @@ tab_switch_order_setting_transform_to(GBinding* binding, const GValue* from_val,
 }
 
 void
-tab_switcher_set_tab_view(TabSwitcher* self, AdwTabView* tab_view)
+tab_switcher_set_tab_view(TabSwitcher* self, OrionTabView* tab_view)
 {
     GtkSelectionModel* prev_model = gtk_grid_view_get_model(self->tab_grid_view);
     if(prev_model)
@@ -112,7 +113,7 @@ tab_switcher_set_tab_view(TabSwitcher* self, AdwTabView* tab_view)
         g_clear_pointer(&self->order_by_binding, g_binding_unbind);
     }
 
-    GtkSelectionModel* pages = adw_tab_view_get_pages(tab_view);
+    GtkSelectionModel* pages = orion_tab_view_get_pages(tab_view);
     defer([pages]{ g_object_unref(pages); });
     gpointer model = g_object_new(APP_TYPE_TAB_SWITCHER_MODEL, "model", pages, NULL);
     MainWindow* win = MAIN_WINDOW(gtk_widget_get_root(GTK_WIDGET(self)));
@@ -288,8 +289,8 @@ get_uri_authority(GtkListItem* item, const char* uri)
 static void
 on_tab_preview_picture_map(GtkPicture* picture, GtkListItem* item)
 {
-    AdwTabPage* page = ADW_TAB_PAGE(gtk_list_item_get_item(item));
-    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(adw_tab_page_get_child(page));
+    OrionTabPage* page = ORION_TAB_PAGE(gtk_list_item_get_item(item));
+    OrionWebviewTabContainer* container = ORION_WEBVIEW_TAB_CONTAINER(orion_tab_page_get_child(page));
     orion::TabId id = orion_webview_tab_container_get_id(container);
 
     orion::gtk::WeakRefWrapper picture_weak(picture);
